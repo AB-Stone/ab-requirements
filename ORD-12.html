@@ -85,11 +85,12 @@
       <h3>Nhân công tổ đội</h3>
       <p><em>Mới 17/11/2026 — thay hai màn hình cũ PRJ-02 “Sản lượng thi công” và PRJ-03 “Thanh toán nhân công tổ đội” (<a href="PL-C.html#Q-344">Q-344</a>, TQT.xlsx sheet “TQT-dự án” STT 1 + 12).</em></p>
       <p>Bảng tổng hợp đề nghị thanh toán nhân công của từng tổ đội theo kỳ, lập theo dự án — đúng hình dạng sheet “nhancong” của P. TQT. Không có bảng giá làm cửa chặn, không có sản lượng phải chốt trước, không có vòng duyệt: P. TQT lập, lưu, xuất Excel và gửi cho P. Kế toán.</p>
+      <p><em>29/11/2026 — sheet 29.11 STT 4 (<a href="PL-C.html#Q-699">Q-699</a>–<a href="PL-C.html#Q-706">Q-706</a>):</em> bảng có thêm phần <b>Sản lượng theo đầu việc HĐ</b>; sản lượng × đơn giá HĐ là <b>Doanh thu theo TQT</b> — doanh thu thực tế trên phân hệ TQT, không phải doanh thu xuất hóa đơn — xem ở tab mới “Doanh thu theo TQT” cùng cột Hồ sơ.</p>
       <dl class="tb-meta">
         <div><dt>Thực hiện</dt><dd>P. TQT — Shopdrawing</dd></div>
         <div><dt>Phê duyệt</dt><dd>Không có vòng duyệt — chỉ ghi nhận “đã gửi Kế toán”</dd></div>
         <div><dt>Quyền truy cập</dt><dd>Ghi: P. TQT · Admin — Đọc: P. Kế toán · Ban lãnh đạo</dd></div>
-        <div><dt>Yêu cầu gốc</dt><dd>TQT.xlsx · sheet “TQT-dự án” STT 1, 12 · sheet “nhancong”</dd></div>
+        <div><dt>Yêu cầu gốc</dt><dd>TQT.xlsx · sheet “TQT-dự án” STT 1, 12 · sheet “nhancong” · sheet 29.11.2026 STT 4 (Doanh thu theo TQT)</dd></div>
       </dl>
     </div>
   </header>
@@ -206,21 +207,60 @@
       </table>
     </div>
 
+    <h4>Tham số — sản lượng theo đầu việc HĐ <code>prj_crew_labor_output</code></h4>
+    <p><em>29/11/2026 · sheet 29.11 STT 4 · <a href="PL-C.html#Q-699">Q-699</a>.</em> Phần thứ hai của bảng, dưới lưới tổ đội: khối lượng thi công trong kỳ theo từng <b>đầu việc hợp đồng</b> của dự án — dòng công việc <code>prj_wbs</code> sinh từ BOQ hợp đồng khi import dữ liệu HĐ ở <a href="BID-05.html">BID-05</a>. Lưu cùng nút Lưu của bảng và thay toàn bộ như dòng tổ đội; ai sửa được bảng thì sửa được phần này. Phần tiền tổ đội ở trên không đổi và không đối chiếu với phần này.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:22%">Cột</th><th style="width:22%">Mã</th><th>Quy tắc</th></tr></thead>
+        <tbody>
+          <tr><td>STT</td><td class="k">seq</td><td>Hệ thống đánh 1, 2, 3… theo thứ tự dòng.</td></tr>
+          <tr><td>Đầu việc HĐ</td><td class="k">wbs_id</td><td>Ô chọn có tìm kiếm trên đầu việc của dự án, hiện “mã — tên”, theo thứ tự hợp đồng. Bắt buộc với mọi dòng không trống; <b>mỗi đầu việc một dòng</b> trên một bảng; chỉ chọn được đầu việc của chính dự án. Dự án chưa import dữ liệu HĐ thì không có đầu việc để chọn — màn hình báo, lưới tổ đội vẫn lưu.</td></tr>
+          <tr><td>ĐVT</td><td class="k">—</td><td>Chỉ đọc, theo dòng BOQ hợp đồng.</td></tr>
+          <tr><td>Sản lượng</td><td class="k">qty</td><td>Số gõ tay, tối đa 3 số lẻ — khối lượng thi công của đầu việc trong kỳ của bảng.</td></tr>
+          <tr><td>Đơn giá HĐ</td><td class="k">prj_wbs.contract_unit_price</td><td>Chỉ đọc — đơn giá của đầu việc theo hợp đồng (P. Đấu thầu). <b>Không chép vào bảng</b>: import lại HĐ đổi đơn giá thì thành tiền và doanh thu theo TQT tính lại theo đơn giá mới (<a href="PL-C.html#Q-701">Q-701</a>).</td></tr>
+          <tr><td>Thành tiền</td><td class="k">—</td><td><b>Hệ thống tính:</b> Sản lượng × Đơn giá HĐ, làm tròn đến đồng từng dòng rồi mới cộng. Không lưu riêng.</td></tr>
+          <tr><td>Ghi chú</td><td class="k">note</td><td>Chuỗi tự do của dòng.</td></tr>
+          <tr><td><b>TỔNG CỘNG</b></td><td class="k">—</td><td>Σ thành tiền — doanh thu theo TQT của bảng, ghi nhận vào ngày cuối tháng của tháng / năm bảng (<a href="PL-C.html#Q-700">Q-700</a>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Tham số — tab “Doanh thu theo TQT”</h4>
+    <p><em>29/11/2026 · sheet 29.11 STT 4 · <a href="PL-C.html#Q-704">Q-704</a>.</em> Tab mới trong TQT — Shopdrawing › cột Hồ sơ, ngay sau “Nhân công tổ đội”. Không có mã màn hình riêng: tab chỉ đọc số của bảng nhân công (phần sản lượng ở trên) và hồ sơ thanh toán ở <a href="ORD-01.html">ORD-01</a>. Cùng một cách tính nuôi tiêu chí phân bổ “Doanh thu theo TQT” của chi phí chung ở <a href="ACC-08.html">ACC-08</a> (sheet 29.11 STT 5), nên hai nơi luôn ra cùng một số.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:22%">Trường</th><th style="width:22%">Mã</th><th>Quy tắc</th></tr></thead>
+        <tbody>
+          <tr><td>Từ ngày · Đến ngày</td><td class="k">from, to</td><td>Lọc theo <b>ngày ghi nhận doanh thu</b>, tính cả hai đầu. Mặc định 01/01 – 31/12 năm hiện tại.</td></tr>
+          <tr><td>Mã DA · Tên DA</td><td class="k">project_id</td><td>Chỉ dự án có doanh thu trong khoảng, xếp theo mã. Bấm dòng mở chi tiết của dự án với cùng khoảng ngày.</td></tr>
+          <tr><td>Doanh thu sản lượng</td><td class="k">labour_revenue</td><td>Σ thành tiền các dòng sản lượng theo đầu việc HĐ của <b>mọi</b> bảng nhân công của dự án có ngày ghi nhận trong khoảng. Ngày ghi nhận = ngày cuối tháng của tháng / năm bảng (<a href="PL-C.html#Q-700">Q-700</a>); bảng không cần “Gửi Kế toán” mới tính (<a href="PL-C.html#Q-705">Q-705</a>).</td></tr>
+          <tr><td>Doanh thu vật tư</td><td class="k">material_revenue</td><td>Σ Số tiền của hồ sơ <a href="ORD-01.html">ORD-01</a> loại <b>Thanh toán giá trị vật tư</b> đã gửi thông báo (Chờ thanh toán · Đã thanh toán; không tính hồ sơ đã xóa, đã hủy), ghi theo ngày gửi thông báo <b>đầu tiên</b> (<a href="PL-C.html#Q-702">Q-702</a>). Hồ sơ <em>Tạm ứng giá trị vật tư</em> không tính.</td></tr>
+          <tr><td>Tổng</td><td class="k">total</td><td>= Doanh thu sản lượng + Doanh thu vật tư. Dòng tổng của cả danh sách hiện dưới tiêu đề; “Xuất CSV” xuất đúng các dòng đang xem.</td></tr>
+          <tr><td>Chi tiết dự án</td><td class="k">—</td><td>Hai bảng, mỗi bảng có Tổng cộng: <b>Sản lượng theo đầu việc HĐ</b> — Kỳ · Đầu việc HĐ · ĐVT · Sản lượng · Đơn giá HĐ · Thành tiền (bấm kỳ mở bảng nhân công); <b>Hồ sơ thanh toán giá trị vật tư</b> — Mã hồ sơ · Tiêu đề · Ngày gửi · Trạng thái · Số tiền (bấm mã mở hồ sơ). Hai tổng cộng lại bằng cột Tổng của dòng.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h4>Quy tắc nghiệp vụ</h4>
     <ol class="br">
       <li><b>Một chức năng thay hai màn hình cũ.</b> “Nhân công tổ đội” nằm trong nhóm P. TQT — Shopdrawing, thay PRJ-02 “Sản lượng thi công” và PRJ-03 “Thanh toán nhân công tổ đội”.<span class="then">Đúng yêu cầu khách hàng ở TQT.xlsx sheet “TQT-dự án” STT 1 và 12. Hai màn hình cũ và dữ liệu của chúng bỏ hẳn — migration <code>00196</code> xóa các bảng cũ; không có đường chuyển số liệu cũ sang bảng mới (<a href="PL-C.html#Q-344">Q-344</a>).</span></li>
       <li><b>Danh sách dự án là mọi dự án của P. Đấu thầu.</b> Không có bước khai báo dự án riêng cho màn hình này.<span class="then">Dự án sinh ở <a href="BID-05.html">BID-05</a> hay ở <a href="PF-01.html">PF-01</a> đều hiện ngay. Màn hình không lọc theo dự án mà người xem được phân công — ai có quyền đọc là thấy mọi dự án.</span></li>
       <li><b>Năm khoản tiền gõ tay, một cột tính.</b> C, D, E, F, G là số tiền người lập gõ, được để 0. <code>H = C + D + E + F − G</code>: chỉ G trừ, D và E cộng.<span class="then">Khớp số mẫu của sheet “nhancong”: tổ LÊ KIM TÀI có khấu trừ chéo tổ đội 335.000 và công nhật khác 12.790.000, số tiền thanh toán 13.125.000 — E cộng chứ không trừ. Tên cột D, E có chữ “khấu trừ”; nghĩa nghiệp vụ của hai cột chưa được khách giải thích, nên công thức theo dòng mẫu và điểm này còn mở ở <a href="PL-C.html#Q-344">Q-344</a>.</span></li>
-      <li><b>Không có điều kiện chặn lưu.</b> Bảng lưu được ở mọi tình huống — mọi kiểm tra ở bảng dưới chỉ là cảnh báo; không đối chiếu bảng giá khoán (<a href="PRJ-01.html">PRJ-01</a>), đơn giá chuẩn (<a href="PF-06.html">PF-06</a>), sản lượng hay hạn nộp. H âm vẫn lưu được, chỉ hiện cảnh báo.<span class="then">Khách yêu cầu bỏ chốt chặn và làm đơn giản. Các con số do P. TQT chịu trách nhiệm như trên tờ Excel hiện nay; hệ thống chỉ cộng đúng.</span></li>
+      <li><b>Không có điều kiện chặn lưu.</b> Bảng lưu được ở mọi tình huống — mọi kiểm tra ở bảng dưới chỉ là cảnh báo; không đối chiếu bảng giá khoán (<a href="PRJ-01.html">PRJ-01</a>), đơn giá chuẩn (<a href="PF-06.html">PF-06</a>), sản lượng hay hạn nộp. H âm vẫn lưu được, chỉ hiện cảnh báo. <em>Ngoại lệ 29/11/2026:</em> phần sản lượng theo đầu việc HĐ chặn lưu khi một dòng thiếu đầu việc hoặc lặp đầu việc — đó là doanh thu (<a href="PL-C.html#Q-699">Q-699</a>).<span class="then">Khách yêu cầu bỏ chốt chặn và làm đơn giản. Các con số do P. TQT chịu trách nhiệm như trên tờ Excel hiện nay; hệ thống chỉ cộng đúng.</span></li>
       <li><b>Tổ đội chọn từ danh mục hoặc gõ tay.</b> Chọn từ <a href="PRJ-05.html">PRJ-05</a> thì dòng giữ <code>crew_id</code>, chép tên, số TK, ngân hàng; gõ tên không có trong danh mục thì chỉ lưu tên. Tên gõ tay <b>không</b> được thêm vào danh mục.<span class="then">Tổ nhỏ, tổ thời vụ vẫn được trả tiền mà không phải qua người giữ danh mục. Số TK và ngân hàng trên dòng là bản chép: sửa trên dòng không đổi danh mục, sửa danh mục không đổi bảng đã lập.</span></li>
       <li><b>Dòng thêm, xóa tự do.</b> Bảng có bao nhiêu dòng cũng được; một tổ đội xuất hiện hai lần trên cùng bảng thì cảnh báo, không chặn.<span class="then">Một tổ có thể nhận hai khoản tách dòng để ghi chú riêng — đúng cách sheet đang làm.</span></li>
       <li><b>Trùng kỳ được phép, có cảnh báo.</b> Hai bảng cùng dự án, cùng kỳ, tháng, năm (và cùng nhãn nếu là kỳ <code>khác</code>) vẫn lưu được; màn hình hiện cảnh báo và liên kết sang bảng kia.<span class="then">Bảng bổ sung cho cùng một kỳ là chuyện có thật; cấm trùng thì người lập phải đặt kỳ <code>khác</code> giả để lách.</span></li>
       <li><b>Không có vòng duyệt và không có trạng thái.</b> Thứ duy nhất ghi sau khi lưu là “đã gửi Kế toán” (<code>sent_at</code>, <code>sent_by</code>).<span class="then">Không có Đang lập / Chờ duyệt / Đã duyệt / Đã chi. Màn hình không có mục ở <a href="PL-A.html">PL-A</a>.</span></li>
       <li><b>Gửi Kế toán là thông báo, không phải bàn giao.</b> Bấm “Gửi Kế toán” ghi thời điểm, người gửi và báo cho mọi người thuộc P. Kế toán, mã sự kiện <code>crew_labor_sent</code> (<a href="PF-04.html">PF-04</a>). P. TQT vẫn sửa được và gửi lại; mỗi lần gửi là một thông báo mới.<span class="then">Không sinh đề nghị thanh toán: <a href="ACC-05.html">ACC-05</a> không còn nguồn “lương tổ đội”, Kế toán lập đề nghị bằng dòng nhập tay nếu cần trả. Không có đường ngược từ Kế toán về bảng.</span></li>
-      <li><b>Không nuôi màn hình khác.</b> Số liệu của bảng không chảy sang báo cáo, giá thành hay theo dõi hợp đồng.<span class="then">Cột tổ đội ở <a href="RPT-05.html">RPT-05</a> vẫn nhập tay; <a href="RPT-02.html">RPT-02</a> và <a href="ACC-09.html">ACC-09</a> không đọc màn hình này.</span></li>
+      <li><b>Không nuôi màn hình khác.</b> Số liệu của bảng không chảy sang báo cáo, giá thành hay theo dõi hợp đồng.<span class="then">Cột tổ đội ở <a href="RPT-05.html">RPT-05</a> vẫn nhập tay; <a href="RPT-02.html">RPT-02</a> và <a href="ACC-09.html">ACC-09</a> không đọc màn hình này.</span><span class="then"><em>29/11/2026:</em> riêng phần sản lượng theo đầu việc HĐ nuôi tab “Doanh thu theo TQT” và tiêu chí phân bổ chi phí chung “Doanh thu theo TQT” ở <a href="ACC-08.html">ACC-08</a> (<a href="PL-C.html#Q-699">Q-699</a>). Phần tiền tổ đội vẫn không chảy đi đâu.</span></li>
       <li><b>Xuất .xlsx theo đúng mẫu.</b> Tệp xuất giữ bố cục sheet “nhancong” — đầu bảng, tiêu đề, đầu cột hai tầng, dòng TỔNG CỘNG.<span class="then">P. TQT đang gửi đúng tệp này cho Kế toán và tổ đội; tệp xuất phải dùng thay được mà không chỉnh tay.</span></li>
       <li><b>Quyền.</b> <code>prj_crew_labor:write</code> — lập, sửa, xóa bảng, gửi Kế toán: P. TQT (<code>ord_drafter</code>, <code>ord_manager</code>) và Admin. <code>prj_crew_labor:read</code> — xem và xuất .xlsx: thêm P. Kế toán (<code>chief_accountant</code>, <code>ord_accountant</code>) và Ban lãnh đạo (<code>ord_board</code>, <code>ceo</code>).<span class="then">Mã quyền ở <a href="PL-B.html">PL-B</a>. Xóa bảng đã gửi Kế toán vẫn được, có hỏi xác nhận; nhật ký giữ lần gửi.</span></li>
       <li><b>Một tệp đính kèm, không bắt buộc.</b> Khi lập bảng mới, người lập có thể chọn một tệp (bản scan bảng có chữ ký, tệp Excel gốc…); không chọn vẫn lưu được. Bảng đã lưu hiện tệp kèm nút tải về; người có <code>prj_crew_labor:write</code> tải tệp khác lên để thay hoặc xóa tệp, người chỉ có quyền đọc chỉ tải về.<span class="then">Góp ý P. TQT 18/11/2026. Tệp dùng chung cơ chế tệp đính kèm của hệ thống (<code>app_file_ref</code>, loại <code>prj_crew_labor_sheet</code>), không thêm cột vào bảng. Tải tệp mới lên thì tệp cũ bị xóa — bảng luôn có tối đa một tệp. Tệp không đi theo “Gửi Kế toán” và không nằm trong tệp .xlsx xuất ra; xóa bảng thì xóa luôn tệp (<a href="PL-C.html#Q-400">Q-400</a>).</span></li>
+      <li><b>Sản lượng theo đầu việc HĐ</b> <em>(29/11/2026 · <a href="PL-C.html#Q-699">Q-699</a>)</em>. Mỗi bảng có thêm lưới sản lượng: một dòng cho một đầu việc hợp đồng của dự án, sản lượng gõ tay, đơn giá HĐ và thành tiền chỉ đọc.<span class="then">Khách yêu cầu “lấy khối lượng từ hồ sơ nhân công theo đầu việc hợp đồng” — bảng chỉ có tiền theo tổ đội nên phải có chỗ ghi khối lượng theo đầu việc. Đầu việc chọn từ danh sách, không gõ tay, để luôn có đơn giá HĐ.</span></li>
+      <li><b>Ngày ghi nhận sản lượng là ngày cuối tháng của bảng</b> <em>(<a href="PL-C.html#Q-700">Q-700</a>, <a href="PL-C.html#Q-705">Q-705</a>)</em>. Doanh thu theo TQT của một bảng rơi vào ngày cuối của tháng / năm ghi trên bảng — không theo Ngày lập, không theo lúc gửi Kế toán.<span class="then">Tháng / năm là kỳ mà bảng thuộc về và luôn có; Ngày lập có thể trống hoặc lệch kỳ. Mọi bảng đều tính, đã gửi Kế toán hay chưa — màn hình không có trạng thái. Hai bảng cùng kỳ (đã cho phép, quy tắc 7) thì sản lượng cộng cả hai: người lập chịu trách nhiệm không nhập trùng.</span></li>
+      <li><b>Đơn giá đọc thẳng từ hợp đồng</b> <em>(<a href="PL-C.html#Q-701">Q-701</a>)</em>. Thành tiền luôn dùng đơn giá HĐ hiện hành của đầu việc; bảng không giữ bản chép.<span class="then">Import lại dữ liệu HĐ đổi đơn giá thì doanh thu theo TQT của các kỳ đã qua tính lại theo giá mới. Đầu việc đã có sản lượng thì import lại không xóa được — <a href="BID-05.html">BID-05</a> báo “Đầu việc … đã phát sinh dữ liệu (WBS, đơn hàng, sản lượng…) — giữ lại dòng này trong tệp”, như đầu việc đã có đơn hàng.</span></li>
+      <li><b>Doanh thu theo TQT = sản lượng + hồ sơ vật tư</b> <em>(<a href="PL-C.html#Q-702">Q-702</a>, <a href="PL-C.html#Q-703">Q-703</a>)</em>. Cộng doanh thu sản lượng và Số tiền hồ sơ <a href="ORD-01.html">ORD-01</a> loại mới “Thanh toán giá trị vật tư” đã gửi thông báo.<span class="then">Hồ sơ “Tạm ứng giá trị vật tư” <b>không</b> tính dù sheet có nhắc tới — tạm ứng là tiền xin trước, tính vào sẽ đếm hai lần khi hồ sơ thanh toán vật tư về sau. Doanh thu theo TQT không thay doanh thu giá thành / KPI của <a href="ACC-09.html">ACC-09</a>, <a href="RPT-04.html">RPT-04</a> (vẫn lấy hồ sơ KLHT, quyết toán).</span></li>
+      <li><b>Quyền xem tab Doanh thu theo TQT</b> <em>(<a href="PL-C.html#Q-706">Q-706</a>)</em>. Ai có <code>prj_crew_labor:read</code> (P. TQT, P. Kế toán, Ban lãnh đạo, Admin) xem được tab và chi tiết. Tab chỉ đọc.<span class="then">Không thêm mã quyền: sản lượng của bảng nhân công là phần lớn con số, và đúng những người đọc bảng cần xem doanh thu.</span></li>
     </ol>
 
     <h4>Kiểm tra dữ liệu &amp; thông điệp</h4>
@@ -237,6 +277,10 @@
           <tr><td>Tên tổ đội gõ tay</td><td>Tên không khớp danh mục</td><td>“{tên} chưa có trong Danh mục tổ đội — chỉ lưu trên bảng này.” <em>(gợi ý, không chặn)</em></td></tr>
           <tr><td>Gửi bảng trống</td><td>Bảng chưa có dòng nào</td><td>“Bảng chưa có dòng tổ đội nào để gửi Kế toán.” <em>(chặn gửi)</em></td></tr>
           <tr><td>Tệp đính kèm không tải lên được khi lập bảng</td><td>Bảng đã lưu nhưng bước tải tệp lỗi</td><td>“Đã lập bảng nhưng chưa tải được tệp đính kèm — mở bảng và đính kèm lại.” <em>(cảnh báo; bảng vẫn được lập, không tạo bảng trùng)</em></td></tr>
+          <tr><td>Sản lượng thiếu đầu việc · lặp đầu việc</td><td>Dòng sản lượng có số hoặc ghi chú nhưng chưa chọn đầu việc, hoặc chọn đầu việc đã có ở dòng trên</td><td>“Sản lượng dòng {n}: chọn đầu việc, mỗi đầu việc một dòng.” <em>(chặn lưu)</em> — máy chủ: “Sản lượng dòng {n}: đầu việc đã có ở dòng khác.”</td></tr>
+          <tr><td>Đầu việc không thuộc dự án</td><td><code>wbs_id</code> không phải đầu việc của dự án của bảng (gọi thẳng API)</td><td>“Sản lượng dòng {n}: đầu việc không thuộc hợp đồng của dự án.” <em>(chặn lưu)</em></td></tr>
+          <tr><td>Dự án chưa có đầu việc HĐ</td><td>Dự án chưa import dữ liệu hợp đồng</td><td>“Dự án chưa có đầu việc hợp đồng (chưa import dữ liệu HĐ) nên chưa nhập được sản lượng.” <em>(thông tin; lưới tổ đội vẫn lưu)</em></td></tr>
+          <tr><td>Khoảng ngày ngược · tab Doanh thu theo TQT</td><td>Đến ngày trước Từ ngày</td><td>“Đến ngày phải sau hoặc bằng Từ ngày.”</td></tr>
           <tr><td>Không có quyền ghi</td><td>Người dùng chỉ có <code>prj_crew_labor:read</code></td><td>Nút Lập bảng, Lưu, Xóa, Gửi Kế toán không hiện; máy chủ trả 403 nếu gọi thẳng.</td></tr>
         </tbody>
       </table>
@@ -255,6 +299,9 @@
       <li>Xuất .xlsx ra đúng bố cục sheet “nhancong”, các con số khớp với màn hình.</li>
       <li>Kế toán và Ban lãnh đạo mở xem được, không thấy nút sửa, xóa hay gửi.</li>
       <li>Lập bảng có hoặc không có tệp đính kèm đều được; tệp đã kèm hiện trên bảng và tải về được, tải tệp khác lên thì thay tệp cũ.</li>
+      <li>Trên bảng nhập được sản lượng theo đầu việc HĐ; chọn đầu việc là có ĐVT, đơn giá HĐ, và thành tiền tính ngay.</li>
+      <li>Tab “Doanh thu theo TQT” cho mỗi dự án doanh thu sản lượng, doanh thu vật tư và tổng trong khoảng ngày, mặc định cả năm; mở một dự án thấy từng đầu việc và từng hồ sơ vật tư làm nên con số.</li>
+      <li>Hồ sơ tạm ứng giá trị vật tư không làm thay đổi doanh thu theo TQT; hồ sơ thanh toán giá trị vật tư đã gửi thì có.</li>
     </ol>
 
     <h4>Mockup UI — Nhân công tổ đội › Dự án › Bảng tổng hợp</h4>
@@ -324,12 +371,19 @@
           <tr><td>UAT-ORD12-14</td><td>Dòng có C = 0, G = 500.000</td><td>Rời ô</td><td>H = −500.000 hiện màu cảnh báo kèm thông điệp; bảng vẫn lưu được</td></tr>
           <tr><td>UAT-ORD12-15</td><td>Lập bảng mới</td><td>Chọn tệp <code>bang-ky1.pdf</code> ở ô Tệp đính kèm, bấm Lưu; lập một bảng khác không chọn tệp</td><td>Cả hai bảng lưu được; bảng thứ nhất hiện <code>bang-ky1.pdf</code> và tải về được, bảng thứ hai hiện ô tệp trống</td></tr>
           <tr><td>UAT-ORD12-16</td><td>Tiếp UAT-15</td><td>KS TQT tải <code>bang-ky1-sua.xlsx</code> lên bảng thứ nhất; sau đó Kế toán viên mở bảng</td><td>Bảng chỉ còn <code>bang-ky1-sua.xlsx</code>; Kế toán viên tải về được, không có nút tải lên hay xóa tệp</td></tr>
+          <tr><td>UAT-ORD12-17-2911</td><td>Dự án đã import dữ liệu HĐ; đầu việc 1.1 đơn giá HĐ 850.000/m², 1.2 đơn giá 1.200.000,5/m²</td><td>Mở bảng Kỳ 1 tháng 11/2026, Thêm đầu việc: 1.1 sản lượng 12,5; 1.2 sản lượng 3; Lưu</td><td>Thành tiền 10.625.000 và 3.600.002 (3.600.001,5 làm tròn); Tổng cộng 14.225.002; mở lại bảng thấy đúng hai dòng</td></tr>
+          <tr><td>UAT-ORD12-18-2911</td><td>Tiếp UAT-17</td><td>Thêm dòng thứ ba chọn lại đầu việc 1.1; Lưu</td><td>Dòng 3 tô đỏ, “Sản lượng dòng 3: chọn đầu việc, mỗi đầu việc một dòng.”; bảng không lưu</td></tr>
+          <tr><td>UAT-ORD12-19-2911</td><td>Dự án chưa import dữ liệu HĐ</td><td>Mở bảng nhân công</td><td>Phần Sản lượng theo đầu việc HĐ báo chưa có đầu việc; nút Thêm đầu việc mờ; lưới tổ đội vẫn lưu được</td></tr>
+          <tr><td>UAT-ORD12-20-2911</td><td>Tiếp UAT-17; cùng dự án có hồ sơ ORD-01 loại Thanh toán giá trị vật tư 5.000.000 và hồ sơ Tạm ứng giá trị vật tư 5.000.000, cả hai đã gửi thông báo</td><td>Mở TQT — Shopdrawing › Hồ sơ › Doanh thu theo TQT (mặc định cả năm 2026)</td><td>Dòng dự án: Doanh thu sản lượng 14.225.002 · Doanh thu vật tư 5.000.000 · Tổng 19.225.002 — hồ sơ tạm ứng không tính</td></tr>
+          <tr><td>UAT-ORD12-21-2911</td><td>Tiếp UAT-20</td><td>Đổi Đến ngày = 29/11/2026</td><td>Doanh thu sản lượng của dự án về 0 (bảng tháng 11 ghi nhận ngày 30/11/2026); doanh thu vật tư còn nếu hồ sơ gửi trước 29/11</td></tr>
+          <tr><td>UAT-ORD12-22-2911</td><td>Tiếp UAT-20</td><td>Bấm dòng dự án</td><td>Chi tiết có hai bảng: hai dòng sản lượng (kỳ “Kỳ 1 tháng 11/2026” mở được bảng) tổng 14.225.002; một hồ sơ HSTV-2026-… tổng 5.000.000</td></tr>
+          <tr><td>UAT-ORD12-23-2911</td><td>Kế toán viên (chỉ <code>prj_crew_labor:read</code>)</td><td>Mở tab Doanh thu theo TQT; mở một bảng nhân công</td><td>Xem được tab và chi tiết; trên bảng, phần sản lượng chỉ đọc, không có Thêm đầu việc</td></tr>
         </tbody>
       </table>
     </div>
 
     <h4>Liên kết</h4>
-    <p class="links"><a href="PRJ-05.html">PRJ-05 danh mục tổ đội — tên, số TK, ngân hàng</a><a href="BID-05.html">BID-05 khởi tạo dự án</a><a href="PF-01.html">PF-01 danh mục dự án</a><a href="PF-04.html">PF-04 thông báo crew_labor_sent</a><a href="ACC-05.html">ACC-05 đề nghị thanh toán dòng nhập tay</a><a href="PRJ-01.html">PRJ-01 giá khoán tổ đội — không còn là điều kiện</a><a href="PF-06.html">PF-06 đơn giá tổ đội chuẩn — không còn là điều kiện</a><a href="RPT-05.html">RPT-05 cột tổ đội nhập tay</a><a href="PL-B.html">PL-B quyền prj_crew_labor</a><a href="PL-C.html#Q-344">Q-344 thay PRJ-02, PRJ-03</a><a href="PL-C.html#Q-400">Q-400 tệp đính kèm của bảng</a></p>
+    <p class="links"><a href="PRJ-05.html">PRJ-05 danh mục tổ đội — tên, số TK, ngân hàng</a><a href="BID-05.html">BID-05 khởi tạo dự án</a><a href="PF-01.html">PF-01 danh mục dự án</a><a href="PF-04.html">PF-04 thông báo crew_labor_sent</a><a href="ACC-05.html">ACC-05 đề nghị thanh toán dòng nhập tay</a><a href="PRJ-01.html">PRJ-01 giá khoán tổ đội — không còn là điều kiện</a><a href="PF-06.html">PF-06 đơn giá tổ đội chuẩn — không còn là điều kiện</a><a href="RPT-05.html">RPT-05 cột tổ đội nhập tay</a><a href="PL-B.html">PL-B quyền prj_crew_labor</a><a href="PL-C.html#Q-344">Q-344 thay PRJ-02, PRJ-03</a><a href="PL-C.html#Q-400">Q-400 tệp đính kèm của bảng</a><a href="ORD-01.html">ORD-01 hồ sơ Thanh toán giá trị vật tư</a><a href="BID-05.html">BID-05 import dữ liệu HĐ — đầu việc, đơn giá HĐ</a><a href="ACC-08.html">ACC-08 phân bổ chi phí chung theo Doanh thu theo TQT</a><a href="PL-C.html#Q-699">Q-699</a><a href="PL-C.html#Q-700">Q-700</a><a href="PL-C.html#Q-701">Q-701</a><a href="PL-C.html#Q-702">Q-702</a><a href="PL-C.html#Q-703">Q-703</a><a href="PL-C.html#Q-704">Q-704</a><a href="PL-C.html#Q-705">Q-705</a><a href="PL-C.html#Q-706">Q-706</a></p>
   </div>
 </section>
 <div class="filefoot">
