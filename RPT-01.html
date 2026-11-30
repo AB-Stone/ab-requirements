@@ -83,7 +83,7 @@
     <div class="tb-id">RPT-01</div>
     <div class="tb-main">
       <h3>Bộ báo cáo tài chính — kế toán</h3>
-      <p>Bộ báo cáo của khối kế toán, dựng trên cùng một bộ máy truy vấn với các chiều lọc dùng chung: kỳ, dự án, đơn vị, khoản mục, mã thống kê, đối tác. Từ 14/11/2026 trang Báo cáo kế toán xếp 30 mục theo tám phân loại, và trang Số dư đầu kỳ gom mọi số liệu nhập một lần lúc bắt đầu dùng hệ thống.</p>
+      <p>Bộ báo cáo của khối kế toán, dựng trên cùng một bộ máy truy vấn với các chiều lọc dùng chung: kỳ, dự án, đơn vị, khoản mục, mã thống kê, đối tác. Từ 14/11/2026 trang Báo cáo kế toán xếp 30 mục theo tám phân loại, và trang Số dư đầu kỳ gom mọi số liệu nhập một lần lúc bắt đầu dùng hệ thống. Từ 30/11/2026 có thêm phân loại thứ chín <b>Nhân công, lương</b>, đứng sau Tài sản, với mục Tổng hợp nhân công tổ đội của <a href="ORD-12.html">ORD-12</a> (sheet 30.11.2026 STT 5, <a href="PL-C.html#Q-743">Q-743</a>).</p>
       <dl class="tb-meta">
         <div><dt>Thực hiện</dt><dd>Kế toán</dd></div>
         <div><dt>Phê duyệt</dt><dd>Không</dd></div>
@@ -470,6 +470,7 @@
           <tr><td class="c">10 · 11</td><td>Sổ nhật ký chung · Sổ cái (mẫu S03b-DN)</td><td class="k">acc_rpt_ledger:read</td><td>—</td><td>Dùng chung mã quyền với Sổ chi tiết tài khoản. Nhật ký chung bỏ dòng của tài khoản ngoài phạm vi; sổ cái từ chối tài khoản ngoài phạm vi như sổ chi tiết.</td></tr>
           <tr><td class="c">7</td><td>Chi phí không hợp lý</td><td class="k">acc_rpt_non_deductible:read</td><td><code>acc_receipt:read</code></td><td>Chưa áp.</td></tr>
           <tr><td class="c">23</td><td>Sổ chi tiết mua hàng</td><td class="k">acc_rpt_purchase_ledger:read</td><td>— (mới; cấp sẵn cho mọi vai trò giữ <code>acc_receipt:read</code>, <a href="PL-C.html#Q-433">Q-433</a>)</td><td>Chưa áp.</td></tr>
+          <tr><td class="c">—</td><td>Tổng hợp nhân công tổ đội (báo cáo của <a href="ORD-12.html">ORD-12</a>)</td><td class="k">acc_rpt_crew_labor:read</td><td>— (mới 30/11/2026; cấp sẵn cho admin và mọi vai trò giữ <code>acc_rpt_ledger:read</code>, <a href="PL-C.html#Q-743">Q-743</a>; mục trên trang chỉ theo mã này — P. TQT xem cùng báo cáo ở <a href="ORD-12.html">ORD-12</a> bằng <code>prj_crew_labor:read</code>)</td><td>Không áp — báo cáo không đọc sổ cái.</td></tr>
           <tr><td class="c">18 · 19</td><td>Bảng kê hóa đơn mua vào · Dự báo thu / chi công nợ</td><td class="k">acc_receipt:read · acc_debt:read</td><td>—</td><td>Không có mã riêng (ngoại lệ so với “mỗi báo cáo một mã”, <a href="PL-C.html#Q-242">Q-242</a>): bảng kê dùng mã đọc phiếu nhập, dự báo dùng mã đọc công nợ như bảng tuổi nợ. Bảng kê bỏ phiếu có dòng hoặc bút toán trên quỹ người xem không được xem; số dư tiền của dự báo chỉ tính các quỹ được xem và cần thêm <code>acc_cash:read</code>.</td></tr>
         </tbody>
       </table>
@@ -492,6 +493,7 @@
           <tr><td>Dự án</td><td>Báo cáo đối chiếu</td><td>Báo cáo so sánh chi phí giữa các dự án</td><td><a href="RPT-04.html">RPT-04</a></td></tr>
           <tr><td>Tài sản</td><td>Tài sản</td><td>Tổng hợp CCDC, TSCĐ · Sổ tài sản cố định (S21-DN) · Bảng tính khấu hao TSCĐ · Bảng phân bổ CCDC · Chi tiết giảm TSCĐ, CCDC</td><td>Báo cáo 8 · sổ S21-DN và báo cáo chi tiết giảm ở mục “Tham số — sổ tài sản cố định (S21-DN)…” · báo cáo 8a · 8b</td></tr>
           <tr><td>Tài sản</td><td>Báo cáo đối chiếu</td><td>Đối chiếu sổ tài sản với sổ cái</td><td>Báo cáo 8c</td></tr>
+          <tr><td>Nhân công, lương</td><td>—</td><td>Tổng hợp nhân công tổ đội</td><td><a href="ORD-12.html">ORD-12</a> — cùng màn hình với tab ở TQT — Shopdrawing › Nhân công tổ đội (sheet 30.11.2026 STT 5, <a href="PL-C.html#Q-743">Q-743</a>)</td></tr>
         </tbody>
       </table>
     </div>
