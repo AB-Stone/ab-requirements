@@ -88,11 +88,12 @@
       <p><em>29/11/2026 — sheet 29.11 STT 4 (<a href="PL-C.html#Q-699">Q-699</a>–<a href="PL-C.html#Q-706">Q-706</a>):</em> bảng có thêm phần <b>Sản lượng theo đầu việc HĐ</b>; sản lượng × đơn giá HĐ là <b>Doanh thu theo TQT</b> — doanh thu thực tế trên phân hệ TQT, không phải doanh thu xuất hóa đơn — xem ở tab mới “Doanh thu theo TQT” cùng cột Hồ sơ.</p>
       <p><em>30/11/2026 — sheet 30.11 STT 1 (<a href="PL-C.html#Q-730">Q-730</a>–<a href="PL-C.html#Q-736">Q-736</a>):</em> thêm tab <b>Hồ sơ thanh toán tổ đội</b> trong từng dự án — import nguyên tệp hồ sơ thanh toán (HSTĐ) của một tổ đội, theo ba loại cá nhân · hộ kinh doanh · công ty, mỗi tháng hai kỳ — và tab báo cáo <b>Tổng hợp nhân công tổ đội</b> theo mẫu sheet “Nhancongtodoi”. Bảng tổng hợp đề nghị thanh toán ở trên giữ nguyên.</p>
       <p><em>30/11/2026 — sheet 30.11 STT 2–7 (<a href="PL-C.html#Q-737">Q-737</a>–<a href="PL-C.html#Q-745">Q-745</a>):</em> bảng khối lượng của hồ sơ chỉ giữ đầu việc có khối lượng; công nhật ghi rõ ai chịu (Công ty hay tổ đội được làm thay) và có tab <b>Đối chiếu công nhật</b>; còn nợ công nhật là khấu trừ chéo trừ vào công nhật; tab <b>Hồ sơ tổ đội</b> gom hồ sơ mọi dự án, lọc theo kỳ, dự án, tổ đội; Vùng miền là Vùng phân bổ CPC của dự án, cột “Mã dự án” thay “Số HĐ trên gói nội bộ”; bảng kẻ cột, tô màu theo nhóm cột, cách một dòng giữa hai vùng; báo cáo có thêm bản ở Báo cáo kế toán › Nhân công, lương (<a href="RPT-01.html">RPT-01</a>).</p>
+      <p><em>01/12/2026 — sheet 01.12.26 STT 17, 18 và dòng 22 (<a href="PL-C.html#Q-790">Q-790</a>–<a href="PL-C.html#Q-794">Q-794</a>):</em> nút “Lập bảng” đổi tên thành <b>Lập bảng tổng hợp nhân công</b>; trên bảng có nút <b>Import bảng</b> đọc tệp theo mẫu sheet “Bangnhancong” để lấy dữ liệu nhanh (thay các dòng tổ đội, bấm Lưu mới ghi); dòng tổ đội có thêm <b>Chủ tài khoản</b> và <b>Đã thanh toán</b>; lớp ① có tab mới <b>TH nhân công tổ đội - phòng TQT</b> cộng các bảng theo dự án · tổ đội.</p>
       <dl class="tb-meta">
         <div><dt>Thực hiện</dt><dd>P. TQT — Shopdrawing</dd></div>
         <div><dt>Phê duyệt</dt><dd>Không có vòng duyệt — chỉ ghi nhận “đã gửi Kế toán”</dd></div>
         <div><dt>Quyền truy cập</dt><dd>Ghi: P. TQT · Admin — Đọc: P. Kế toán · Ban lãnh đạo</dd></div>
-        <div><dt>Yêu cầu gốc</dt><dd>TQT.xlsx · sheet “TQT-dự án” STT 1, 12 · sheet “nhancong” · sheet 29.11.2026 STT 4 (Doanh thu theo TQT) · sheet 30.11.2026 STT 1–7 + sheet “Nhancongtodoi” (Hồ sơ thanh toán tổ đội)</dd></div>
+        <div><dt>Yêu cầu gốc</dt><dd>TQT.xlsx · sheet “TQT-dự án” STT 1, 12 · sheet “nhancong” · sheet 29.11.2026 STT 4 (Doanh thu theo TQT) · sheet 30.11.2026 STT 1–7 + sheet “Nhancongtodoi” (Hồ sơ thanh toán tổ đội) · sheet 01.12.26 STT 17, 18, dòng 22 + sheet “Bangnhancong”</dd></div>
       </dl>
     </div>
   </header>
@@ -118,7 +119,7 @@
 
   <rect x="20" y="164" width="380" height="52" fill="#dde3e9" stroke="#5d6b7a"/>
   <text x="210" y="186">② Các bảng của một dự án</text>
-  <text x="210" y="204">kỳ · tháng · năm · người lập · đã gửi KT lúc · Lập bảng</text>
+  <text x="210" y="204">kỳ · tháng · năm · người lập · đã gửi KT lúc · Lập bảng tổng hợp nhân công</text>
   <path d="M210,216 L210,240" fill="none" stroke="#55606b" marker-end="url(#ord12-tip)"/>
 
   <rect x="20" y="242" width="380" height="56" fill="#dde3e9" stroke="#5d6b7a"/>
@@ -213,7 +214,7 @@
           <tr><td>Người lập · Ngày lập</td><td class="k">prepared_by, prepared_on</td><td>Như đầu bảng.</td></tr>
           <tr><td>Tổng thanh toán</td><td class="k">total_payable</td><td>Dòng TỔNG CỘNG của cột H.</td></tr>
           <tr><td>Đã gửi KT lúc</td><td class="k">sent_at, sent_by</td><td>Lần gửi gần nhất và người gửi. Trống khi chưa gửi. Bảng sửa sau lần gửi thì hiện thêm nhãn “đã sửa sau khi gửi”.</td></tr>
-          <tr><td>Lập bảng</td><td class="k">—</td><td>Nút mở bảng mới của dự án, đầu bảng điền sẵn theo quy tắc bên dưới.</td></tr>
+          <tr><td>Lập bảng tổng hợp nhân công</td><td class="k">—</td><td>Nút mở bảng mới của dự án, đầu bảng điền sẵn theo quy tắc bên dưới. <em>01/12/2026 · STT 17:</em> đổi tên từ “Lập bảng”; tiêu đề trang bảng mới (chưa lưu) là “Lập bảng tổng hợp nhân công mới”, bảng đã lưu giữ tiêu đề “Bảng tổng hợp đề nghị thanh toán nhân công”.</td></tr>
         </tbody>
       </table>
     </div>
@@ -250,10 +251,12 @@
           <tr><td>F</td><td>CÔNG NHẬT KHÁC</td><td class="k">daywork_other</td><td>Số tiền gõ tay.</td></tr>
           <tr><td>G</td><td>KHẤU TRỪ CÔNG NHẬT</td><td class="k">daywork_deduction</td><td>Số tiền gõ tay — cột duy nhất trừ khỏi H.</td></tr>
           <tr><td>H</td><td>SỐ TIỀN THANH TOÁN</td><td class="k">payable_amount</td><td><b>Hệ thống tính:</b> <code>C + D + E + F − G</code>. Chỉ đọc; được phép âm (hiện màu cảnh báo, xem quy tắc 4).</td></tr>
-          <tr><td>—</td><td>SỐ TK NGÂN HÀNG</td><td class="k">bank_account_no</td><td>Điền sẵn từ danh mục khi chọn tổ đội; sửa được trên dòng mà không đổi danh mục. Tên gõ tay thì để trống cho người lập nhập.</td></tr>
+          <tr><td>—</td><td>ĐÃ THANH TOÁN</td><td class="k">paid_amt</td><td><em>01/12/2026 · dòng 22 · <a href="PL-C.html#Q-792">Q-792</a>.</em> Số tiền P. TQT gõ — đã trả cho tổ đội trên bảng này. Không thuộc mẫu, không import, <b>không</b> đổi H; chỉ nuôi tab TH nhân công tổ đội - phòng TQT. Để trống là 0; có số thì dòng phải có tên tổ đội.</td></tr>
+          <tr><td>—</td><td>SỐ TK NGÂN HÀNG</td><td class="k">bank_account_no</td><td>Điền sẵn từ danh mục khi chọn tổ đội; sửa được trên dòng mà không đổi danh mục. Tên gõ tay thì để trống cho người lập nhập. Import đọc số TK lưu dạng số thành đủ chữ số (không ra dạng 1,9E+13).</td></tr>
+          <tr><td>—</td><td>CHỦ TÀI KHOẢN</td><td class="k">bank_account_holder</td><td><em>01/12/2026 · STT 18 · <a href="PL-C.html#Q-794">Q-794</a>.</em> Cột J của mẫu “Bangnhancong”. Gõ tay hoặc import; in ở Xuất Excel của bảng giữa Số TK và Ngân hàng.</td></tr>
           <tr><td>—</td><td>NGÂN HÀNG</td><td class="k">bank_name</td><td>Như trên.</td></tr>
           <tr><td>—</td><td>GHI CHÚ</td><td class="k">note</td><td>Chuỗi tự do của dòng.</td></tr>
-          <tr><td colspan="2"><b>TỔNG CỘNG</b></td><td class="k">—</td><td>Dòng cuối, hệ thống cộng từng cột C, D, E, F, G, H trên mọi dòng của bảng. Không lưu riêng.</td></tr>
+          <tr><td colspan="2"><b>TỔNG CỘNG</b></td><td class="k">—</td><td>Dòng cuối, hệ thống cộng từng cột C, D, E, F, G, H và Đã thanh toán trên mọi dòng của bảng. Không lưu riêng.</td></tr>
         </tbody>
       </table>
     </div>
@@ -428,6 +431,46 @@
       </table>
     </div>
 
+    <h4>Tham số — Import bảng theo mẫu “Bangnhancong”</h4>
+    <p><em>01/12/2026 · sheet 01.12.26 STT 18 · <a href="PL-C.html#Q-790">Q-790</a>, <a href="PL-C.html#Q-791">Q-791</a>.</em> Trên bảng đang lập hoặc đang sửa (người có <code>prj_crew_labor:write</code>), cạnh lưới tổ đội có <b>Import bảng</b> và <b>Tải file mẫu</b>. Chọn tệp → máy chủ đọc và trả bản xem trước (không lưu gì) → <b>Đưa vào bảng</b> thay các dòng tổ đội của bảng bằng các dòng của tệp và đặt kỳ theo tiêu đề → người lập xem lại, bấm <b>Lưu</b> như thường. Tệp không được lưu kèm; muốn giữ tệp thì đính kèm ở ô Tệp đính kèm. API: <code>POST /admin/projects/{id}/crew-labor/import/preview</code> (multipart <code>file</code>), <code>GET /admin/crew-labor/import-template</code>.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:26%">Mục</th><th style="width:18%">Đọc từ</th><th>Quy tắc</th></tr></thead>
+        <tbody>
+          <tr><td>Sheet</td><td class="k">“Bangnhancong”</td><td>Sheet tên Bangnhancong (so không phân biệt hoa thường, dấu); không có thì sheet đầu tiên có ô “TÊN TỔ ĐỘI”. Nhận mọi định dạng Excel như các màn import khác (<a href="PL-C.html#Q-447">Q-447</a>), tối đa 30 MB như import hồ sơ — chọn thẳng cả sổ Excel nhiều sheet của khách (01-12.xlsx, 13 MB) cũng được, hệ thống tìm sheet Bangnhancong. Tệp Xuất Excel của chính bảng cũng import lại được.</td></tr>
+          <tr><td>Tiêu đề cột</td><td class="k">hai dòng tiêu đề</td><td>Tìm theo <b>chữ</b>, không theo địa chỉ ô, trên hai dòng tiêu đề (CÔNG NHẬT SẢN LƯỢNG gộp trên KHẤU TRỪ CÔNG TY · KHẤU TRỪ CHÉO TỔ ĐỘI): TÊN TỔ ĐỘI → B; cột bắt đầu bằng “SẢN LƯỢNG” → C; KHẤU TRỪ CÔNG TY → D; KHẤU TRỪ CHÉO TỔ ĐỘI → E; CÔNG NHẬT KHÁC → F; KHẤU TRỪ CÔNG NHẬT → G; SỐ TIỀN THANH TOÁN → chỉ để so; SỐ TK NGÂN HÀNG · CHỦ TÀI KHOẢN · NGÂN HÀNG · GHI CHÚ → các cột cùng tên. Cột STT bỏ qua (hệ thống đánh lại).</td></tr>
+          <tr><td>Kỳ · tháng · năm</td><td class="k">tiêu đề A1</td><td>Từ chuỗi “… KỲ 1 THÁNG 11 NĂM 2026 …” (hoặc “Kỳ thanh toán: Kỳ 1 tháng 12/2026” của tệp xuất): kỳ 1 · 2 · 3, “công nhật tháng mm”. Đọc được thì đầu bảng đổi theo; không đọc được thì giữ kỳ đang chọn và cảnh báo.</td></tr>
+          <tr><td>Dự án</td><td class="k">tiêu đề, sau “DỰ ÁN”</td><td>Chỉ để đối chiếu: chuỗi không chứa mã hay tên dự án đang lập thì cảnh báo, vẫn đưa vào được.</td></tr>
+          <tr><td>Dòng tổ đội</td><td class="k">dưới tiêu đề tới “TỔNG CỘNG”</td><td>Ô tiền trống là 0; dòng trống bỏ qua; dòng có tiền mà không có tên tổ đội → từ chối tệp. Giá trị là số Excel đã lưu (mẫu không có công thức).</td></tr>
+          <tr><td>Số tiền thanh toán (H)</td><td class="k">cột H của tệp</td><td>Bảng luôn tự tính <code>C + D + E + F − G</code>; H của tệp chỉ để so — lệch ở dòng nào thì cảnh báo dòng đó, dòng TỔNG CỘNG lệch tổng các dòng cũng cảnh báo (<a href="PL-C.html#Q-791">Q-791</a>).</td></tr>
+          <tr><td>Thay dòng</td><td class="k">—</td><td>Mọi dòng tổ đội hiện có bị thay. Tổ đội trùng tên (không phân biệt hoa thường, dấu, khoảng trắng) với dòng cũ giữ liên kết danh mục và <b>Đã thanh toán</b> của dòng cũ — tên có nhiều dòng cũ thì cộng Đã thanh toán của chúng, và chỉ dòng đầu tiên cùng tên trong tệp nhận số đó (không nhân đôi); dòng cũ có Đã thanh toán mà tệp không có tổ cùng tên thì hộp xem trước cảnh báo “Đã thanh toán của … (tổng …) không có tổ đội cùng tên trong file — sẽ mất khi Lưu.”; tên trùng một tổ đội ở Danh mục tổ đội (<a href="PRJ-05.html">PRJ-05</a>) thì gắn tổ đó. Sản lượng theo đầu việc HĐ, người lập, ngày lập, tệp đính kèm giữ nguyên.</td></tr>
+          <tr><td>Tải file mẫu</td><td class="k">—</td><td>Tệp <code>mau-bang-nhan-cong.xlsx</code>, sheet “Bangnhancong”: tiêu đề mẫu, hai dòng tiêu đề cột A–L đúng như sheet của khách, một dòng trống, dòng TỔNG CỘNG.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Tham số — tab “TH nhân công tổ đội - phòng TQT”</h4>
+    <p><em>01/12/2026 · sheet 01.12.26 dòng 22 · <a href="PL-C.html#Q-792">Q-792</a>, <a href="PL-C.html#Q-793">Q-793</a>.</em> Tab thứ năm ở lớp ①, sau Đối chiếu công nhật. Chỉ đọc, quyền <code>prj_crew_labor:read</code> (không thêm mã quyền). Cộng <b>các bảng tổng hợp nhân công</b> (import hay gõ tay) — không đọc hồ sơ thanh toán tổ đội. Mỗi dòng là một cặp <b>dự án · tổ đội</b>: tổ đội là <b>tên</b> — tên trong danh mục nếu dòng đã gắn tổ ở <a href="PRJ-05.html">PRJ-05</a>, còn lại tên gõ — so không phân biệt hoa thường, dấu, khoảng trắng; nên cùng một tổ gõ tay ở bảng này và gắn danh mục ở bảng khác vẫn là một dòng (tên hiện là tên danh mục nếu có, không thì cách viết ở bảng mới nhất). Sắp theo mã dự án, tên tổ đội; dòng tổng cuối bảng; số âm tô đỏ như báo cáo tiến độ dự án. Bấm dòng mở các bảng của dự án. API <code>GET /admin/crew-labor/summary</code>, <code>/summary/export</code>.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:26%">Cột / bộ lọc</th><th style="width:18%">Mã</th><th>Quy tắc</th></tr></thead>
+        <tbody>
+          <tr><td>Từ tháng · Đến tháng</td><td class="k">from, to</td><td>Tháng / năm của bảng (mọi loại kỳ: kỳ 1–3, công nhật, khác), cả hai để trống được = mọi bảng. Từ sau Đến thì báo “Từ tháng phải trước hoặc bằng đến tháng.”</td></tr>
+          <tr><td>Dự án · Tổ đội</td><td class="k">projectId, crew</td><td>Dự án chọn trong các dự án đang có dòng; tổ đội gõ tìm (không phân biệt dấu). Xuất Excel dùng đúng bộ lọc.</td></tr>
+          <tr><td>Dự án</td><td class="k">project_code, project_name</td><td>Mã — tên dự án.</td></tr>
+          <tr><td>Mã HĐ</td><td class="k">app_project.contract_no</td><td>Mã hợp đồng của dự án — như cột Số HĐ của Tổng hợp nhân công tổ đội. Trống khi dự án chưa có.</td></tr>
+          <tr><td>Tổ đội</td><td class="k">crew_id / crew_name</td><td>Tên trong danh mục, hoặc tên gõ.</td></tr>
+          <tr><td>Khối lượng</td><td class="k">Σ output_amt</td><td>Tổng cột C (sản lượng được TT + khấu trừ VT, TI, phạt) trên các bảng.</td></tr>
+          <tr><td>CN khấu trừ Công ty</td><td class="k">Σ dw_company_ded</td><td>Tổng cột D.</td></tr>
+          <tr><td>CN khấu trừ tổ đội</td><td class="k">Σ dw_cross_ded</td><td>Tổng cột E.</td></tr>
+          <tr><td>CN khác</td><td class="k">Σ dw_other</td><td>Tổng cột F.</td></tr>
+          <tr><td>Đã thanh toán</td><td class="k">Σ paid_amt</td><td>Tổng cột Đã thanh toán P. TQT gõ trên dòng tổ đội (<a href="PL-C.html#Q-792">Q-792</a>).</td></tr>
+          <tr><td>Còn lại phải thanh toán</td><td class="k">remaining</td><td><b>Hệ thống tính:</b> <code>Σ H − Đã thanh toán</code>, với H = C + D + E + F − G. Khấu trừ công nhật G không có cột riêng trên tab nhưng đã nằm trong H, nên khi G ≠ 0 các cột hiện không cộng ra đúng Còn lại (<a href="PL-C.html#Q-792">Q-792</a>). Có thể âm (trả quá) — tô đỏ.</td></tr>
+          <tr><td>Xuất .xlsx</td><td class="k">—</td><td>Sheet “TH nhân công tổ đội”: tiêu đề, dòng khoảng tháng, STT + chín cột như màn hình, dòng TỔNG CỘNG là công thức SUM, số âm màu đỏ.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h4>Quy tắc nghiệp vụ</h4>
     <ol class="br">
       <li><b>Một chức năng thay hai màn hình cũ.</b> “Nhân công tổ đội” nằm trong nhóm P. TQT — Shopdrawing, thay PRJ-02 “Sản lượng thi công” và PRJ-03 “Thanh toán nhân công tổ đội”.<span class="then">Đúng yêu cầu khách hàng ở TQT.xlsx sheet “TQT-dự án” STT 1 và 12. Hai màn hình cũ và dữ liệu của chúng bỏ hẳn — migration <code>00196</code> xóa các bảng cũ; không có đường chuyển số liệu cũ sang bảng mới (<a href="PL-C.html#Q-344">Q-344</a>).</span></li>
@@ -466,6 +509,9 @@
       <li><b>Báo cáo có bản ở Báo cáo kế toán</b> <em>(30/11/2026 · STT 5 · <a href="PL-C.html#Q-743">Q-743</a>)</em>. Báo cáo kế toán có phân loại mới “Nhân công, lương” với mục Tổng hợp nhân công tổ đội — cùng màn hình, cùng số; tab ở TQT giữ nguyên.<span class="then">Mã quyền mới <code>acc_rpt_crew_labor:read</code> như mọi báo cáo kế toán (<a href="PL-B.html">PL-B</a>); API báo cáo nhận <code>prj_crew_labor:read</code> hoặc mã này. Hồ sơ và Đối chiếu công nhật không sao sang.</span></li>
       <li><b>Hồ sơ import không nuôi màn hình khác</b> <em>(<a href="PL-C.html#Q-736">Q-736</a>)</em>. Không vào Doanh thu theo TQT, không sinh đề nghị thanh toán <a href="ACC-05.html">ACC-05</a>, không đổi cột tổ đội của <a href="RPT-05.html">RPT-05</a>.<span class="then">Doanh thu theo TQT vẫn chỉ lấy phần sản lượng theo đầu việc HĐ của bảng tổng hợp (quy tắc 14).</span></li>
       <li><b>Quyền dùng lại mã của màn hình.</b> <code>prj_crew_labor:write</code> — import, ghi đè, xóa hồ sơ. <code>prj_crew_labor:read</code> — xem hồ sơ (cả tab Hồ sơ tổ đội), tải tệp gốc, xem và xuất tab Tổng hợp nhân công tổ đội, xem Đối chiếu công nhật.<span class="then">Cùng những người lập và đọc bảng nhân công (<a href="PL-B.html">PL-B</a>). Riêng bản báo cáo ở Báo cáo kế toán có thêm <code>acc_rpt_crew_labor:read</code> (<a href="PL-C.html#Q-743">Q-743</a>).</span></li>
+      <li><b>Import bảng là cách điền nhanh, không phải chứng từ riêng</b> <em>(01/12/2026 · STT 18 · <a href="PL-C.html#Q-790">Q-790</a>)</em>. Tệp mẫu “Bangnhancong” đổ vào chính bảng tổng hợp đang lập; bấm Lưu mới ghi, import lại là thay các dòng tổ đội rồi Lưu.<span class="then">Mẫu “Bangnhancong” có đúng các cột của bảng (C–H, số TK, ngân hàng, ghi chú) cộng Chủ tài khoản, nên không cần bảng dữ liệu thứ hai. Đã thanh toán và liên kết danh mục giữ theo tên tổ đội.</span></li>
+      <li><b>Bảng giữ công thức H của mình</b> <em>(<a href="PL-C.html#Q-791">Q-791</a>)</em>. Số tiền thanh toán của tệp chỉ để so; lệch thì cảnh báo.<span class="then">Mẫu 01.12 lưu số, không lưu công thức; dòng TỔNG CỘNG của mẫu ghi 1.184.693.247, cộng mười dòng được 1.184.693.248 — bảng lấy tổng các dòng.</span></li>
+      <li><b>TH nhân công tổ đội - phòng TQT cộng bảng tổng hợp</b> <em>(01/12/2026 · dòng 22 · <a href="PL-C.html#Q-792">Q-792</a>, <a href="PL-C.html#Q-793">Q-793</a>)</em>. Mỗi dự án · tổ đội một dòng: Khối lượng = ΣC, ba cột công nhật = ΣD, ΣE, ΣF, Đã thanh toán = Σ số P. TQT gõ, Còn lại = ΣH − Đã thanh toán.<span class="then">Khác tab Tổng hợp nhân công tổ đội (đọc hồ sơ HSTĐ, số lũy kế) — tab này cộng các bảng đề nghị thanh toán theo khoảng tháng. Hệ thống không đọc phiếu chi của kế toán để biết đã trả bao nhiêu; nguồn Đã thanh toán chờ khách xác nhận.</span></li>
     </ol>
 
     <h4>Kiểm tra dữ liệu &amp; thông điệp</h4>
@@ -497,7 +543,13 @@
           <tr><td>Mã dự án trong tên tệp khác · HSTĐ</td><td>Tên tệp có mã dự án (<code>…KH_0132-HSTĐ-…</code>) khác mã dự án đang mở</td><td>“Tên tệp mang mã {mã trong tệp}, khác dự án đang mở {mã dự án} — kiểm tra lại trước khi lưu.” <em>(cảnh báo, vẫn lưu)</em></td></tr>
           <tr><td>Trùng kỳ · HSTĐ</td><td>Đã có hồ sơ cùng dự án · tổ đội · năm · tháng · kỳ</td><td>Hộp hỏi: “Đã có hồ sơ {tổ đội} Kỳ {k} tháng {mm}/{yyyy} nhập lúc {thời điểm} — xác nhận ghi đè?” Đồng ý → ghi đè; Hủy → không lưu. Máy chủ trả 409 khi chưa xác nhận.</td></tr>
           <tr><td>Báo cáo thiếu kỳ</td><td>Tab Tổng hợp nhân công tổ đội chưa chọn năm, tháng hoặc kỳ</td><td>“Chọn năm, tháng và kỳ của báo cáo.”</td></tr>
-          <tr><td>Không có quyền ghi</td><td>Người dùng chỉ có <code>prj_crew_labor:read</code></td><td>Nút Lập bảng, Lưu, Xóa, Gửi Kế toán không hiện; <em>30/11/2026:</em> nút Import hồ sơ, Xóa hồ sơ cũng không hiện; máy chủ trả 403 nếu gọi thẳng.</td></tr>
+          <tr><td>Không có quyền ghi</td><td>Người dùng chỉ có <code>prj_crew_labor:read</code></td><td>Nút Lập bảng tổng hợp nhân công, Lưu, Xóa, Gửi Kế toán không hiện; <em>30/11/2026:</em> nút Import hồ sơ, Xóa hồ sơ cũng không hiện; <em>01/12/2026:</em> Import bảng, Tải file mẫu cũng không hiện; máy chủ trả 403 nếu gọi thẳng.</td></tr>
+          <tr><td>Tệp không phải bảng nhân công · Import bảng</td><td>Không sheet nào có ô “TÊN TỔ ĐỘI”, hoặc không có cột “SẢN LƯỢNG…”</td><td>“File không có bảng nhân công: không thấy cột “TÊN TỔ ĐỘI” (mẫu sheet “Bangnhancong”).” <em>(chặn)</em></td></tr>
+          <tr><td>Dòng có tiền thiếu tên · Import bảng</td><td>Ô tổ đội trống nhưng có số ở C–G</td><td>“Dòng {n} của sheet “{sheet}” có số tiền nhưng chưa có tên tổ đội.” <em>(chặn)</em></td></tr>
+          <tr><td>Ô chữ / ô lỗi ở cột tiền · Import bảng</td><td>Ô C–H không phải số hoặc là <code>#REF!</code>…</td><td>“Ô {sheet}!{ô} phải là số, đang là “{giá trị}”.” / “Ô {sheet}!{ô} là lỗi công thức…” <em>(chặn)</em></td></tr>
+          <tr><td>H lệch · Import bảng</td><td>H của tệp ≠ C+D+E+F−G, hoặc TỔNG CỘNG ≠ tổng các dòng</td><td>“Dòng {n} ({tổ}): file ghi số tiền thanh toán …, bảng tính C+D+E+F−G = … — bảng giữ số tính.” / “Dòng TỔNG CỘNG của file ghi …, cộng các dòng được … — bảng lấy tổng các dòng (…).” <em>(cảnh báo)</em></td></tr>
+          <tr><td>Kỳ không đọc được · Import bảng</td><td>Tiêu đề không có “KỲ k THÁNG mm”</td><td>“Không đọc được kỳ / tháng từ tiêu đề … — chọn kỳ trên bảng trước khi lưu.” <em>(cảnh báo; kỳ giữ nguyên)</em></td></tr>
+          <tr><td>Dự án trong tiêu đề khác · Import bảng</td><td>Chuỗi sau “DỰ ÁN” không chứa mã hoặc tên dự án đang lập</td><td>“Tiêu đề file ghi dự án “{chuỗi}”, không khớp dự án đang lập bảng ({mã}) — kiểm tra lại dự án.” <em>(cảnh báo)</em></td></tr>
         </tbody>
       </table>
     </div>
@@ -506,7 +558,7 @@
     <ol class="exp">
       <li>Bấm “Nhân công tổ đội” trong nhóm P. TQT là thấy danh sách mọi dự án; một dự án vừa tạo ở P. Đấu thầu có mặt ngay, không cần thao tác đồng bộ.</li>
       <li>Mở một dự án thấy các bảng đã lập, mới nhất lên đầu, kèm tổng thanh toán và thời điểm đã gửi Kế toán.</li>
-      <li>“Lập bảng” mở đúng bố cục sheet “nhancong”: đầu bảng Người lập · Ngày lập · Kỳ thanh toán, tiêu đề, đầu cột hai tầng, dòng TỔNG CỘNG.</li>
+      <li>“Lập bảng tổng hợp nhân công” mở đúng bố cục sheet “nhancong”: đầu bảng Người lập · Ngày lập · Kỳ thanh toán, tiêu đề, đầu cột hai tầng, dòng TỔNG CỘNG.</li>
       <li>Chọn một tổ đội từ danh mục là có ngay số tài khoản và ngân hàng; gõ một tên chưa có trong danh mục vẫn lưu được dòng.</li>
       <li>Gõ năm khoản C–G là cột H và dòng TỔNG CỘNG tính lại ngay khi rời ô.</li>
       <li>Lưu không bị chặn bởi bảng giá khoán, đơn giá chuẩn hay sản lượng — những thứ đó không còn là điều kiện của màn hình này.</li>
@@ -528,6 +580,9 @@
       <li>Danh sách hồ sơ lọc theo kỳ, tổ đội; tab Hồ sơ tổ đội lọc thêm theo dự án.</li>
       <li>Kế toán mở Báo cáo kế toán › Nhân công, lương › Tổng hợp nhân công tổ đội thấy đúng số như tab ở TQT.</li>
       <li>Bảng báo cáo và tệp .xlsx kẻ cột, tiêu đề căn giữa, nhóm cột mỗi nhóm một màu, cách một dòng giữa hai vùng.</li>
+      <li>Nút trên danh sách bảng của dự án đọc “Lập bảng tổng hợp nhân công”.</li>
+      <li>Chọn tệp theo mẫu “Bangnhancong” là thấy ngay các dòng tổ đội, kỳ đọc từ tiêu đề và các cảnh báo; Đưa vào bảng rồi Lưu là có bảng, không phải gõ lại.</li>
+      <li>Tab TH nhân công tổ đội - phòng TQT cho mỗi dự án · tổ đội: Khối lượng, ba cột công nhật, Đã thanh toán, Còn lại phải thanh toán; lọc theo tháng, dự án, tổ đội; xuất .xlsx.</li>
     </ol>
 
     <h4>Mockup UI — Nhân công tổ đội › Dự án › Bảng tổng hợp</h4>
@@ -582,7 +637,7 @@
         <thead><tr><th style="width:92px">Mã</th><th style="width:24%">Tiền đề</th><th style="width:28%">Thao tác</th><th>Kết quả kỳ vọng</th></tr></thead>
         <tbody>
           <tr><td>UAT-ORD12-1</td><td>P. Đấu thầu vừa khởi tạo dự án mới từ hợp đồng</td><td>KS TQT mở Nhân công tổ đội</td><td>Dự án mới có trong danh sách, số bảng 0, kỳ gần nhất trống</td></tr>
-          <tr><td>UAT-ORD12-2</td><td>Dự án HCM_0044 chưa có bảng</td><td>Bấm Lập bảng</td><td>Người lập là người đang đăng nhập (thuộc P. TQT), ngày lập hôm nay, tháng và năm theo ngày lập; bảng trống có dòng TỔNG CỘNG bằng 0</td></tr>
+          <tr><td>UAT-ORD12-2</td><td>Dự án HCM_0044 chưa có bảng</td><td>Bấm Lập bảng tổng hợp nhân công</td><td>Người lập là người đang đăng nhập (thuộc P. TQT), ngày lập hôm nay, tháng và năm theo ngày lập; bảng trống có dòng TỔNG CỘNG bằng 0</td></tr>
           <tr><td>UAT-ORD12-3</td><td>Tiếp UAT-2</td><td>Thêm dòng LÊ KIM TÀI: E = 335.000, F = 12.790.000, các ô khác 0</td><td>H = 13.125.000; TỔNG CỘNG cột H = 13.125.000</td></tr>
           <tr><td>UAT-ORD12-4</td><td>Tiếp UAT-3</td><td>Thêm dòng có C = 85.400.000, F = 3.600.000, G = 1.200.000</td><td>H = 87.800.000 (G trừ, F cộng); TỔNG CỘNG H = 100.925.000</td></tr>
           <tr><td>UAT-ORD12-5</td><td>Tổ TD-004 trong danh mục có số TK và ngân hàng</td><td>Chọn TD-004 ở ô tên tổ đội, sửa số TK trên dòng, lưu</td><td>Số TK, ngân hàng điền sẵn; sửa trên dòng lưu được; danh mục <a href="PRJ-05.html">PRJ-05</a> giữ số TK cũ</td></tr>
@@ -593,7 +648,7 @@
           <tr><td>UAT-ORD12-10</td><td>Bảng có 3 dòng, chưa gửi</td><td>Bấm Gửi Kế toán</td><td>Cột “Đã gửi KT lúc” có thời điểm và người gửi; mọi tài khoản thuộc P. Kế toán nhận thông báo <code>crew_labor_sent</code></td></tr>
           <tr><td>UAT-ORD12-11</td><td>Tiếp UAT-10</td><td>Sửa một số tiền, lưu, gửi lại</td><td>Sửa được; lớp ② hiện “đã sửa sau khi gửi” cho tới lần gửi lại; P. Kế toán nhận thông báo thứ hai</td></tr>
           <tr><td>UAT-ORD12-12</td><td>Bảng ở UAT-4</td><td>Xuất .xlsx</td><td>Tệp có đầu bảng, tiêu đề, đầu cột hai tầng với hàng A–H, dòng TỔNG CỘNG; cột H là công thức và ra đúng số trên màn hình</td></tr>
-          <tr><td>UAT-ORD12-13</td><td>Kế toán viên đăng nhập</td><td>Mở một bảng</td><td>Xem và xuất được; không có nút Lập bảng, Lưu, Xóa, Gửi Kế toán</td></tr>
+          <tr><td>UAT-ORD12-13</td><td>Kế toán viên đăng nhập</td><td>Mở một bảng</td><td>Xem và xuất được; không có nút Lập bảng tổng hợp nhân công, Lưu, Xóa, Gửi Kế toán</td></tr>
           <tr><td>UAT-ORD12-14</td><td>Dòng có C = 0, G = 500.000</td><td>Rời ô</td><td>H = −500.000 hiện màu cảnh báo kèm thông điệp; bảng vẫn lưu được</td></tr>
           <tr><td>UAT-ORD12-15</td><td>Lập bảng mới</td><td>Chọn tệp <code>bang-ky1.pdf</code> ở ô Tệp đính kèm, bấm Lưu; lập một bảng khác không chọn tệp</td><td>Cả hai bảng lưu được; bảng thứ nhất hiện <code>bang-ky1.pdf</code> và tải về được, bảng thứ hai hiện ô tệp trống</td></tr>
           <tr><td>UAT-ORD12-16</td><td>Tiếp UAT-15</td><td>KS TQT tải <code>bang-ky1-sua.xlsx</code> lên bảng thứ nhất; sau đó Kế toán viên mở bảng</td><td>Bảng chỉ còn <code>bang-ky1-sua.xlsx</code>; Kế toán viên tải về được, không có nút tải lên hay xóa tệp</td></tr>
@@ -622,6 +677,13 @@
           <tr><td>UAT-ORD12-44-3011</td><td>Hai dự án khác vùng (HCM, NT) đều có hồ sơ kỳ 2 tháng 09/2026</td><td>Xem báo cáo; Xuất .xlsx</td><td>Giữa dòng HCM và dòng NT có một dòng trống; mọi ô kẻ khung, bốn nhóm cột bốn màu; tệp .xlsx: A1:A2 gộp “Vùng miền”, dòng trống giữa hai vùng, nền nhóm cột đúng màu mẫu, dòng tổng SUM qua cả dòng trống (<a href="PL-C.html#Q-745">Q-745</a>)</td></tr>
           <tr><td>UAT-ORD12-45-3011</td><td>Người dùng chỉ có <code>acc_rpt_crew_labor:read</code></td><td>Mở Báo cáo kế toán › Nhân công, lương › Tổng hợp nhân công tổ đội; mở TQT — Shopdrawing › Nhân công tổ đội</td><td>Báo cáo hiện đủ, lọc và xuất .xlsx được, bấm dòng không mở hồ sơ; màn hình TQT báo không có quyền; API danh sách hồ sơ và Đối chiếu công nhật trả 403 (<a href="PL-C.html#Q-743">Q-743</a>)</td></tr>
           <tr><td>UAT-ORD12-46-3011</td><td>Hồ sơ của nhiều dự án, nhiều kỳ</td><td>Tab Hồ sơ tổ đội: chọn năm 2026, tháng 9, kỳ 2; rồi chọn dự án <code>KH_0132</code>; rồi chọn tổ Nguyễn Văn Hải</td><td>Mỗi bước danh sách hẹp lại đúng theo bộ lọc; Xóa lọc trả về tất cả (<a href="PL-C.html#Q-742">Q-742</a>)</td></tr>
+          <tr><td>UAT-ORD12-47-0112</td><td>Dự án chưa có bảng, người có <code>prj_crew_labor:write</code></td><td>Mở dự án</td><td>Nút góc phải đọc “Lập bảng tổng hợp nhân công”; bấm vào, tiêu đề trang “Lập bảng tổng hợp nhân công mới”</td></tr>
+          <tr><td>UAT-ORD12-48-0112</td><td>Tệp sheet “Bangnhancong” của 01-12.xlsx (10 tổ đội, tiêu đề “… KỲ 1 THÁNG 11 NĂM 2026 DỰ ÁN CHÙA MINH CHÂU_HN_0008”)</td><td>Lập bảng mới ở dự án <code>KH_0018</code>, Import bảng, chọn tệp</td><td>Xem trước 10 dòng; Kỳ 1 tháng 11/2026; tổng C 1.176.608.248 · F 8.085.000 · H 1.184.693.248; hai cảnh báo: TỔNG CỘNG của tệp 1.184.693.247 lệch tổng dòng, dự án trong tiêu đề khác KH_0018; số TK 14 chữ số hiện đủ (<a href="PL-C.html#Q-791">Q-791</a>)</td></tr>
+          <tr><td>UAT-ORD12-49-0112</td><td>Tiếp UAT-48</td><td>Đưa vào bảng, gõ Đã thanh toán 50.000.000 cho hai tổ đầu, Lưu</td><td>Bảng Kỳ 1 tháng 11/2026 có 10 dòng, Tổng thanh toán 1.184.693.248; dòng thứ ba F 1.102.500, H 54.443.336, chủ TK hiện đúng</td></tr>
+          <tr><td>UAT-ORD12-50-0112</td><td>Tiếp UAT-49</td><td>Import lại cùng tệp vào bảng đó, Đưa vào bảng, Lưu</td><td>Vẫn 10 dòng (thay, không cộng dồn); hai tổ đầu giữ Đã thanh toán 50.000.000; sản lượng theo đầu việc HĐ không đổi (<a href="PL-C.html#Q-790">Q-790</a>)</td></tr>
+          <tr><td>UAT-ORD12-51-0112</td><td>Tiếp UAT-49</td><td>Mở tab TH nhân công tổ đội - phòng TQT, Từ tháng = Đến tháng = 11/2026</td><td>10 dòng dự án KH_0018, Mã HĐ của dự án; TỔ ĐỘI 01: Khối lượng 68.812.188 · Đã thanh toán 50.000.000 · Còn lại 18.812.188; dòng tổng Khối lượng 1.176.608.248 · CN khác 8.085.000 · Đã thanh toán 100.000.000 · Còn lại 1.084.693.248 (<a href="PL-C.html#Q-792">Q-792</a>)</td></tr>
+          <tr><td>UAT-ORD12-52-0112</td><td>Tiếp UAT-51</td><td>Đổi Từ tháng sang 12/2026; rồi xóa lọc; Xuất Excel</td><td>Tháng 12: không có dòng; xóa lọc: lại 10 dòng; tệp .xlsx có chín cột như màn hình và dòng TỔNG CỘNG SUM</td></tr>
+          <tr><td>UAT-ORD12-53-0112</td><td>Tổ có Đã thanh toán lớn hơn H</td><td>Xem tab TH nhân công tổ đội - phòng TQT</td><td>Còn lại phải thanh toán âm, tô đỏ</td></tr>
           <tr><td>UAT-ORD12-35-3011</td><td>Tiếp UAT-33</td><td>Đổi kỳ báo cáo sang kỳ 1 tháng 10/2026, rồi sang kỳ 1 tháng 09/2026</td><td>Kỳ 1 tháng 10: vẫn ba dòng, số như UAT-33, kèm chữ nhỏ “Kỳ 2 tháng 09/2026”; kỳ 1 tháng 09: không có dòng nào (chưa có hồ sơ tới kỳ đó)</td></tr>
           <tr><td>UAT-ORD12-36-3011</td><td>Tiếp UAT-35; import thêm hồ sơ Nguyễn Văn Hải kỳ 1 tháng 10/2026</td><td>Báo cáo kỳ 1 tháng 10/2026</td><td>Dòng Nguyễn Văn Hải lấy số của hồ sơ kỳ 1 tháng 10 — không cộng với hồ sơ kỳ 2 tháng 09</td></tr>
           <tr><td>UAT-ORD12-37-3011</td><td>Tiếp UAT-33</td><td>Xuất .xlsx</td><td>Tệp đúng bố cục “Nhancongtodoi”: hai tầng tiêu đề, cột đầu Vùng miền, ba dòng, dòng tổng; số khớp màn hình</td></tr>
@@ -632,7 +694,7 @@
     </div>
 
     <h4>Liên kết</h4>
-    <p class="links"><a href="PRJ-05.html">PRJ-05 danh mục tổ đội — tên, số TK, ngân hàng</a><a href="BID-05.html">BID-05 khởi tạo dự án</a><a href="PF-01.html">PF-01 danh mục dự án</a><a href="PF-04.html">PF-04 thông báo crew_labor_sent</a><a href="ACC-05.html">ACC-05 đề nghị thanh toán dòng nhập tay</a><a href="PRJ-01.html">PRJ-01 giá khoán tổ đội — không còn là điều kiện</a><a href="PF-06.html">PF-06 đơn giá tổ đội chuẩn — không còn là điều kiện</a><a href="RPT-05.html">RPT-05 cột tổ đội nhập tay</a><a href="PL-B.html">PL-B quyền prj_crew_labor</a><a href="PL-C.html#Q-344">Q-344 thay PRJ-02, PRJ-03</a><a href="PL-C.html#Q-400">Q-400 tệp đính kèm của bảng</a><a href="ORD-01.html">ORD-01 hồ sơ Thanh toán giá trị vật tư</a><a href="BID-05.html">BID-05 import dữ liệu HĐ — đầu việc, đơn giá HĐ</a><a href="ACC-08.html">ACC-08 phân bổ chi phí chung theo Doanh thu theo TQT</a><a href="PL-C.html#Q-699">Q-699</a><a href="PL-C.html#Q-700">Q-700</a><a href="PL-C.html#Q-701">Q-701</a><a href="PL-C.html#Q-702">Q-702</a><a href="PL-C.html#Q-703">Q-703</a><a href="PL-C.html#Q-704">Q-704</a><a href="PL-C.html#Q-705">Q-705</a><a href="PL-C.html#Q-706">Q-706</a><a href="PF-01.html">PF-01 Nhóm dự án — cột Vùng miền của Tổng hợp nhân công tổ đội</a><a href="ACC-05.html">ACC-05 — hồ sơ import không sinh đề nghị thanh toán</a><a href="RPT-05.html">RPT-05 — hồ sơ import không đổi cột tổ đội</a><a href="PL-C.html#Q-730">Q-730</a><a href="PL-C.html#Q-731">Q-731</a><a href="PL-C.html#Q-732">Q-732</a><a href="PL-C.html#Q-733">Q-733</a><a href="PL-C.html#Q-734">Q-734</a><a href="PL-C.html#Q-735">Q-735</a><a href="PL-C.html#Q-736">Q-736</a></p>
+    <p class="links"><a href="PRJ-05.html">PRJ-05 danh mục tổ đội — tên, số TK, ngân hàng</a><a href="BID-05.html">BID-05 khởi tạo dự án</a><a href="PF-01.html">PF-01 danh mục dự án</a><a href="PF-04.html">PF-04 thông báo crew_labor_sent</a><a href="ACC-05.html">ACC-05 đề nghị thanh toán dòng nhập tay</a><a href="PRJ-01.html">PRJ-01 giá khoán tổ đội — không còn là điều kiện</a><a href="PF-06.html">PF-06 đơn giá tổ đội chuẩn — không còn là điều kiện</a><a href="RPT-05.html">RPT-05 cột tổ đội nhập tay</a><a href="PL-B.html">PL-B quyền prj_crew_labor</a><a href="PL-C.html#Q-344">Q-344 thay PRJ-02, PRJ-03</a><a href="PL-C.html#Q-400">Q-400 tệp đính kèm của bảng</a><a href="ORD-01.html">ORD-01 hồ sơ Thanh toán giá trị vật tư</a><a href="BID-05.html">BID-05 import dữ liệu HĐ — đầu việc, đơn giá HĐ</a><a href="ACC-08.html">ACC-08 phân bổ chi phí chung theo Doanh thu theo TQT</a><a href="PL-C.html#Q-699">Q-699</a><a href="PL-C.html#Q-700">Q-700</a><a href="PL-C.html#Q-701">Q-701</a><a href="PL-C.html#Q-702">Q-702</a><a href="PL-C.html#Q-703">Q-703</a><a href="PL-C.html#Q-704">Q-704</a><a href="PL-C.html#Q-705">Q-705</a><a href="PL-C.html#Q-706">Q-706</a><a href="PF-01.html">PF-01 Nhóm dự án — cột Vùng miền của Tổng hợp nhân công tổ đội</a><a href="ACC-05.html">ACC-05 — hồ sơ import không sinh đề nghị thanh toán</a><a href="RPT-05.html">RPT-05 — hồ sơ import không đổi cột tổ đội</a><a href="PL-C.html#Q-730">Q-730</a><a href="PL-C.html#Q-731">Q-731</a><a href="PL-C.html#Q-732">Q-732</a><a href="PL-C.html#Q-733">Q-733</a><a href="PL-C.html#Q-734">Q-734</a><a href="PL-C.html#Q-735">Q-735</a><a href="PL-C.html#Q-736">Q-736</a><a href="PL-C.html#Q-790">Q-790</a><a href="PL-C.html#Q-791">Q-791</a><a href="PL-C.html#Q-792">Q-792</a><a href="PL-C.html#Q-793">Q-793</a><a href="PL-C.html#Q-794">Q-794</a></p>
   </div>
 </section>
 <div class="filefoot">
