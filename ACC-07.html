@@ -328,6 +328,7 @@
       <li>Nhập sao kê ngân hàng hàng loạt được từ tệp và tự khớp theo số tiền, ngày, nội dung chuyển khoản.</li>
       <li>Chỉ Kế toán trưởng, Admin và người được chọn quỹ ở “Quỹ được xem” (<a href="PF-02.html">PF-02</a>) thấy quỹ đó — Mỹ Duyên chọn 1112 chỉ thấy quỹ nhà máy; thủ quỹ chọn 111 + 112 thấy mọi quỹ; kế toán không được chọn quỹ nào không thấy quỹ, chứng từ, sao kê nào <em>(sheet góp ý 06.11.2026 · dòng 2–3 · <a href="PL-C.html#Q-197">Q-197</a>)</em>.</li>
       <li>Sổ quỹ và danh sách chứng từ lọc được theo từng cột như Excel; mở chứng từ rồi quay lại vẫn đúng quỹ, đúng tab và đúng bộ lọc đã chọn.</li>
+      <li>Danh sách chứng từ thu chi và sổ quỹ có nút tăng / giảm số thập phân như Phiếu kế toán; bấm là cột Số tiền, Thu, Chi, Số dư đổi số chữ số lẻ, tải lại trang vẫn giữ <em>(<a href="PL-C.html#Q-761">Q-761</a>)</em>.</li>
     </ol>
 
     <h4>Mockup UI — Tài chính › Sổ quỹ &amp; ngân hàng</h4>
@@ -399,6 +400,7 @@
       <li><b>Lọc theo từng cột</b> <em>(sheet 23.11.2026 · <a href="PL-C.html#Q-461">Q-461</a>, quy ước ở <a href="PF-01.html">PF-01</a>)</em>. Mỗi tiêu đề cột của <b>Sổ quỹ</b> và <b>Chứng từ</b> có nút lọc. Sổ quỹ: Số phiếu, Diễn giải, Đối tượng, Dự án, Tài khoản chọn giá trị (tick); Ngày lọc từ – đến; Thu, Chi, Số dư lọc từ – đến (phía không phát sinh tính là 0). Chứng từ: Số phiếu, Loại, Đối tượng, Dự án (phiếu chi nhiều công trình ra khi tick một trong các công trình), Chứng từ nguồn, Trạng thái chọn giá trị; Ngày, Số tiền lọc từ – đến.<span class="then">Lọc cột chồng lên kỳ, tài khoản hạch toán và ô tìm; hai tab giữ bộ lọc cột riêng của mình. Số dư luỹ kế vẫn tính trên cả quỹ, lọc chỉ ẩn dòng.</span></li>
       <li><b>Bấm dòng mở chứng từ</b> <em>(sheet 27.11.2026 · mục 14 · <a href="PL-C.html#Q-603">Q-603</a>)</em>. Ở tab Chứng từ, bấm dòng mở chứng từ (như nút Sửa); ở Sổ quỹ, bấm dòng mở chứng từ tiền của dòng, dòng do phiếu kế toán ghi thì mở phiếu kế toán.<span class="then">Người không có quyền sửa, chứng từ đã hủy hoặc thuộc kỳ đã khóa thấy thông báo kèm link sang phiếu kế toán; ← về đúng quỹ, tab và bộ lọc đã mở.</span></li>
       <li><b>Quay lại giữ nguyên quỹ, tab và bộ lọc</b> <em>(sheet 23.11.2026 · <a href="PL-C.html#Q-463">Q-463</a>)</em>. Quỹ đang chọn, tab, kỳ, tài khoản hạch toán, ô tìm, lọc cột và sắp xếp nằm trong địa chỉ trang.<span class="then">Mở chứng từ, sửa, rồi bấm ←, Hủy, Lưu hoặc Back của trình duyệt — về đúng danh sách như lúc rời đi.</span></li>
+      <li><b>Tăng / giảm số thập phân trên danh sách</b> <em>(sheet 01.12.26 · STT 9 · <a href="PL-C.html#Q-761">Q-761</a>)</em>. Thanh công cụ của danh sách chứng từ thu chi và sổ quỹ (Thu chi và sổ quỹ) có cặp nút “Giảm số thập phân” / “Tăng số thập phân” như danh sách Phiếu kế toán (<a href="ACC-08.html">ACC-08</a>): 0–5 chữ số cho cột Số tiền (chứng từ) và Thu, Chi, Số dư (sổ quỹ), nhớ riêng theo trang trên máy đó; chưa bấm thì mỗi cột hiện như cũ, lần bấm đầu tính từ 2. Hai bảng cùng một trang nên chung một lựa chọn; tệp Excel của sổ quỹ giữ định dạng số của nó.<span class="then">Chỉ đổi cách hiển thị trên danh sách — số lưu, ô nhập trên phiếu và tệp xuất không đổi.</span></li>
     </ol>
 
     <h4>Kiểm tra dữ liệu &amp; thông điệp</h4>
@@ -463,6 +465,7 @@
           <tr><td>UAT-ACC07-32</td><td>Quỹ 1111 có phiếu chi PC-0012 “Chi tạm ứng Cảng 1” <em>(sheet “Hôm nay” 19/11/2026 · STT 3 · <a href="PL-C.html#Q-434">Q-434</a>, quy tắc ở <a href="PF-01.html">PF-01</a>)</em></td><td>Ở tab Chứng từ gõ “pc 0012”; ở tab Sổ quỹ gõ “cang 1”</td><td>Danh sách còn PC-0012; sổ quỹ còn dòng của PC-0012</td></tr>
           <tr><td>UAT-ACC07-33</td><td>Đang lập phiếu chi TM 1 dòng Nợ 6427 / Có 1111, 500.000</td><td>Bấm Sao chép dòng; sửa số tiền dòng mới thành 300.000; Lưu nháp</td><td>Dòng mới chèn dưới dòng 1, cùng TK, đối tượng, dự án; tổng bảng kê 800.000; chứng từ lưu 2 dòng</td></tr>
           <tr><td>UAT-ACC07-34</td><td>Quỹ 1111 có 7 phiếu thu và 14 phiếu chi <em>(sheet 23.11.2026 · <a href="PL-C.html#Q-461">Q-461</a>, <a href="PL-C.html#Q-463">Q-463</a>)</em></td><td>Tab Chứng từ, lọc cột Loại tick “Phiếu thu TM”; gõ “PT”; bấm Sửa ở dòng đầu; bấm ←</td><td>Danh sách chỉ còn 7 phiếu thu; quay lại vẫn quỹ 1111, tab Chứng từ, chữ “PT” và lọc Loại đang bật, vẫn 7 dòng</td></tr>
+          <tr><td>UAT-ACC07-35</td><td>Quỹ 1111 có phiếu thu 2.500.000 <em>(sheet 01.12.26 STT 9 · <a href="PL-C.html#Q-761">Q-761</a>)</em></td><td>Mở Thu chi và sổ quỹ; bấm Tăng số thập phân hai lần</td><td>Số tiền của chứng từ hiện 2.500.000,0000; cột Thu, Chi, Số dư của sổ quỹ cũng 4 chữ số lẻ; Xuất Excel sổ quỹ như trước</td></tr>
         </tbody>
       </table>
     </div>
