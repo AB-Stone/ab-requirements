@@ -153,7 +153,7 @@
           <tr><td>Tình trạng hồ sơ quyết toán</td><td class="k">settlement_status</td><td>Chọn 1</td><td class="c">—</td><td><em>Chưa quyết toán</em> (<code>unsettled</code>) · <em>Quyết toán</em> (<code>settled</code>) · để trống.</td></tr>
           <tr><td>Hồ sơ tổ đội — giá trị sản lượng TC thực tế · đã thanh toán</td><td class="k">crew_value_actual, crew_value_paid</td><td>Số tiền</td><td class="c">—</td><td>Nhập tay, không âm.</td></tr>
           <tr><td>Cán bộ phụ trách</td><td class="k">owner_name</td><td>Chuỗi</td><td class="c">—</td><td>Gõ tự do như trên sheet (“ANH A”), tối đa 255 ký tự; không chọn từ danh sách người dùng.</td></tr>
-          <tr><td>Ngày ký BBDVSD</td><td class="k">handover_date</td><td>Ngày</td><td class="c">—</td><td><em>Mới 01/12/2026 · <a href="PL-C.html#Q-751">Q-751</a>.</em> Ngày ký biên bản đưa vào sử dụng; Theo dõi tiến độ dự án (<a href="RPT-01.html">RPT-01</a> báo cáo 24) tính hạn bảo hành từ ngày này (<a href="PL-C.html#Q-752">Q-752</a>).</td></tr>
+          <tr><td>Ngày ký BB bàn giao đưa vào sử dụng</td><td class="k">handover_date</td><td>Ngày</td><td class="c">—</td><td><em>Mới 01/12/2026 · <a href="PL-C.html#Q-751">Q-751</a>.</em> Ngày ký biên bản đưa vào sử dụng; Theo dõi tiến độ dự án (<a href="RPT-01.html">RPT-01</a> báo cáo 24) tính hạn bảo hành từ ngày này (<a href="PL-C.html#Q-752">Q-752</a>).</td></tr>
           <tr><td>Tiến độ thi công</td><td class="k">progress_status</td><td>Chọn 1</td><td class="c">—</td><td><em>Mới 01/12/2026 · <a href="PL-C.html#Q-753">Q-753</a>.</em> <em>Chờ MB thi công</em> (<code>waiting_site</code>) · <em>Đang thi công</em> (<code>in_progress</code>) · <em>Đã thi công xong</em> (<code>completed</code>) · <em>Ngưng thực hiện</em> (<code>suspended</code>) · để trống.</td></tr>
           <tr><td>Ghi chú tiến độ</td><td class="k">progress_note</td><td>Chuỗi</td><td class="c">—</td><td><em>Mới 01/12/2026.</em> Cột Ghi chú của Theo dõi tiến độ dự án (“Xuất HĐ ngày 2/11/2026”), tối đa 2.000 ký tự.</td></tr>
           <tr><td>Hồ sơ chất lượng — năm ô</td><td class="k">q_material, q_quality, q_logbook, q_asbuilt, q_handover</td><td>Chọn 1</td><td class="c">—</td><td><em>Đã có</em> · <em>Chưa có</em> · để trống.</td></tr>
@@ -210,7 +210,7 @@
       <li>P. TQT nhập toàn bộ cột xanh và ba bảng chi tiết trong một lần mở Chi tiết, không phải mở màn hình khác.</li>
       <li>Đổi tên Trường 1–3 một lần là mọi gói thầu đổi theo.</li>
       <li>Bản ghi đang khóa thì không ai sửa, kể cả TP TQT và Admin, cho tới khi mở khóa.</li>
-      <li>Ngày ký BBDVSD, Tiến độ thi công và Ghi chú nhập ở Chi tiết hiện ngay trên báo cáo Theo dõi tiến độ dự án của Kế toán (<a href="RPT-01.html">RPT-01</a>) <em>(sheet 01.12.2026 STT 1 · <a href="PL-C.html#Q-751">Q-751</a>)</em>.</li>
+      <li>Ngày ký BB bàn giao đưa vào sử dụng, Tiến độ thi công và Ghi chú nhập ở Chi tiết hiện ngay trên báo cáo Theo dõi tiến độ dự án của Kế toán (<a href="RPT-01.html">RPT-01</a>) <em>(sheet 01.12.2026 STT 1 · <a href="PL-C.html#Q-751">Q-751</a>)</em>.</li>
     </ol>
 
     <h4>Mockup UI — P. TQT › Theo dõi hồ sơ thanh toán</h4>
@@ -310,7 +310,7 @@
           <tr><td>UAT-RPT05-14</td><td>Bản ghi đang khóa</td><td>Thử tải hoặc gỡ tệp</td><td>Ô tải ẩn với người có quyền ghi; gọi thẳng API bị chặn bằng thông điệp khóa</td></tr>
           <tr><td>UAT-RPT05-15</td><td>Người chỉ có <code>rpt_payment_tracking:read</code></td><td>Mở Chi tiết</td><td>Thấy và tải xuống tệp, không có nút tải lên / gỡ</td></tr>
           <tr><td>UAT-RPT05-16</td><td>Gói A có tệp hồ sơ giá trị, gói B có tệp hồ sơ chất lượng</td><td>Gộp A vào B</td><td>Gộp được; B giữ cả hai nhóm tệp</td></tr>
-          <tr><td>UAT-RPT05-17</td><td>Gói KH_0109, người có quyền ghi <em>(<a href="PL-C.html#Q-751">Q-751</a>)</em></td><td>Chi tiết → Tiến độ thi công = Đang thi công, Ngày ký BBDVSD 08/06/2026, Ghi chú “Xuất HĐ ngày 3/11/2026” → Lưu; mở Báo cáo kế toán › Theo dõi tiến độ dự án</td><td>Báo cáo hiện đúng ba giá trị, Ngày hết hạn BH 08/06/2027; Lưu lần sau mà không đổi ba ô thì giá trị giữ nguyên</td></tr>
+          <tr><td>UAT-RPT05-17</td><td>Gói KH_0109, người có quyền ghi <em>(<a href="PL-C.html#Q-751">Q-751</a>)</em></td><td>Chi tiết → Tiến độ thi công = Đang thi công, Ngày ký BB bàn giao 08/06/2026, Ghi chú “Xuất HĐ ngày 3/11/2026” → Lưu; mở Báo cáo kế toán › Theo dõi tiến độ dự án</td><td>Báo cáo hiện đúng ba giá trị, Ngày hết hạn BH 08/06/2027; Lưu lần sau mà không đổi ba ô thì giá trị giữ nguyên</td></tr>
         </tbody>
       </table>
     </div>
