@@ -19,6 +19,7 @@
     <a class="on" href="PF-04.html"><i>PF-04</i>Thông báo &amp; ký duyệt</a>
     <a href="PF-05.html"><i>PF-05</i>Chứng từ &amp; phiên bản</a>
     <a href="PF-06.html"><i>PF-06</i>Bảng đơn giá chuẩn</a>
+    <a href="PF-07.html"><i>PF-07</i>Trung tâm nhiệm vụ</a>
     <div class="rail-grp">Phòng Đấu thầu</div>
     <a href="BID-01.html"><i>BID-01</i>Tiếp nhận thư chào thầu</a>
     <a href="BID-02.html"><i>BID-02</i>Thẩm định BOQ liên phòng</a>
@@ -95,6 +96,7 @@
   <div class="sb">
     <h4>Mục tiêu</h4>
     <p>Thông báo phải <em>tự nó nói đủ nội dung</em> — người nhận không cần mở chứng từ mới biết việc gì. Kèm theo đó là cơ chế ký điện tử để thay thế biên bản ký tay ở các bước xác nhận giao nhận hàng và phê duyệt.</p>
+    <p><em>(Sheet 6.12.2026 STT 2–4.)</em> Thông báo phải <em>tự tìm tới người nhận</em> như tin nhắn Zalo: phần nào của menu có việc mới cho mình thì phần đó có chấm đỏ, và khi đang mở trang khác thì trình duyệt vẫn báo — “(N)” trên tab, chấm trên biểu tượng trang, thông báo màn hình. Mỗi dòng đọc theo một cú pháp: <b>giờ ngày - phòng - người gửi - việc</b>.</p>
 
     <h4>Lưu đồ — từ sự kiện tới hành động</h4>
     <figure class="plate"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="scroller" style="max-width:1989px;margin:0 auto"><svg role="img" aria-label="Hình PF-04.1 Thông báo là lối vào chứng từ, không phải bản tin rời rạc. Mỗi thông báo mang đủ ngữ cảnh để quyết định có mở hay không, và dẫn thẳng tới đúng vị trí cần xử lý."
@@ -309,6 +311,20 @@
       </table>
     </div>
 
+    <h4>Chấm đỏ &amp; thông báo trên trình duyệt</h4>
+    <p><em>(Sheet 6.12.2026 STT 2 · <a href="PL-C.html#Q-898">Q-898</a> … <a href="PL-C.html#Q-903">Q-903</a>.)</em> Một điểm đọc duy nhất <code>GET /api/v1/me/attention</code> trả mọi việc mới của người đang đăng nhập; trình duyệt tự hỏi 30 giây một lần khi tab đang xem, 60 giây khi tab nằm nền, và ngay khi quay lại tab (<a href="PL-C.html#Q-899">Q-899</a>). Máy chủ không trả đường dẫn menu: ứng dụng web tự đổi mỗi việc thành các màn dẫn tới nó (bảng tra mã thông báo, bảng chứng từ của <a href="PF-03.html">PF-03</a>) rồi thành chấm đỏ — một bảng tra duy nhất, không chép lại ở máy chủ.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Nguồn</th><th>Mã</th><th>Tính là việc mới khi</th><th>Hết là việc mới khi</th></tr></thead>
+        <tbody>
+          <tr><td>Thông báo</td><td class="k">notifications</td><td>Chưa đọc trên thiết bị này (như số trên chuông, <a href="PL-C.html#Q-12">Q-12</a>). Kèm người gửi và phòng của họ.</td><td>Đọc — bấm ở chuông, thẻ nổi, thông báo màn hình, hoặc mở đúng trang đích của nó.</td></tr>
+          <tr><td>Chờ mình duyệt</td><td class="k">approvals</td><td>Đang chờ ở bước mình được duyệt (<a href="PF-03.html">PF-03</a> Chờ duyệt) — chỉ với người có <code>approval:read</code>. Kèm người trình và phòng.</td><td>Đã Duyệt / Từ chối / Trả lại.</td></tr>
+          <tr><td>Nhiệm vụ được giao</td><td class="k">tasks</td><td>Dòng của PF-03 Nhiệm vụ được giao chưa mở lần nào và chưa xong.</td><td>Đã mở (PF-03, chuông, trang đích) hoặc việc xong.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Một chứng từ có cả thông báo lẫn dòng duyệt / nhiệm vụ (thông báo nêu mã chứng từ đó) là <b>một</b> việc, với mọi đường dẫn của cả hai. Danh sách mỗi nguồn trả tối đa 100 dòng; số đếm thì đủ.</p>
+
     <h4>Kết quả mong đợi</h4>
     <ol class="exp">
       <li>Đọc dòng tiêu đề thông báo là biết ngay: chứng từ gì, thuộc dự án nào, hạng mục nào, giá trị bao nhiêu — không cần mở chi tiết.</li>
@@ -319,6 +335,9 @@
       <li><em>[Ngừng áp dụng — TQT STT 8/11]</em> Không hồ sơ thanh toán, tạm ứng hay quyết toán nào ra đời mà P. Kế toán không biết: mỗi hồ sơ mới là một dòng trên chuông của mọi người trong phòng, bấm vào mở đúng hồ sơ <em>(yêu cầu thay đổi 10/10/2026 · mục 10 · chốt 11/10/2026)</em>.</li>
       <li>P. Kế toán được nhắc 3 ngày trước hạn thu tiền rồi mỗi tuần khi hồ sơ quá hạn chưa thu đủ <em>(yêu cầu thay đổi 10/10/2026 · mục 10 · chốt 11/10/2026)</em>. <em>[Ngừng áp dụng — TQT STT 8/11]</em> vế “biết ngay khi chủ đầu tư chấp thuận, trả lại hay hủy”.</li>
       <li>P. TQT bấm “Gửi thông báo” là trưởng phòng P. Kế toán và các bộ phận được chọn thấy ngay hồ sơ, số tiền đang chờ thanh toán; mỗi đợt P. Kế toán thu tiền, người lập biết đã thu bao nhiêu, còn bao nhiêu <em>(TQT-dự án STT 8 · 17/11/2026)</em>.</li>
+      <li>Có việc mới thì mục phân hệ trên thanh bên có chấm đỏ kèm số; vào phân hệ thì mọi màn dẫn tới việc đó đều có chấm — ví dụ đơn hàng TQT gửi sang P. Cung ứng: chấm ở “Cung ứng”, trong đó ở “Điều phối đơn hàng”, và ở “Trung tâm phê duyệt” <em>(sheet 6.12.2026 STT 2 · <a href="PL-C.html#Q-901">Q-901</a>)</em>.</li>
+      <li>Đang mở trang khác mà ABS có thông báo mới: tab ABS hiện “(N) …”, biểu tượng trang có chấm đỏ, và hiện thông báo màn hình; bấm vào là về tab ABS ở đúng chứng từ. Đang xem ABS thì hiện thẻ nổi có nút “Mở” <em>(<a href="PL-C.html#Q-902">Q-902</a>)</em>.</li>
+      <li>Dòng thông báo ở chuông, thẻ nổi và thông báo màn hình đọc là “17h00 20/11/2026 - Cung ứng - Huỳnh Thị Tú Trinh - {việc}” <em>(sheet 6.12.2026 STT 3/4 · <a href="PL-C.html#Q-900">Q-900</a>)</em>.</li>
     </ol>
 
     <h4>Mockup UI — Bảng thông báo &amp; hộp ký</h4>
@@ -380,6 +399,12 @@
       <li><b>[Ngừng áp dụng — TQT STT 8/11] P. Kế toán được báo ở ba mốc nữa của hồ sơ</b> <em>(yêu cầu thay đổi 10/10/2026 · mục 10 · chốt 11/10/2026)</em>. Ngoài lúc lập, cả phòng <code>KT</code> nhận: chủ đầu tư chấp thuận (<code>dossier_owner_approved</code> — hồ sơ sang <em>Chờ thanh toán</em>), nhắc hạn thu tiền (<code>dossier_payment_due</code>), và chủ đầu tư trả lại hoặc hủy (<code>dossier_owner_returned</code> · <code>dossier_owner_cancelled</code>).<span class="then">Chấp thuận là lúc kế toán xuất hóa đơn và ghi công nợ phải thu; trả lại, hủy là lúc phải gỡ hóa đơn đã chuẩn bị hay khoản phải thu đã ghi. Các bước nội bộ — trình duyệt nội bộ, nộp chủ đầu tư, vướng mắc nội bộ — không báo cho P. Kế toán.</span><span class="then">Trả lại và hủy phân biệt theo lý do ghi lúc hồ sơ đổi trạng thái: trả lại là hồ sơ vào <em>Vướng mắc</em> với nguồn “chủ đầu tư trả lại” (<a href="ORD-01.html">ORD-01</a>); hủy là hồ sơ đóng với lý do chủ đầu tư hủy. Mỗi lần chuyển phát một lần.</span></li>
       <li><b>Nhắc hạn thu tiền</b> <em>(yêu cầu thay đổi 10/10/2026 · mục 10 · chốt 11/10/2026)</em>. Mốc là ngày hẹn thanh toán <code>promised_at</code> của hồ sơ (<a href="ORD-01.html">ORD-01</a>). Phát lần đầu <b>3 ngày trước</b> ngày hẹn; quá ngày hẹn mà chưa thu đủ thì phát <b>mỗi 7 ngày</b>, tính từ ngày hẹn (ngày +7, +14, …), cho tới khi thu đủ hoặc hồ sơ đóng.<span class="then">Hồ sơ chưa khai ngày hẹn thì không nhắc. Đổi ngày hẹn thì lịch tính lại từ ngày mới; đã thu đủ trước ngày hẹn thì không phát gì. Lần chạy lại trong cùng ngày không phát trùng.</span><span class="then">Không thay cảnh báo quá hạn hằng ngày gửi người phụ trách hồ sơ và trưởng bộ phận (<a href="ORD-01.html">ORD-01</a>) — đó là việc đôn đốc của bên lập hồ sơ; nhắc này là việc theo dõi công nợ của P. Kế toán, nên thưa hơn.</span><span class="then"><b>Từ 17/11/2026</b> (<a href="PL-C.html#Q-348">Q-348</a>): mã và người nhận giữ nguyên; chỉ nhắc hồ sơ <em>Chờ thanh toán</em> — hồ sơ <em>Đang lập</em> chưa báo P. Kế toán nên không nhắc.</span></li>
       <li><b>Hồ sơ thanh toán báo theo bộ phận nhận, không báo cả phòng</b> <em>(TQT-dự án STT 8 · 17/11/2026 · <a href="PL-C.html#Q-348">Q-348</a>)</em>. Người lập chọn bộ phận nhận trên hồ sơ <a href="ORD-01.html">ORD-01</a>, P. Kế toán luôn có; người nhận của mỗi bộ phận là trưởng phòng ban (<a href="PL-C.html#Q-299">Q-299</a>), phòng không đặt trưởng phòng thì mọi thành viên đang hoạt động.<span class="then">Bấm “Gửi thông báo” lần đầu phát <code>dossier_sent</code>; lần sau chỉ phát khi Số tiền khác lần báo trước (<code>dossier_amount_changed</code> tới mọi bộ phận) hoặc có bộ phận mới (<code>dossier_sent</code> chỉ tới bộ phận đó). Lập hồ sơ, sửa tệp, sửa thông tin không phát gì Không có hồ sơ nào do hệ thống tự tạo nên không có thông báo “hồ sơ mới” tự động.</span><span class="then">Mỗi đợt P. Kế toán nhập tiền thu phát <code>dossier_payment_recorded</code> tới người lập và trưởng phòng của người lập; đóng – không thu được phát <code>dossier_cancelled</code> tới các bộ phận đã được báo. Thay hai quy tắc trên và chốt người nhận cả phòng của <a href="PL-C.html#Q-105">Q-105</a> đối với hồ sơ thanh toán.</span></li>
+      <li><b>Chấm đỏ theo việc, không theo màn</b> <em>(sheet 6.12.2026 STT 2 · <a href="PL-C.html#Q-898">Q-898</a>, <a href="PL-C.html#Q-901">Q-901</a>)</em>. Việc mới là thông báo chưa đọc, chứng từ chờ mình duyệt, dòng Nhiệm vụ được giao chưa mở.<span class="then">Mỗi màn dẫn tới việc đó có chấm (trong từng phân hệ: mục sâu nhất chứa đường dẫn) và phân hệ của nó trên thanh bên có chấm kèm số việc; việc cần xử lý chấm thêm ở “Trung tâm phê duyệt”. Một việc nhiều đường chỉ đếm một. Chỉ đếm mục người đó thấy được theo quyền.</span></li>
+      <li><b>Theo tới nơi là tắt chấm</b> <em>(<a href="PL-C.html#Q-898">Q-898</a>)</em>. Mở trang đích của một việc — từ chuông, thẻ nổi, thông báo màn hình, chấm đỏ hay gõ thẳng địa chỉ — là đọc thông báo và đánh dấu đã xem dòng nhiệm vụ của việc đó. Tham số <code>?focus=</code> của <a href="PF-07.html">PF-07</a> chỉ tô sáng dòng, nên mở Trung tâm nhiệm vụ là đã tới nơi của mọi thông báo phân công <em>(07/12/2026)</em>.<span class="then">Chứng từ chờ duyệt thì chỉ tắt khi đã Duyệt / Từ chối / Trả lại; “Đánh dấu đã đọc hết” không làm thay việc duyệt.</span></li>
+      <li><b>Chấm ở “Trung tâm nhiệm vụ”</b> <em>(<a href="PL-C.html#Q-907">Q-907</a>, 07/12/2026)</em>. Mục <a href="PF-07.html">PF-07</a> trên thanh bên có chấm khi việc mới là dòng PF-07 liệt kê: việc chứng từ ghi tên mình, hoặc thông báo phân công (dẫn thẳng tới PF-07). Dòng nhiệm vụ của phòng chưa phân công chỉ chấm ở Trung tâm phê duyệt — nó chưa phải việc của riêng ai.</li>
+      <li><b>Một câu cho cả chuông và PF-07</b> <em>(<a href="PL-C.html#Q-906">Q-906</a>, 07/12/2026)</em>. Dòng chuông, thẻ nổi, thông báo màn hình và dòng PF-07 cùng đọc “17h00 20/11/2026 - Cung ứng - Huỳnh Thị Tú Trinh vừa …”: tên phòng bỏ chữ “Phòng”; tiêu đề đã mở đầu bằng tên người gửi thì không in tên lần nữa. Thông báo phân công lấy <b>phòng nhận việc</b> (phòng trưởng phòng đang phân công) làm Phòng gửi, giống PF-07, không lấy phòng ghi trên tài khoản của trưởng phòng.</li>
+      <li><b>Báo như Zalo web, mỗi thông báo một lần</b> <em>(<a href="PL-C.html#Q-902">Q-902</a>, <a href="PL-C.html#Q-903">Q-903</a>)</em>. Thông báo mới tới khi tab ABS ở nền thì hiện thông báo màn hình; tab đang xem thì hiện thẻ nổi. Tiêu đề tab và biểu tượng trang luôn mang số việc mới.<span class="then">Chỉ thông báo (dòng có trong chuông) mới bật thẻ nổi / thông báo màn hình; lần đầu mở trang sau đăng nhập không bật lại thông báo cũ; quá 3 cái cùng lúc thì gộp phần còn lại thành một.</span></li>
+      <li><b>Chỉ hỏi quyền khi người dùng bấm</b> <em>(<a href="PL-C.html#Q-902">Q-902</a>)</em>. Quyền hiện thông báo của trình duyệt được hỏi từ thẻ mời sau đăng nhập hoặc nút “Bật thông báo trên trình duyệt” trong chuông — không bao giờ tự bật hộp hỏi.<span class="then">Đã cấp quyền thì cùng lần bấm đó đăng ký luôn khoá đẩy (nếu máy chủ có cấu hình FCM).</span></li>
     </ol>
 
     <h4>Kiểm tra dữ liệu &amp; thông điệp</h4>
@@ -392,8 +417,9 @@
           <tr><td>OTP hết hạn</td><td>Quá 5 phút</td><td>“Mã xác thực đã hết hạn. Bấm Gửi lại để nhận mã mới.”</td></tr>
           <tr><td>OTP sai quá số lần</td><td>5 lần liên tiếp</td><td>“Đã nhập sai 5 lần. Chức năng ký tạm khóa 15 phút.”</td></tr>
           <tr><td>Số điện thoại chưa khai</td><td><code>phone</code> rỗng</td><td>“Chưa có số điện thoại để nhận mã. Cập nhật tại hồ sơ cá nhân hoặc chọn ký bằng sinh trắc học.”</td></tr>
-          <tr><td>Trình duyệt chặn quyền thông báo</td><td>Người dùng đã chọn “Chặn”</td><td>“Trình duyệt đang chặn thông báo của ABSMS nên bạn sẽ không nhận được thông báo đẩy. Chuông trong ứng dụng vẫn hoạt động bình thường.”</td></tr>
-          <tr><td>Thiết bị không hỗ trợ thông báo đẩy</td><td>Trình duyệt hoặc hệ điều hành không hỗ trợ</td><td>“Thiết bị này chưa nhận được thông báo đẩy. Bạn vẫn xem đầy đủ thông báo tại mục Thông báo.”</td></tr>
+          <tr><td>Trình duyệt chặn quyền thông báo</td><td>Người dùng đã chọn “Chặn”</td><td>“Trình duyệt đang chặn thông báo của ABSMS nên việc mới sẽ không hiện trên màn hình khi bạn mở trang khác. Mở biểu tượng khoá trên thanh địa chỉ để cho phép lại. Chuông trong ứng dụng vẫn hoạt động bình thường.”</td></tr>
+          <tr><td>Thiết bị không hỗ trợ thông báo đẩy</td><td>Trình duyệt hoặc hệ điều hành không hỗ trợ</td><td>“Trình duyệt này không hiện được thông báo trên màn hình. Bạn vẫn xem đầy đủ thông báo tại mục Thông báo.”</td></tr>
+          <tr><td>Chưa cấp quyền thông báo trình duyệt</td><td>Trình duyệt chưa từng hỏi</td><td>Thẻ mời một lần sau đăng nhập và dòng trong chuông: “Bật để ABSMS báo việc mới ngay cả khi bạn đang mở trang khác, như Zalo web.” — nút <b>Bật thông báo trên trình duyệt</b>.</td></tr>
           <tr><td>Gửi tới người chưa có thiết bị nào</td><td>Không tìm thấy thiết bị đã đăng ký</td><td>Không báo lỗi. Thông báo vẫn được ghi vào hộp thư và hiện ở lần đăng nhập kế tiếp.</td></tr>
           <tr><td>Không xác định được thiết bị</td><td>Thiếu <code>device_id</code></td><td>Từ chối yêu cầu thay vì gộp chung trạng thái đã đọc của mọi thiết bị.</td></tr>
         </tbody>
@@ -430,16 +456,21 @@
           <tr><td>UAT-PF04-23</td><td>Tiếp UAT-22</td><td>Người lập tải thêm tệp; sau đó đổi số tiền thành 1.300.000.000 và bấm “Gửi thông báo”</td><td>Tải tệp không phát gì. Lần gửi phát <code>dossier_amount_changed</code> “… đổi số tiền 1.250.000.000 → 1.300.000.000 …” tới A và hai thành viên Ban dự án</td></tr>
           <tr><td>UAT-PF04-24</td><td>Tiếp UAT-23, trưởng phòng TQT là T</td><td>Kế toán viên nhập đợt thu 500.000.000</td><td>Người lập và T nhận “Hồ sơ HSKL-014-06 đã thu 500.000.000, còn 800.000.000”</td></tr>
           <tr><td>UAT-PF04-25</td><td>Hợp đồng vừa có hiệu lực</td><td>Kế toán viên, trưởng phòng KT, cán bộ TQT phụ trách mở chuông</td><td>Không ai nhận dòng nào về hồ sơ tạm ứng — hệ thống không tự tạo hồ sơ (<a href="ORD-01.html">ORD-01</a>)</td></tr>
+          <tr><td>UAT-PF04-26</td><td>TQT gửi đơn hàng AFP03 sang P. Cung ứng; nhân viên CU H chưa mở dòng nhiệm vụ <em>(sheet 6.12.2026 STT 2)</em></td><td>H đăng nhập</td><td>“Cung ứng” trên thanh bên có chấm 1, “Trung tâm phê duyệt” có chấm 1; trong phân hệ Cung ứng, “Điều phối đơn hàng” có chấm 1; tiêu đề tab “(N) ABSMS …”</td></tr>
+          <tr><td>UAT-PF04-27</td><td>Tiếp UAT-26</td><td>H mở trang Điều phối của AFP03 rồi quay lại phân hệ Cung ứng</td><td>Chấm của “Cung ứng”, “Điều phối đơn hàng” và “Trung tâm phê duyệt” tắt; dòng trên PF-03 Nhiệm vụ được giao chuyển xanh; N giảm 1</td></tr>
+          <tr><td>UAT-PF04-28</td><td>H đang xem ABS; người phòng Kế toán gửi H một thông báo</td><td>Chờ tối đa 30 giây</td><td>Thẻ nổi “17h00 07/12/2026 - Kế toán - {tên} - {tiêu đề}” với nút Mở; chuông và “Thông báo” tăng 1</td></tr>
+          <tr><td>UAT-PF04-29</td><td>H đã bật thông báo trên trình duyệt, đang ở tab khác</td><td>Gửi H một thông báo, chờ tối đa 60 giây, bấm thông báo màn hình</td><td>Thông báo màn hình mang cùng dòng; bấm vào về tab ABS đúng chứng từ; thông báo sang đã đọc, N giảm 1</td></tr>
+          <tr><td>UAT-PF04-30</td><td>Trình duyệt chưa từng hỏi quyền thông báo</td><td>Đăng nhập</td><td>Không có hộp hỏi tự bật; có thẻ mời “Bật thông báo trên trình duyệt”; chỉ khi bấm nút mới hiện hộp hỏi của trình duyệt</td></tr>
         </tbody>
       </table>
     </div>
 
     <h4>Liên kết</h4>
-    <p class="links"><a href="PF-03.html">PF-03 phê duyệt</a><a href="BID-05.html">BID-05 ký số hợp đồng</a><a href="ACC-04.html">ACC-04 xác nhận nhận hàng</a><a href="MOB-01.html">MOB-01 ứng dụng di động</a><a href="ORD-02.html">ORD-02 bản vẽ Shopdrawing</a><a href="2026-09-22/YC-13.html">YC-13 hồ sơ Shopdrawing v2</a><a href="ORD-01.html">ORD-01 khung hồ sơ thanh toán</a><a href="ACC-05.html">ACC-05 công nợ phải thu</a><a href="PL-C.html#Q-105">PL-C · Q-105 người nhận thông báo hồ sơ (đã chốt)</a><a href="ORD-03.html">ORD-03 Đơn hàng số N gửi P. Cung ứng</a><a href="PL-C.html#Q-102">PL-C · Q-102</a></p>
+    <p class="links"><a href="PF-03.html">PF-03 phê duyệt</a><a href="BID-05.html">BID-05 ký số hợp đồng</a><a href="ACC-04.html">ACC-04 xác nhận nhận hàng</a><a href="MOB-01.html">MOB-01 ứng dụng di động</a><a href="ORD-02.html">ORD-02 bản vẽ Shopdrawing</a><a href="2026-09-22/YC-13.html">YC-13 hồ sơ Shopdrawing v2</a><a href="ORD-01.html">ORD-01 khung hồ sơ thanh toán</a><a href="ACC-05.html">ACC-05 công nợ phải thu</a><a href="PL-C.html#Q-105">PL-C · Q-105 người nhận thông báo hồ sơ (đã chốt)</a><a href="ORD-03.html">ORD-03 Đơn hàng số N gửi P. Cung ứng</a><a href="PL-C.html#Q-102">PL-C · Q-102</a><a href="PL-C.html#Q-898">Q-898 … Q-903 chấm đỏ &amp; thông báo trình duyệt</a></p>
   </div>
 </section>
 <div class="filefoot">
-  <span>Đặc tả 4 / 47</span><span><code>PF-04.html</code></span>
+  <span>Đặc tả 4 / 48</span><span><code>PF-04.html</code></span>
   <span>ABSMS — Đặc tả chức năng Giai đoạn 1</span>
   <span>Nguồn yêu cầu: <code>260718_AB_sumary.csv</code></span>
 </div>

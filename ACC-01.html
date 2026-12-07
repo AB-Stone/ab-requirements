@@ -19,6 +19,7 @@
     <a href="PF-04.html"><i>PF-04</i>Thông báo &amp; ký duyệt</a>
     <a href="PF-05.html"><i>PF-05</i>Chứng từ &amp; phiên bản</a>
     <a href="PF-06.html"><i>PF-06</i>Bảng đơn giá chuẩn</a>
+    <a href="PF-07.html"><i>PF-07</i>Trung tâm nhiệm vụ</a>
     <div class="rail-grp">Phòng Đấu thầu</div>
     <a href="BID-01.html"><i>BID-01</i>Tiếp nhận thư chào thầu</a>
     <a href="BID-02.html"><i>BID-02</i>Thẩm định BOQ liên phòng</a>
@@ -87,7 +88,7 @@
       <dl class="tb-meta">
         <div><dt>Thực hiện</dt><dd>Ban Dự án hoặc Kế toán</dd></div>
         <div><dt>Phê duyệt</dt><dd>Loại 1: một cấp · Loại 2: nhiều cấp theo hạn mức</dd></div>
-        <div><dt>Quyền truy cập</dt><dd>Dự án + Kế toán</dd></div>
+        <div><dt>Quyền truy cập</dt><dd>Dự án + Kế toán — menu Kế toán › Đề xuất mua sắm và, từ 07/12/2026, Dự án-thi công › Đề xuất mua sắm (<a href="PL-C.html#Q-920">Q-920</a>)</dd></div>
         <div><dt>Yêu cầu gốc</dt><dd>KT · dòng 1 và đoạn trình tự</dd></div>
       </dl>
     </div>
@@ -332,6 +333,7 @@
           <tr><td>Nội dung tóm tắt ✱</td><td class="k">summary</td><td>Chuỗi</td><td class="c req">✱</td><td>Hiển thị trên màn hình phê duyệt và trong thông báo.</td></tr>
           <tr><td>Nơi thực hiện / cung cấp ✱</td><td class="k">supply_unit</td><td>Chọn 1</td><td class="c req">✱</td><td>Nhà máy · Ban dự án · P. Cung ứng. Quyết định ai nhận việc mua sau khi duyệt.</td></tr>
           <tr><td>Dòng đề xuất</td><td class="k">lines[]</td><td>Bảng</td><td class="c req">✱</td><td>Mỗi dòng chọn chế độ: <code>có số lượng</code> (vật tư, ĐVT, SL, đơn giá) hoặc <code>chỉ giá trị</code> (nội dung, thành tiền).</td></tr>
+          <tr><td>Mã VTHH</td><td class="k">material_id</td><td>Tham chiếu</td><td class="c">—</td><td><em>Từ 07/12/2026 (sheet 06.12.2026 STT 5 · <a href="PL-C.html#Q-919">Q-919</a>)</em> cột “Mã VTHH” sau Nội dung, chỉ ở dòng <code>có số lượng</code>: chọn từ Danh mục VTHH (<a href="PF-01.html">PF-01</a>) — mã nhập xuất kho như <a href="ORD-13.html">ORD-13</a>. <b>Không bắt buộc</b>. Chọn mã thì Nội dung lấy tên và ĐVT lấy ĐVT của mã (sửa lại được); bỏ mã thì dòng giữ nội dung đã có. Đổi dòng sang <code>chỉ giá trị</code> thì mã bị bỏ. Chưa có mã: “Tạo nhanh mã VTHH” ở cuối danh sách (<a href="PL-C.html#Q-918">Q-918</a>). Phiếu nhập <a href="ACC-03.html">ACC-03</a> lấy dòng đề xuất có mã thì mang luôn mã đó. Dán từ Excel: cột Mã VTHH (theo mã) nằm sau Nội dung — khối dán theo thứ tự cột cũ phải chèn một cột sau Nội dung.</td></tr>
           <tr><td>Khoản mục chi phí</td><td class="k">cost_item_id</td><td>Tham chiếu</td><td class="c req">✱</td><td>Theo dòng.</td></tr>
           <tr><td>Mã thống kê</td><td class="k">stat_id</td><td>Tham chiếu</td><td class="c">—</td><td>—</td></tr>
           <tr><td>Chi phí không hợp lý</td><td class="k">is_deductible</td><td>Boolean</td><td class="c req">✱</td><td>Ô tích “CP không hợp lý”, mặc định để trống — để trống là chi phí hợp lý; có dòng tích thì ghi <b>một lý do chung cho cả đề xuất</b> — ô “Lý do không hợp lý” dưới bảng dòng, chỉ hiện khi có dòng tích (từ 03/11/2026 — <a href="PL-C.html#Q-181">Q-181</a>; trước đó mỗi dòng một lý do, <a href="PL-C.html#Q-136">Q-136</a>).</td></tr>
@@ -401,7 +403,7 @@
         <thead><tr><th class="c">#</th><th>Chức năng trên màn hình</th><th>Hành vi</th></tr></thead>
         <tbody>
           <tr><td class="c"><span class="pin">1</span></td><td>Khai báo thông tin định danh</td><td>Ba trường dự án / tóm tắt / nơi cung cấp là bắt buộc vì chúng dựng nên màn hình phê duyệt.</td></tr>
-          <tr><td class="c"><span class="pin">2</span></td><td>Nhập dòng đề xuất</td><td>Chọn chế độ theo từng dòng: có số lượng hoặc chỉ giá trị.</td></tr>
+          <tr><td class="c"><span class="pin">2</span></td><td>Nhập dòng đề xuất</td><td>Chọn chế độ theo từng dòng: có số lượng hoặc chỉ giá trị. Dòng có số lượng chọn được Mã VTHH, hoặc “Tạo nhanh mã VTHH” khi danh mục chưa có (<a href="PL-C.html#Q-918">Q-918</a>, <a href="PL-C.html#Q-919">Q-919</a>).</td></tr>
           <tr><td class="c"><span class="pin">3</span></td><td>Theo dõi lũy kế nhập</td><td>Cột “Đã nhập” cập nhật từ phiếu nhập kho có tick về đề xuất này.</td></tr>
           <tr><td class="c"><span class="pin">4</span></td><td>Xem cấp duyệt áp dụng</td><td>Hệ thống chọn quy trình theo loại đề xuất và giá trị; hiển thị trước khi trình.</td></tr>
           <tr><td class="c"><span class="pin">5</span></td><td>Trình duyệt</td><td>Loại 1 dùng bước kiểu “một trong hai người”; Loại 2 đi tuần tự nhiều cấp.</td></tr>
@@ -422,6 +424,7 @@
       <li><b>Đề xuất không còn là điều kiện nhập kho</b> <em>(yêu cầu 03/11/2026 · <a href="PL-C.html#Q-177">Q-177</a>)</em>. Phiếu nhập ở <a href="ACC-03.html">ACC-03</a> lập được không gắn đề xuất, không cần lý do hay Kế toán trưởng duyệt.<span class="then">Phiếu có tick đề xuất vẫn cộng lũy kế nhập và vẫn qua phê duyệt bổ sung khi vượt ngưỡng lệch.</span></li>
       <li><b>Tải PDF thay nhập chi tiết.</b> Cho phép đính kèm PDF đề xuất mà không nhập từng dòng.<span class="then">Nhưng hệ thống cảnh báo ngay khi lập: đề xuất kiểu này không tự khớp được với phiếu nhập kho, phải theo dõi thủ công.</span></li>
       <li><b>Một lý do chi phí không hợp lý cho cả đề xuất</b> <em>(góp ý 03/11/2026 · tạm chốt <a href="PL-C.html#Q-181">Q-181</a>)</em>. Khách: “Bỏ hàng lý do của các dòng không hợp lý ở mỗi hàng, thay vào là 1 ô nhập chung cho cả form; khi xuất hiện chi phí không hợp lý thì hiện ô đó.” Không còn hàng lý do dưới từng dòng. Khi có ít nhất một dòng tích “CP không hợp lý”, dưới bảng dòng hiện một ô lý do chung (bắt buộc); bỏ tích hết thì ô ẩn và lý do không được lưu.<span class="then">Lưu là ghi lý do đó vào mọi dòng đã tích, nên báo cáo chi phí không hợp lý, tệp nhập và màn xem vẫn đọc lý do theo dòng như trước.</span><span class="then">Mở sửa một đề xuất lưu trước 03/11/2026 mà các dòng mang lý do khác nhau: ô chung hiện các lý do đó nối bằng dấu “; ”, không mất lý do nào; lưu lại thì mọi dòng đã tích mang chung chuỗi này.</span></li>
+      <li><b>Mã VTHH trên dòng có số lượng, tạo nhanh khi chưa có</b> <em>(sheet 06.12.2026 STT 5 · <a href="PL-C.html#Q-918">Q-918</a>, <a href="PL-C.html#Q-919">Q-919</a>, <a href="PL-C.html#Q-920">Q-920</a>)</em>. Khách: “Khi thêm đề xuất mà có chọn mã VTHH, đối với các mã chưa có sẵn trong danh mục, cần tạo mới ngay thì phải có nút tạo nhanh mã VTHH để thêm nhanh làm đề xuất chứ không cần qua danh mục thêm” — cho cả Dự án-thi công và Kế toán. Trước đó ACC-01 chỉ có ô Nội dung gõ tay, không chọn mã. Nay dòng có số lượng có ô Mã VTHH (không bắt buộc); mở ô là thấy “+ Tạo nhanh mã VTHH” ở cuối danh sách, gõ không khớp thì “Không tìm thấy mã VTHH.” và “Tạo nhanh mã VTHH “{chữ vừa gõ}””. Hộp tạo là biểu mẫu vật tư thường của danh mục (Mã ✱ · ĐVT ✱ · Tên ✱ · Ghi chú, kiểm trùng như <a href="PF-01.html">PF-01</a>); chữ gõ không dấu cách điền vào Mã, có dấu cách điền vào Tên; Nội dung và ĐVT của dòng điền sẵn khi còn trống.<span class="then">Lưu xong mã vào Danh mục VTHH và được chọn luôn cho dòng: Nội dung = tên mã, ĐVT = ĐVT mã. Quyền: <code>prj_material:write</code> hoặc quyền chỉ-tạo <code>prj_material:create</code> — cấp cho mọi vai trò lập đề xuất — Kế toán viên, Kỹ sư / Ban chỉ huy công trường, GĐ dự án… (00285, <a href="PL-B.html">PL-B</a>). Không có quyền thì ô chỉ chọn mã có sẵn.</span><span class="then">Menu Dự án-thi công › Vật tư hàng hóa › Đề xuất mua sắm mở chính màn hình này (một chứng từ, hai lối vào); người lập đề xuất ở đây đọc được khoản mục chi phí và mã thống kê bằng quyền lập đề xuất, không cần quyền xem danh mục kế toán.</span></li>
     </ol>
 
     <h4>Kiểm tra dữ liệu &amp; thông điệp</h4>
@@ -434,6 +437,7 @@
           <tr><td>Đổi loại sau khi duyệt</td><td>Trạng thái đã duyệt</td><td>“Loại đề xuất đã khóa sau khi duyệt vì ảnh hưởng cách ghi nhận chi phí. Lập đề xuất mới nếu cần đổi.”</td></tr>
           <tr><td>Nhập vượt ngưỡng lệch</td><td>Lệch &gt; 5% giá trị dòng</td><td>“Số lượng nhập lệch {x}% so với đề xuất. Cần phê duyệt bổ sung của {cấp duyệt} trước khi ghi sổ.”</td></tr>
           <tr><td>Chỉ tải PDF, không nhập dòng</td><td><code>lines</code> rỗng</td><td>“Đề xuất chỉ có tệp đính kèm sẽ không tự đối chiếu được với phiếu nhập kho. Xác nhận để tiếp tục.”</td></tr>
+          <tr><td>Không tìm thấy mã VTHH <em>(06.12.2026 · <a href="PL-C.html#Q-919">Q-919</a>)</em></td><td>Chữ gõ ở ô Mã VTHH không khớp mã / tên nào</td><td>Trong danh sách: “Không tìm thấy mã VTHH.”, dưới đó “Tạo nhanh mã VTHH “{chữ vừa gõ}”” với người có quyền tạo</td></tr>
           <tr><td>Ngày cần hàng ở quá khứ</td><td><code>required_date &lt; hôm nay</code></td><td>“Ngày cần hàng đã qua. Cập nhật lại để đơn vị cung ứng xếp thứ tự ưu tiên đúng.”</td></tr>
           <tr><td>Có dòng chi phí không hợp lý mà chưa ghi lý do <em>(03/11/2026 · <a href="PL-C.html#Q-181">Q-181</a>)</em></td><td>Một dòng <code>is_deductible = false</code>, ô lý do chung rỗng</td><td>“Nhập lý do đánh dấu chi phí không hợp lý.” — dưới ô lý do chung</td></tr>
         </tbody>
@@ -453,16 +457,19 @@
           <tr><td>UAT-ACC01-6</td><td>Đề xuất 100 bao xi, nhà cung cấp giao 112</td><td>Lập phiếu nhập 112</td><td>Lệch 12% &gt; 5% → yêu cầu phê duyệt bổ sung</td></tr>
           <tr><td>UAT-ACC01-7</td><td>Người duyệt mở màn hình phê duyệt</td><td>Xem tóm tắt</td><td>Thấy đủ dự án, nội dung tóm tắt, nơi cung cấp và giá trị</td></tr>
           <tr><td>UAT-ACC01-8</td><td>Đề xuất Loại 1 hai dòng <em>(góp ý 03/11/2026 · <a href="PL-C.html#Q-181">Q-181</a>)</em></td><td>Tích “CP không hợp lý” dòng 1 và dòng 2, để trống lý do, bấm Lưu; rồi ghi “Không có hóa đơn”, lưu; bỏ tích cả hai</td><td>Dưới từng dòng không có ô lý do; dưới bảng hiện một ô “Lý do không hợp lý *”, lưu lần đầu bị chặn ở ô này; lần sau lưu được, mở lại thấy cả hai dòng mang “Không có hóa đơn”; bỏ tích hết thì ô ẩn</td></tr>
+          <tr><td>UAT-ACC01-9</td><td>Kỹ sư công trường (vai trò Kỹ sư / Ban chỉ huy công trường), danh mục chưa có “Lưới cắt 110” <em>(sheet 06.12.2026 STT 5 · <a href="PL-C.html#Q-918">Q-918</a>, <a href="PL-C.html#Q-920">Q-920</a>)</em></td><td>Dự án-thi công › Vật tư hàng hóa › Đề xuất mua sắm; Lập đề xuất; dòng 1 có số lượng, mở ô Mã VTHH, gõ “Lưới cắt 110”, chọn “Tạo nhanh mã VTHH “Lưới cắt 110””; nhập Mã LC-110, ĐVT “cái”, lưu</td><td>Đường dẫn trên cùng ghi Dự án — Thi công › Vật tư hàng hóa › Đề xuất mua sắm; bảng dòng không báo lỗi quyền; hộp tạo mã điền sẵn Tên; lưu xong dòng 1 chọn LC-110, Nội dung “Lưới cắt 110”, ĐVT “cái”</td></tr>
+          <tr><td>UAT-ACC01-10</td><td>Tiếp UAT-9 <em>(<a href="PL-C.html#Q-919">Q-919</a>)</em></td><td>Điền dự án, tóm tắt, nơi cung cấp, SL, đơn giá, khoản mục; Lưu; mở lại Sửa; xem chi tiết; lập phiếu nhập ACC-03 tick đề xuất này</td><td>Mở Sửa ô Mã VTHH vẫn là LC-110; màn xem có cột Mã VTHH = LC-110; phiếu nhập lấy dòng mang sẵn vật tư LC-110</td></tr>
+          <tr><td>UAT-ACC01-11</td><td>Kế toán viên <em>(<a href="PL-C.html#Q-920">Q-920</a>)</em></td><td>Kế toán › Đề xuất mua sắm; mở ô Mã VTHH chưa gõ gì</td><td>Đường dẫn ghi Kế toán › … › Đề xuất mua sắm; cuối danh sách có “+ Tạo nhanh mã VTHH”; dòng chỉ giá trị không có ô mã (“—”)</td></tr>
         </tbody>
       </table>
     </div>
 
     <h4>Liên kết</h4>
-    <p class="links"><a href="PF-03.html">PF-03 cấu hình cấp duyệt</a><a href="ACC-03.html">ACC-03 mua hàng &amp; nhập kho</a><a href="ACC-05.html">ACC-05 công nợ &amp; thanh toán</a><a href="ACC-06.html">ACC-06 ghi tăng TSCĐ, CCDC</a><a href="ORD-04.html">ORD-04 phân biệt với đơn hàng</a></p>
+    <p class="links"><a href="PF-03.html">PF-03 cấu hình cấp duyệt</a><a href="ACC-03.html">ACC-03 mua hàng &amp; nhập kho</a><a href="ACC-05.html">ACC-05 công nợ &amp; thanh toán</a><a href="ACC-06.html">ACC-06 ghi tăng TSCĐ, CCDC</a><a href="ORD-04.html">ORD-04 phân biệt với đơn hàng</a><a href="ORD-13.html">ORD-13 đề xuất mua sắm Cung ứng / Nhà máy — cùng nút Tạo nhanh mã VTHH</a><a href="PF-01.html">PF-01 Danh mục VTHH — hộp tạo mã</a><a href="PL-B.html">PL-B quyền prj_material:create</a><a href="PL-C.html#Q-918">Q-918 quyền chỉ-tạo mã VTHH</a><a href="PL-C.html#Q-919">Q-919 mã VTHH trên dòng ACC-01</a><a href="PL-C.html#Q-920">Q-920 menu Dự án-thi công</a><a href="PL-C.html#Q-921">Q-921 nút Tạo nhanh mã VTHH</a></p>
   </div>
 </section>
 <div class="filefoot">
-  <span>Đặc tả 28 / 47</span><span><code>ACC-01.html</code></span>
+  <span>Đặc tả 33 / 48</span><span><code>ACC-01.html</code></span>
   <span>ABSMS — Đặc tả chức năng Giai đoạn 1</span>
   <span>Nguồn yêu cầu: <code>260718_AB_sumary.csv</code></span>
 </div>

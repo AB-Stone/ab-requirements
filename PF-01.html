@@ -19,6 +19,7 @@
     <a href="PF-04.html"><i>PF-04</i>Thông báo &amp; ký duyệt</a>
     <a href="PF-05.html"><i>PF-05</i>Chứng từ &amp; phiên bản</a>
     <a href="PF-06.html"><i>PF-06</i>Bảng đơn giá chuẩn</a>
+    <a href="PF-07.html"><i>PF-07</i>Trung tâm nhiệm vụ</a>
     <div class="rail-grp">Phòng Đấu thầu</div>
     <a href="BID-01.html"><i>BID-01</i>Tiếp nhận thư chào thầu</a>
     <a href="BID-02.html"><i>BID-02</i>Thẩm định BOQ liên phòng</a>
@@ -744,7 +745,7 @@
           <tr><td>Ba mục theo loại mã</td><td class="k">—</td><td>Bộ lọc</td><td class="c">—</td><td><b>Từ 17/10/2026</b> (<a href="PL-C.html#Q-124">Q-124</a>, thay dải tab <em>Tất cả · HĐ · ĐH · NVL · BTP · TP · HH · Vật tư thường</em> của 16/10/2026): ba mục trong nhóm Danh mục — Vật tư hàng hóa (Hợp đồng) · (Đơn hàng) · (NVL, HH, TP); mục thứ ba có ô chọn loại NVL · BTP · TP · HH · Vật tư thường. Thêm cột <em>Loại mã</em> và <em>Mã cha</em>. Từ 01/11/2026 mục thứ ba thêm cột <em>Tài khoản kho</em>; ô chọn loại vẫn là bộ lọc của danh sách — chỉ hộp thoại tạo mã bỏ loại mã <em>(sheet 30.10.2026 · chốt 01/11/2026)</em>. <b>Từ tối 01/11/2026 mục thứ ba bỏ cột <em>Loại mã</em> và <em>Mã cha</em></b> — hộp thoại tạo mã của mục này không có hai ô đó, danh mục VTHH khách gửi 01/11/2026 cũng không có cột mã cha; mã cha của một mã TP, HH, BTP vẫn xem được khi bấm vào mã (chuỗi mã); ô chọn loại (NVL · BTP · TP · HH · Vật tư thường) vẫn lọc danh sách, Hợp đồng và Đơn hàng giữ cột <em>(góp ý 01/11/2026 tối)</em>. <b>Từ 04/11/2026</b> (<a href="PL-C.html#Q-188">Q-188</a>): danh sách mục NVL, HH, TP chỉ còn cột Mã · Tên · ĐVT · Ghi chú · Trạng thái — bỏ cột <em>Tài khoản kho</em>, Quy cách, Tỷ trọng; khách viết “Bảng mã VTHH chỉ cần Mã, DVT, Tên, Ghi chú là đủ rồi”. <b>Cũng từ 04/11/2026</b> mục thứ ba đổi tên thành <b>Danh mục VTHH (Kế toán)</b> trên menu Kế toán › Danh mục › Kho và tiêu đề trang <em>(góp ý 04/11/2026)</em>.</td></tr>
           <tr><td>Chuỗi mã</td><td class="k">—</td><td>Xem</td><td class="c">—</td><td>Bấm một mã thì khung bên hiện cây từ mã HĐ gốc xuống mọi mã con của nó, đánh dấu mã đang chọn; mã tồn kho kèm tồn hiện tại.</td></tr>
           <tr><td>Tạo mã con</td><td class="k">—</td><td>Hành vi</td><td class="c">—</td><td>Trên dòng HĐ: tạo mã ĐH. Trên dòng ĐH: chọn tạo TP, HH hoặc BTP. Biểu mẫu mở sẵn loại mã, mã cha, loại đá, bề mặt và mã gợi ý; tên và ĐVT chép từ mã cha, sửa được (<em>chốt 17/10/2026</em>) — với TP / HH người dùng chỉ còn bấm Lưu. Mã gợi ý trùng một mã đã có thì ô mã báo ngay khi biểu mẫu mở, không đợi tới lúc Lưu. Biểu mẫu có thêm ô <em>Tài khoản kho</em>, không bắt buộc và chỉ hiện với người xem được hệ thống tài khoản; để trống thì mã con nhận tài khoản kho của mã cha <em>(sheet 30.10.2026 · chốt 01/11/2026)</em>. Từ ngày này đây là đường tạo mã TP, HH, BTP, vì hộp thoại tạo mã của kho không còn chọn loại (<a href="PL-C.html#Q-159">Q-159</a>).</td></tr>
-          <tr><td>Quyền</td><td class="k">prj_material:write</td><td>Quyền</td><td class="c">—</td><td>Không đổi: xem cần đăng nhập, thêm / sửa / xóa / ngừng cần <code>prj_material:write</code>. Là ngoại lệ của quy tắc “Chỉ Admin và Kế toán trưởng thêm, sửa, xóa danh mục” <em>(yêu cầu 31/10/2026)</em>: TP Đấu thầu, NV Đấu thầu và TP TQT giữ nguyên quyền tạo mã vật tư; Kế toán viên không có quyền này. <em>Từ 05/12/2026 (<a href="PL-C.html#Q-865">Q-865</a>)</em> cấp thêm cho P. Cung ứng và Nhà máy để tạo mã ngay trên dòng đề xuất mua sắm (<a href="ORD-13.html">ORD-13</a>).</td></tr>
+          <tr><td>Quyền</td><td class="k">prj_material:write</td><td>Quyền</td><td class="c">—</td><td>Không đổi: xem cần đăng nhập, thêm / sửa / xóa / ngừng cần <code>prj_material:write</code>. Là ngoại lệ của quy tắc “Chỉ Admin và Kế toán trưởng thêm, sửa, xóa danh mục” <em>(yêu cầu 31/10/2026)</em>: TP Đấu thầu, NV Đấu thầu và TP TQT giữ nguyên quyền tạo mã vật tư; Kế toán viên không có quyền này. <em>Từ 05/12/2026 (<a href="PL-C.html#Q-865">Q-865</a>)</em> cấp thêm cho P. Cung ứng và Nhà máy để tạo mã ngay trên dòng đề xuất mua sắm (<a href="ORD-13.html">ORD-13</a>). <em>Từ 07/12/2026 (sheet 06.12.2026 STT 5 · <a href="PL-C.html#Q-918">Q-918</a>)</em> thêm quyền <b>chỉ-tạo</b> <code>prj_material:create</code>: chỉ thêm mã mới (“Tạo nhanh mã VTHH” trên dòng đề xuất <a href="ORD-13.html">ORD-13</a> / <a href="ACC-01.html">ACC-01</a>), không sửa / xóa / ngừng ở danh mục; cấp cho mọi vai trò và mọi người được cấp riêng quyền lập đề xuất mua sắm (00285). Màn Danh mục VTHH vẫn chỉ mở Thêm / Sửa / Xóa cho <code>prj_material:write</code>.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1311,7 +1312,7 @@
   </div>
 </section>
 <div class="filefoot">
-  <span>Đặc tả 1 / 47</span><span><code>PF-01.html</code></span>
+  <span>Đặc tả 1 / 48</span><span><code>PF-01.html</code></span>
   <span>ABSMS — Đặc tả chức năng Giai đoạn 1</span>
   <span>Nguồn yêu cầu: <code>260718_AB_sumary.csv</code></span>
 </div>

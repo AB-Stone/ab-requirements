@@ -19,6 +19,7 @@
     <a href="PF-04.html"><i>PF-04</i>Thông báo &amp; ký duyệt</a>
     <a href="PF-05.html"><i>PF-05</i>Chứng từ &amp; phiên bản</a>
     <a href="PF-06.html"><i>PF-06</i>Bảng đơn giá chuẩn</a>
+    <a href="PF-07.html"><i>PF-07</i>Trung tâm nhiệm vụ</a>
     <div class="rail-grp">Phòng Đấu thầu</div>
     <a href="BID-01.html"><i>BID-01</i>Tiếp nhận thư chào thầu</a>
     <a href="BID-02.html"><i>BID-02</i>Thẩm định BOQ liên phòng</a>
@@ -557,7 +558,7 @@
       <li><b>Hai ô tệp cấp đơn hàng</b> <em>(28/11/2026 · STT 18 — <a href="PL-C.html#Q-658">Q-658</a>)</em>. Khách hàng: “2 phần này chỉ cần chỗ để tải tên tệp/Folder (không bắt buộc)”. Trang đơn hàng có <b>Bản vẽ sản xuất</b> và <b>Bản vẽ đơn hàng</b> của P. Cung ứng; tải nhiều tệp hoặc cả thư mục; không là điều kiện của bước nào; không khóa khi AFP đã gửi.</li>
       <li><b>Nhập hàng theo đơn vị</b> <em>(28/11/2026 · STT 18 — <a href="PL-C.html#Q-664">Q-664</a> … <a href="PL-C.html#Q-666">Q-666</a>)</em>. Nhà máy (phân hệ mới ngay sau Cung ứng, dùng phòng XSX), Cung ứng và Dự án - Thi công mỗi nơi có trang Nhập hàng: Tổng hợp đơn hàng và Phiếu nhập hàng lọc sẵn theo đơn vị. Phạm vi: Nhà máy — thành viên / trưởng XSX có <code>factory_inbound:write</code>; Cung ứng — <code>supply_batch:write</code>; Công trình — <code>prj_inbound:write</code> và chỉ dự án mình ở Ban chỉ huy (hoặc là GĐ dự án); admin mọi đơn vị. Thông báo, xác nhận của thủ kho (<a href="PRJ-04.html">PRJ-04</a>) và hạch toán (<a href="ACC-04.html">ACC-04</a>) giữ nguyên; đơn giá hạch toán mặc định là giá chốt của dòng điều phối (<a href="PL-C.html#Q-670">Q-670</a>).</li>
       <li><b>Thông báo đánh dấu lần nhận việc của từng dòng</b> <em>(03/12/2026 · sheet 03.12.2026 dòng 1 — <a href="PL-C.html#Q-821">Q-821</a>, <a href="PL-C.html#Q-822">Q-822</a>, <a href="PL-C.html#Q-823">Q-823</a>)</em>. Mỗi lần <b>Gửi thông báo tới các phòng ban</b>, dòng có KL vừa được đưa tới một đơn vị — dòng mới điều phối, hoặc chuyển từ đơn vị khác — ghi ngày và số thứ tự của lần Thông báo đó; dòng giữ nguyên đơn vị giữ lần cũ (kể cả khi AFP vừa sửa KL và Thông báo lại toàn bộ); dòng bỏ điều phối thì xóa.<span class="then">Từ đó mỗi đơn vị có ngay mục <b>Đơn hàng</b> trong Trung tâm phê duyệt › Việc được giao gồm các dòng của lần Thông báo — việc mới tách khỏi việc cũ (<a href="PF-03.html">PF-03</a>) — và tab <b>Nhiệm vụ đơn hàng</b> ở Nhập hàng đọc Ngày nhận nhiệm vụ từ đây (<a href="ORD-14.html#nhiem-vu-don-hang">ORD-14</a>). Thông báo chuông giữ nguyên như trước.</span></li>
-      <li><b>Đơn hàng chờ phân phối trên Nhiệm vụ được giao</b> <em>(04/12/2026 · sheet 04.12.2026 dòng 2 — <a href="PL-C.html#Q-840">Q-840</a>)</em>. Mỗi lần P. TQT <b>Gửi</b> một Đơn hàng, mọi thành viên P. Cung ứng có dòng “Ngày dd/mm/yyyy - Đến từ {phòng người gửi} - Đơn hàng {mã đơn} hợp đồng {số HĐ} — đang đợi phân phối ({phòng gửi} → Phòng Cung ứng)” ở <a href="PF-03.html">PF-03</a> › Nhiệm vụ được giao; bấm dòng mở trang Điều phối của Đơn hàng. Dòng xong khi bấm <b>Điều phối</b> (Lưu chưa tính); Thu hồi / Hủy bỏ dòng; P. TQT sửa AFP đã điều phối làm điều phối về “Chờ điều phối” thì có dòng mới.<span class="then">Trước đây P. Cung ứng không nhận gì khi Đơn hàng tới — chỉ thấy ở tab Đơn hàng chờ triển khai. Chuông thông báo không đổi: Nơi nhận vẫn nhận như cũ.</span></li>
+      <li><b>Đơn hàng chờ phân phối trên Nhiệm vụ được giao</b> <em>(04/12/2026 · sheet 04.12.2026 dòng 2 — <a href="PL-C.html#Q-840">Q-840</a>)</em>. Mỗi lần P. TQT <b>Gửi</b> một Đơn hàng, mọi thành viên P. Cung ứng có dòng “{giờ}h{phút} dd/mm/yyyy - {phòng người gửi} - {người gửi} vừa gửi bạn đơn hàng {mã đơn} chờ phân phối” (cú pháp 07/12/2026 — <a href="PL-C.html#Q-906">Q-906</a>; dòng chữ nhỏ “Đơn hàng {mã đơn} hợp đồng {số HĐ} — đang đợi phân phối ({phòng gửi} → Phòng Cung ứng)”) ở <a href="PF-03.html">PF-03</a> › Nhiệm vụ được giao; bấm dòng mở trang Điều phối của Đơn hàng. Trưởng P. Cung ứng <b>Phân công</b> dòng cho một nhân viên (07/12/2026 — sheet 6.12 STT 3), người đó thấy việc ở <a href="PF-07.html">PF-07 Trung tâm nhiệm vụ</a>; bấm Điều phối thì việc đó tự Đã xong. Dòng xong khi bấm <b>Điều phối</b> (Lưu chưa tính); Thu hồi / Hủy bỏ dòng; P. TQT sửa AFP đã điều phối làm điều phối về “Chờ điều phối” thì có dòng mới.<span class="then">Trước đây P. Cung ứng không nhận gì khi Đơn hàng tới — chỉ thấy ở tab Đơn hàng chờ triển khai. Chuông thông báo không đổi: Nơi nhận vẫn nhận như cũ.</span></li>
     </ol>
 
     <h4>Điều phối đơn hàng — Kiểm tra dữ liệu &amp; thông điệp</h4>
@@ -620,7 +621,7 @@
   </div>
 </section>
 <div class="filefoot">
-  <span>Đặc tả 17 / 47</span><span><code>ORD-04.html</code></span>
+  <span>Đặc tả 18 / 48</span><span><code>ORD-04.html</code></span>
   <span>ABSMS — Đặc tả chức năng Giai đoạn 1</span>
   <span>Nguồn yêu cầu: <code>260718_AB_sumary.csv</code></span>
 </div>
