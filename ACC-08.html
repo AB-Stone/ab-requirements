@@ -59,6 +59,7 @@
     <a class="on" href="ACC-08.html"><i>ACC-08</i>Phiếu KT &amp; phân bổ</a>
     <a href="ACC-09.html"><i>ACC-09</i>Giá thành &amp; lãi lỗ</a>
     <a href="ACC-10.html"><i>ACC-10</i>Danh mục tài khoản</a>
+    <a href="ACC-11.html"><i>ACC-11</i>Số chứng từ — sửa &amp; đánh lại số</a>
     <div class="rail-grp">Báo cáo</div>
     <a href="RPT-01.html"><i>RPT-01</i>Báo cáo kế toán</a>
     <a href="RPT-02.html"><i>RPT-02</i>Báo cáo quản trị dự án</a>
@@ -412,6 +413,7 @@
       <li><b>Phiếu đảo thừa hưởng đối tượng của phiếu gốc</b> <em>(sheet 25.11.2026 · STT 8 · tạm chốt <a href="PL-C.html#Q-532">Q-532</a>)</em>. Phiếu đảo chép nguyên tài khoản, dự án, đối tượng của từng dòng gốc và chỉ đổi bên Nợ / Có. Dòng gốc ghi khi tài khoản chưa bắt buộc đối tượng (như 3413 trước 17/11/2026) không có đối tượng thì dòng đảo cũng không — giống dòng <code>CHUNG</code> không có dự án — để hai dòng triệt tiêu nhau trên sổ công nợ và cột Bao thanh toán (<a href="RPT-01.html">RPT-01</a>).<span class="then">Đổi cờ bắt buộc đối tượng của một tài khoản không làm phiếu cũ mắc kẹt: đảo được, và phiếu số dư đầu kỳ nhập lại được (nhập lại là đảo phiếu cũ rồi ghi phiếu mới). Phiếu mới và phiếu sửa vẫn phải ghi đối tượng; một dòng vẫn chỉ một đối tượng — đối tác hoặc nhân viên.</span></li>
       <li><b>Phiếu kế toán ↔ chứng từ gốc, quay lại từng tầng</b> <em>(sheet 27.11.2026 · mục 14 · <a href="PL-C.html#Q-603">Q-603</a>, <a href="PL-C.html#Q-604">Q-604</a>)</em>. “Mở chứng từ gốc” trên phiếu kế toán và “Phiếu kế toán” trên phiếu nhập / xuất / xuất dự án mang theo màn hình đang xem.<span class="then">Báo cáo → phiếu kế toán → phiếu nhập → ← về phiếu kế toán → ← về báo cáo đúng bộ lọc, cả khi mở ở tab mới. Năm đang xem của Kỳ kế toán nằm trong địa chỉ trang.</span></li>
       <li><b>Cột TK, đối tượng, dự án, KMCP, mã thống kê và số thập phân trên danh sách phiếu</b> <em>(sheet 29.11.2026 · STT 6 · <a href="PL-C.html#Q-686">Q-686</a>, <a href="PL-C.html#Q-687">Q-687</a>, <a href="PL-C.html#Q-688">Q-688</a>)</em>. Danh sách phiếu kế toán có thêm các cột <b>TK Nợ</b>, <b>TK Có</b>, <b>Đối tượng Nợ</b>, <b>Đối tượng Có</b>, <b>Dự án</b>, <b>Mã KMCP</b>, <b>Mã thống kê</b> sau Số hóa đơn: mỗi cột là các giá trị khác nhau của các dòng trong phiếu, mỗi giá trị một lần, theo thứ tự dòng, cách nhau dấu phẩy; không có thì “—”.<span class="then">Đối tượng hiện “mã – tên” (nhà cung cấp / khách hàng, hoặc nhân viên khi đối tượng là nhân viên), lấy theo dòng Nợ hay dòng Có. Dự án chỉ hiện mã dự án thật — dòng không gắn dự án không hiện thành <code>CHUNG</code>. Bộ lọc tiêu đề của từng cột liệt kê từng giá trị riêng và lọc đúng giá trị (tick 111 không ra 1111). Các cột ẩn / hiện, đổi thứ tự được ở nút Cột. Thanh công cụ có hai nút <b>Giảm / Tăng số thập phân</b> như báo cáo (<a href="RPT-01.html">RPT-01</a>), 0–5 số lẻ, áp cho cột Số tiền và nhớ theo trình duyệt.</span></li>
+      <li><b>Sửa số chứng từ, đánh lại số</b> <em>(sheet 7.12.2026 STT 7–8 · tạm chốt <a href="PL-C.html#Q-925">Q-925</a>, <a href="PL-C.html#Q-926">Q-926</a>, <a href="PL-C.html#Q-927">Q-927</a>)</em>. Số của phiếu kế toán (PKT — một dãy gồm cả phiếu do chứng từ sinh ra, <a href="PL-C.html#Q-933">Q-933</a>) và bảng phân bổ chi phí (PB) sửa được ở nút bút chì cạnh số, cho người có quyền sửa của loại; số mới không trùng số đã có cùng bảng, so không phân biệt hoa/thường; kỳ đã khóa thì không sửa. Kế toán trưởng đánh lại số cả loại theo ngày lập ở <a href="ACC-11.html">ACC-11</a>; phiếu lập sau tiếp tục dãy mới (số lớn nhất đang dùng với tiền tố + 1, không còn đếm số phiếu).</li>
     </ol>
 
     <h4>Kiểm tra dữ liệu &amp; thông điệp</h4>
@@ -513,7 +515,7 @@
   </div>
 </section>
 <div class="filefoot">
-  <span>Đặc tả 40 / 48</span><span><code>ACC-08.html</code></span>
+  <span>Đặc tả 40 / 49</span><span><code>ACC-08.html</code></span>
   <span>ABSMS — Đặc tả chức năng Giai đoạn 1</span>
   <span>Nguồn yêu cầu: <code>260718_AB_sumary.csv</code></span>
 </div>

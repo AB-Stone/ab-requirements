@@ -59,6 +59,7 @@
     <a href="ACC-08.html"><i>ACC-08</i>Phiếu KT &amp; phân bổ</a>
     <a href="ACC-09.html"><i>ACC-09</i>Giá thành &amp; lãi lỗ</a>
     <a href="ACC-10.html"><i>ACC-10</i>Danh mục tài khoản</a>
+    <a href="ACC-11.html"><i>ACC-11</i>Số chứng từ — sửa &amp; đánh lại số</a>
     <div class="rail-grp">Báo cáo</div>
     <a class="on" href="RPT-01.html"><i>RPT-01</i>Báo cáo kế toán</a>
     <a href="RPT-02.html"><i>RPT-02</i>Báo cáo quản trị dự án</a>
@@ -77,7 +78,7 @@
 <main class="main">
 <div class="pagehead">
   <div class="crumb"><a href="index.html">ABSMS GĐ1</a> / Báo cáo / <b>RPT-01</b></div><div class="sp"></div>
-  <div class="pnav"><a href="ACC-10.html">← ACC-10</a><a href="index.html">Mục lục</a><a href="RPT-02.html">RPT-02 →</a></div>
+  <div class="pnav"><a href="ACC-11.html">← ACC-11</a><a href="index.html">Mục lục</a><a href="RPT-02.html">RPT-02 →</a></div>
 </div>
 <section class="sheet solo" id="RPT-01">
   <header class="tb">
@@ -462,7 +463,7 @@
           <tr><td class="c">G · H</td><td>Ngày bắt đầu · kết thúc theo hợp đồng</td><td>Của hợp đồng, rồi của gói thầu, rồi của dự án nhanh</td><td>Ngày kết thúc trống in “Chưa kết thúc”.</td></tr>
           <tr><td class="c">I</td><td>Ngày ký BB Bàn giao đưa vào sử dụng</td><td>Nhập tay ở RPT-05 › Chi tiết</td><td>Biên bản đưa vào sử dụng — <a href="PL-C.html#Q-751">Q-751</a>.</td></tr>
           <tr><td class="c">J</td><td>Ngày hết hạn Bảo hành</td><td>I + thời hạn bảo hành (tháng) của hợp đồng, rồi của gói thầu; không có thì 12 tháng</td><td>Không lưu — tính mỗi lần mở. I trống thì J trống (<a href="PL-C.html#Q-752">Q-752</a>).</td></tr>
-          <tr><td class="c">K</td><td>Sản lượng trong kỳ</td><td>Doanh thu theo TQT trong kỳ đã chọn (bảng sản lượng tính vào ngày cuối tháng của nó; để trống kỳ = tháng hiện tại): sản lượng nhân công theo đầu việc HĐ (<a href="ORD-12.html">ORD-12</a>) + hồ sơ thanh toán giá trị vật tư đã gửi</td><td>Cùng nguồn tab Doanh thu theo TQT (<a href="PL-C.html#Q-750">Q-750</a>, <a href="PL-C.html#Q-759">Q-759</a>).</td></tr>
+          <tr><td class="c">K</td><td>Sản lượng trong kỳ</td><td>Doanh thu theo TQT trong kỳ đã chọn (bảng sản lượng tính vào ngày cuối tháng của nó; để trống kỳ = tháng hiện tại): sản lượng nhân công theo đầu việc HĐ (<a href="ORD-12.html">ORD-12</a>) + hồ sơ thanh toán và tạm ứng giá trị vật tư đã gửi (từ 07/12/2026 · <a href="PL-C.html#Q-936">Q-936</a>)</td><td>Cùng nguồn tab Doanh thu theo TQT (<a href="PL-C.html#Q-750">Q-750</a>, <a href="PL-C.html#Q-759">Q-759</a>).</td></tr>
           <tr><td class="c">L</td><td>Lũy kế giá trị KL hoàn thành đến hiện tại</td><td>“Hồ sơ TQT — giá trị sản lượng TC thực tế” của RPT-05; trống thì lấy Doanh thu theo TQT lũy kế đến hết tháng hiện tại (không lấy K)</td><td>Không theo kỳ (<a href="PL-C.html#Q-750">Q-750</a>, <a href="PL-C.html#Q-759">Q-759</a>).</td></tr>
           <tr><td class="c">M · N</td><td>Tiến độ thi công · Ghi chú</td><td>Nhập tay ở RPT-05 › Chi tiết</td><td>Chờ MB thi công · Đang thi công · Đã thi công xong · Ngưng thực hiện · để trống (<a href="PL-A.html">PL-A</a>, <a href="PL-C.html#Q-753">Q-753</a>).</td></tr>
           <tr><td class="c">O</td><td>Giá trị Bên giao thầu đã nghiệm thu</td><td>Σ Số tiền các hồ sơ thanh toán (<a href="ORD-01.html">ORD-01</a>) loại Thanh toán KLHT, Quyết toán giai đoạn, Quyết toán toàn phần đã Gửi thông báo (Chờ thanh toán / Đã thanh toán)</td><td>Cùng tập hồ sơ giá thành và KPI tính là doanh thu (<a href="PL-C.html#Q-754">Q-754</a>).</td></tr>
@@ -922,7 +923,7 @@
   </div>
 </section>
 <div class="filefoot">
-  <span>Đặc tả 43 / 48</span><span><code>RPT-01.html</code></span>
+  <span>Đặc tả 44 / 49</span><span><code>RPT-01.html</code></span>
   <span>ABSMS — Đặc tả chức năng Giai đoạn 1</span>
   <span>Nguồn yêu cầu: <code>260718_AB_sumary.csv</code></span>
 </div>

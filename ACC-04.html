@@ -59,6 +59,7 @@
     <a href="ACC-08.html"><i>ACC-08</i>Phiếu KT &amp; phân bổ</a>
     <a href="ACC-09.html"><i>ACC-09</i>Giá thành &amp; lãi lỗ</a>
     <a href="ACC-10.html"><i>ACC-10</i>Danh mục tài khoản</a>
+    <a href="ACC-11.html"><i>ACC-11</i>Số chứng từ — sửa &amp; đánh lại số</a>
     <div class="rail-grp">Báo cáo</div>
     <a href="RPT-01.html"><i>RPT-01</i>Báo cáo kế toán</a>
     <a href="RPT-02.html"><i>RPT-02</i>Báo cáo quản trị dự án</a>
@@ -509,6 +510,7 @@
       <li><b>Tab Phiếu xuất kho dự án — Hạch toán</b> <em>(sheet 24.11.2026 · STT 3 · tạm chốt <a href="PL-C.html#Q-474">Q-474</a>, <a href="PL-C.html#Q-475">Q-475</a>, <a href="PL-C.html#Q-479">Q-479</a>)</em>. Khách: “Phiếu hiện ở tab Phiếu xuất kho dự án của kế toán; kế toán click Hạch toán trên từng dòng; các cột hạch toán giống Phiếu kế toán.” Mỗi dòng của tab là một phiếu xuất kho dự án đã giao sinh từ đề nghị <a href="PRJ-07.html">PRJ-07</a>. Bấm <b>Hạch toán</b> mở phiếu: cột Mã VT theo shop, tên, ĐVT, số lượng, dự án, giá xuất khóa; kế toán chọn TK Nợ / Có (điền sẵn 621 / 152), đối tượng Nợ / Có, mã thống kê, khoản mục, đối tượng tập hợp chi phí, CP không hợp lý, Mã VT theo kế toán, Mã VT theo HĐ, rồi Ghi sổ. Một bút toán nguồn phiếu xuất kho dự án cho cả phiếu, đúng như bảng định khoản xem trước; phiếu sang Đã ghi sổ ở tab này (ở <a href="PRJ-04.html">PRJ-04</a> vẫn hiện Đã giao).<span class="then">Kho dự án đã trừ lúc thủ kho giao — Hạch toán không biến động kho lần nữa. Dòng chi phí công trình của phiếu ghi lúc giao vẫn giữ; dòng đó chỉ nuôi màn hình của <a href="PRJ-04.html">PRJ-04</a>, báo cáo chi phí dự án đọc sổ cái nên không cộng trùng (<a href="PL-C.html#Q-479">Q-479</a>). <b>Bỏ ghi sổ</b> (có lý do, người giữ <code>acc_issue:post</code>, kỳ còn mở) chuyển bút toán sang Đã xóa và phiếu về Đã giao, hạch toán lại được — theo <a href="PL-C.html#Q-169">Q-169</a> / <a href="PL-C.html#Q-193">Q-193</a>.</span></li>
       <li><b>Tăng / giảm số thập phân trên danh sách</b> <em>(sheet 01.12.26 · STT 9 · <a href="PL-C.html#Q-761">Q-761</a>)</em>. Thanh công cụ của danh sách phiếu xuất kho (Xuất kho và bán hàng) và tab Phiếu xuất kho dự án có cặp nút “Giảm số thập phân” / “Tăng số thập phân” như danh sách Phiếu kế toán (<a href="ACC-08.html">ACC-08</a>): 0–5 chữ số cho cột Giá trị xuất, nhớ riêng theo trang trên máy đó; chưa bấm thì mỗi cột hiện như cũ, lần bấm đầu tính từ 2. Hai tab chung một địa chỉ trang nên chung một lựa chọn.<span class="then">Chỉ đổi cách hiển thị trên danh sách — số lưu, ô nhập trên phiếu và tệp xuất không đổi.</span></li>
       <li><b>Xuất thi công: kho nhận ghi trên phiếu</b> <em>(góp ý 06/12/2026 · <a href="PL-C.html#Q-868">Q-868</a>)</em>. Chọn dự án nhận thì ô <b>Kho nhận</b> điền sẵn kho Kế toán trưởng đã gắn cho dự án (<a href="ACC-02.html">ACC-02</a>), sửa được; dự án chưa gắn kho thì người lập chọn kho nhận — bắt buộc. Không còn kho dự án sinh tự động, và không còn từ chối “Dự án chưa có kho công trình”.<span class="then">Kho nhận khác kho gắn của dự án hiện trong đối soát lệch kho khi Kế toán trưởng gắn kho (<a href="PL-C.html#Q-869">Q-869</a>).</span></li>
+      <li><b>Sửa số chứng từ, đánh lại số</b> <em>(sheet 7.12.2026 STT 7–8 · tạm chốt <a href="PL-C.html#Q-925">Q-925</a>, <a href="PL-C.html#Q-926">Q-926</a>, <a href="PL-C.html#Q-927">Q-927</a>)</em>. Số của phiếu xuất kho (PX) và phiếu xuất kho dự án (PXDA — chỉ sửa từng phiếu, <a href="PL-C.html#Q-929">Q-929</a>) sửa được ở nút bút chì cạnh số, cho người có quyền sửa của loại; số mới không trùng số đã có cùng bảng, so không phân biệt hoa/thường; kỳ đã khóa thì không sửa. Kế toán trưởng đánh lại số cả loại theo ngày lập ở <a href="ACC-11.html">ACC-11</a>; phiếu lập sau tiếp tục dãy mới (số lớn nhất đang dùng với tiền tố + 1, không còn đếm số phiếu).</li>
     </ol>
 
     <h4>Kiểm tra dữ liệu &amp; thông điệp</h4>
@@ -633,7 +635,7 @@
   </div>
 </section>
 <div class="filefoot">
-  <span>Đặc tả 36 / 48</span><span><code>ACC-04.html</code></span>
+  <span>Đặc tả 36 / 49</span><span><code>ACC-04.html</code></span>
   <span>ABSMS — Đặc tả chức năng Giai đoạn 1</span>
   <span>Nguồn yêu cầu: <code>260718_AB_sumary.csv</code></span>
 </div>
