@@ -41,7 +41,7 @@
     <a href="ORD-11.html"><i>ORD-11</i>Danh sách cắt đá</a>
     <a href="ORD-12.html"><i>ORD-12</i>Nhân công tổ đội</a>
     <a href="ORD-13.html"><i>ORD-13</i>Đề xuất mua sắm</a>
-    <a href="ORD-14.html"><i>ORD-14</i>Tổng hợp đơn hàng (Cung ứng)</a>
+    <a href="ORD-14.html"><i>ORD-14</i>Báo cáo thực hiện đơn hàng (Cung ứng)</a>
     <a href="ORD-15.html"><i>ORD-15</i>Đặt hàng NCC — 3 luồng (Cung ứng)</a>
     <div class="rail-grp">Dự án — Thi công</div>
     <a href="PRJ-01.html"><i>PRJ-01</i>Giá khoán tổ đội</a>
@@ -144,7 +144,7 @@
         <thead><tr><th style="width:22%">Nguồn</th><th style="width:30%">Dòng có khi</th><th style="width:24%">Trạng thái</th><th>Bấm dòng mở tới</th></tr></thead>
         <tbody>
           <tr><td><b>Phân công của trưởng phòng</b></td><td>Trưởng phòng nhận phân công cho mình một dòng nhiệm vụ phòng ban ở <a href="PF-03.html">PF-03</a></td><td>Mình bấm: <em>Bắt đầu</em> → Đang làm, <em>Hoàn thành</em> → Đã xong, <em>Mở lại</em> → Đang làm. Dòng phòng ban đóng theo chứng từ → Đã xong, ghi “Xong theo chứng từ” (<a href="PL-C.html#Q-909">Q-909</a>)</td><td>Như dòng phòng ban: trang Điều phối của Đơn hàng (<a href="ORD-04.html">ORD-04</a>) hoặc chi tiết hồ sơ (<a href="ORD-01.html">ORD-01</a>)</td></tr>
-          <tr><td><b>Việc chứng từ ghi tên mình</b></td><td>Đúng các dòng đích danh của thẻ Nhiệm vụ được giao (PF-03): hạng mục Shopdrawing, hồ sơ thanh toán, phiếu giao việc gói thầu, vướng mắc <em>(mục Đơn hàng của Nhập hàng bỏ từ 10/12/2026 — <a href="PL-C.html#Q-967">Q-967</a>)</em></td><td>Theo chứng từ, không bấm tay (<a href="PL-C.html#Q-910">Q-910</a>): hồ sơ đã rời Nháp → Đang làm; bị trả lại → Đang làm; còn lại Chưa làm. Việc xong thì dòng rời danh sách — xem ở màn hình sở hữu</td><td>Như PF-03</td></tr>
+          <tr><td><b>Việc chứng từ ghi tên mình</b></td><td>Đúng các dòng đích danh của thẻ Nhiệm vụ được giao (PF-03): hạng mục Shopdrawing, hồ sơ thanh toán, phiếu giao việc gói thầu, vướng mắc <em>(mục Đơn hàng của Nhập hàng bỏ từ 10/12/2026 — <a href="PL-C.html#Q-967">Q-967</a>)</em>; từ 11/12/2026 thêm <b>Người điều phối (NĐP)</b> của đơn hàng (<code>order_dispatch_follow</code> — chỉ khi NĐP còn dòng Cung ứng chưa được phiếu đặt hàng đặt đủ; phần Nhà máy / Công trình chỉ báo tin) và <b>dòng Nhà máy / Công trình được phân</b> (<code>order_unit_assigned</code> — tới khi mọi dòng của mình đã lên phiếu đặt hàng của đơn vị hoặc có Phiếu nhập hàng của đơn vị); bấm dòng mở đúng AFP ở tab Đặt hàng của Cung ứng / cột Đơn hàng dự án (<a href="PL-C.html#Q-1007">Q-1007</a>, <a href="PL-C.html#Q-1005">Q-1005</a>, <a href="PF-03.html#order-dispatched">PF-03</a>)</td><td>Theo chứng từ, không bấm tay (<a href="PL-C.html#Q-910">Q-910</a>): hồ sơ đã rời Nháp → Đang làm; bị trả lại → Đang làm; còn lại Chưa làm. Việc xong thì dòng rời danh sách — xem ở màn hình sở hữu</td><td>Như PF-03</td></tr>
         </tbody>
       </table>
     </div>

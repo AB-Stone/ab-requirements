@@ -41,7 +41,7 @@
     <a href="ORD-11.html"><i>ORD-11</i>Danh sách cắt đá</a>
     <a href="ORD-12.html"><i>ORD-12</i>Nhân công tổ đội</a>
     <a href="ORD-13.html"><i>ORD-13</i>Đề xuất mua sắm</a>
-    <a href="ORD-14.html"><i>ORD-14</i>Tổng hợp đơn hàng (Cung ứng)</a>
+    <a href="ORD-14.html"><i>ORD-14</i>Báo cáo thực hiện đơn hàng (Cung ứng)</a>
     <a href="ORD-15.html"><i>ORD-15</i>Đặt hàng NCC — 3 luồng (Cung ứng)</a>
     <div class="rail-grp">Dự án — Thi công</div>
     <a href="PRJ-01.html"><i>PRJ-01</i>Giá khoán tổ đội</a>
@@ -377,7 +377,7 @@
     </div>
 
     <h4 id="doanh-thu-nha-may">Tham số — Doanh thu nhà máy <em>(29/11/2026 · <a href="PL-C.html#Q-721">Q-721</a> … <a href="PL-C.html#Q-728">Q-728</a>)</em></h4>
-    <p>Trang <code>/factory/revenue</code> ở nhóm <b>Hạch toán</b> của phân hệ Nhà máy. Danh sách: Phiếu nhập hàng đơn vị Nhà máy đã được thủ kho xác nhận — đã hay chưa hạch toán giá vốn ở tab trên đều vào (<a href="PL-C.html#Q-721">Q-721</a>, <a href="PL-C.html#Q-722">Q-722</a>); hai nút lọc Chờ hạch toán / Đã hạch toán, lọc dự án, tìm theo mã phiếu, dự án, mã bút toán. Cột: Mã phiếu · Ngày nhận · Dự án · Đơn hàng · SL thực nhận · Trạng thái doanh thu · Mã bút toán · Số tiền · nút <b>Hạch toán doanh thu</b> (đã hạch toán hoặc chỉ có quyền xem: <b>Xem</b>). Mở phiếu ở <code>/factory/revenue/{id phiếu}</code>: đầu phiếu nhập hàng chỉ đọc, đầu chứng từ, bảng định khoản xem trước và bảng dòng như phiếu kế toán (<a href="ACC-08.html">ACC-08</a>).</p>
+    <p>Trang <code>/factory/revenue</code> ở nhóm <b>Hạch toán</b> của phân hệ Nhà máy. Danh sách: Phiếu nhập hàng đơn vị Nhà máy đã được thủ kho xác nhận — đã hay chưa hạch toán giá vốn ở tab trên đều vào (<a href="PL-C.html#Q-721">Q-721</a>, <a href="PL-C.html#Q-722">Q-722</a>). <em>Từ 11/12/2026 (<a href="PL-C.html#Q-1019">Q-1019</a>):</em> chỉ Phiếu nhập hàng Nhà máy <b>không gắn phiếu đặt hàng</b> (<code>order_id</code> trống — hàng nhà máy tự sản xuất giao dự án); chuyến của Phiếu đặt hàng NCC đơn vị Nhà máy (<a href="ORD-15.html#nm-ct">ORD-15</a>) là mua ngoài, hạch toán ở <a href="ACC-12.html">ACC-12</a>, không có trong danh sách, mở thẳng bị chặn 409 <code>ACC_FACTORY_REVENUE_NOT_FACTORY</code> “Chuyến {số} là chuyến của phiếu đặt hàng NCC — hạch toán ở Hạch toán Mua hàng CU, không phải doanh thu nhà máy.”; hai nút lọc Chờ hạch toán / Đã hạch toán, lọc dự án, tìm theo mã phiếu, dự án, mã bút toán. Cột: Mã phiếu · Ngày nhận · Dự án · Đơn hàng · SL thực nhận · Trạng thái doanh thu · Mã bút toán · Số tiền · nút <b>Hạch toán doanh thu</b> (đã hạch toán hoặc chỉ có quyền xem: <b>Xem</b>). Mở phiếu ở <code>/factory/revenue/{id phiếu}</code>: đầu phiếu nhập hàng chỉ đọc, đầu chứng từ, bảng định khoản xem trước và bảng dòng như phiếu kế toán (<a href="ACC-08.html">ACC-08</a>).</p>
     <div class="tw">
       <table>
         <thead><tr><th>Trường</th><th>Mã</th><th>Kiểu</th><th class="c">✱</th><th>Quy tắc</th></tr></thead>
