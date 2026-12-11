@@ -15,11 +15,11 @@
     <div class="rail-grp">Nền tảng</div>
     <a href="PF-01.html"><i>PF-01</i>Danh mục nền &amp; mã hóa</a>
     <a href="PF-02.html"><i>PF-02</i>Vai trò &amp; phân quyền</a>
-    <a href="PF-03.html"><i>PF-03</i>Trung tâm phê duyệt</a>
+    <a href="PF-03.html"><i>PF-03</i>Trung tâm phê duyệt / nhiệm vụ</a>
     <a href="PF-04.html"><i>PF-04</i>Thông báo &amp; ký duyệt</a>
     <a href="PF-05.html"><i>PF-05</i>Chứng từ &amp; phiên bản</a>
     <a href="PF-06.html"><i>PF-06</i>Bảng đơn giá chuẩn</a>
-    <a href="PF-07.html"><i>PF-07</i>Trung tâm nhiệm vụ</a>
+    <a href="PF-07.html"><i>PF-07</i>Nhiệm vụ của tôi (tab PF-03)</a>
     <div class="rail-grp">Phòng Đấu thầu</div>
     <a class="on" href="BID-01.html"><i>BID-01</i>Tiếp nhận thư chào thầu</a>
     <a href="BID-02.html"><i>BID-02</i>Thẩm định BOQ liên phòng</a>
@@ -40,8 +40,9 @@
     <a href="ORD-10.html"><i>ORD-10</i>Bản vẽ hoàn công &amp; quyết toán</a>
     <a href="ORD-11.html"><i>ORD-11</i>Danh sách cắt đá</a>
     <a href="ORD-12.html"><i>ORD-12</i>Nhân công tổ đội</a>
-    <a href="ORD-13.html"><i>ORD-13</i>Đề xuất mua sắm (Cung ứng)</a>
+    <a href="ORD-13.html"><i>ORD-13</i>Đề xuất mua sắm</a>
     <a href="ORD-14.html"><i>ORD-14</i>Tổng hợp đơn hàng (Cung ứng)</a>
+    <a href="ORD-15.html"><i>ORD-15</i>Đặt hàng NCC — 3 luồng (Cung ứng)</a>
     <div class="rail-grp">Dự án — Thi công</div>
     <a href="PRJ-01.html"><i>PRJ-01</i>Giá khoán tổ đội</a>
     <a href="PRJ-04.html"><i>PRJ-04</i>Xuất nhập kho dự án</a>
@@ -60,6 +61,7 @@
     <a href="ACC-09.html"><i>ACC-09</i>Giá thành &amp; lãi lỗ</a>
     <a href="ACC-10.html"><i>ACC-10</i>Danh mục tài khoản</a>
     <a href="ACC-11.html"><i>ACC-11</i>Số chứng từ — sửa &amp; đánh lại số</a>
+    <a href="ACC-12.html"><i>ACC-12</i>Hạch toán Mua hàng CU</a>
     <div class="rail-grp">Báo cáo</div>
     <a href="RPT-01.html"><i>RPT-01</i>Báo cáo kế toán</a>
     <a href="RPT-02.html"><i>RPT-02</i>Báo cáo quản trị dự án</a>
@@ -235,7 +237,7 @@
           <tr><td>Mã HĐ</td><td class="k">contract_no</td><td>Chuỗi</td><td class="c">—</td><td>Số hợp đồng (<a href="PL-C.html#Q-256">Q-256</a>), khác mã gói. Không có trên hộp thoại tạo gói (<a href="PL-C.html#Q-302">Q-302</a>); nhập trong hộp thoại Sửa hoặc ở bước 4 — là một trong năm điều kiện Chốt HĐ (<a href="BID-05.html">BID-05</a>). Mọi lần sửa ghi lịch sử thay đổi. <em><b>28/11/2026 — một giá trị với Danh mục</b> (sheet 28.11.2026 STT 2 · <a href="PL-C.html#Q-618">Q-618</a>):</em> ô đổi nhãn <b>Mã hợp đồng</b>, gợi ý “Số trên hợp đồng đã ký, không phải mã gói thầu — để trống khi chưa ký. Đồng bộ với Danh mục dự án / công trình: sửa ở đây là sửa ở mọi phân hệ.” Lưu ở đây là ghi Mã hợp đồng của công trình (<a href="PF-01.html">PF-01</a>) và bản sao trên gói trong một lần. Khóa chỉ khi dự án có hợp đồng ký ở <a href="BID-05.html">BID-05</a> — sửa ở Thông tin chung hợp đồng; gói <em>Hoàn tất</em> nạp từ sổ HĐ (không có hợp đồng BID-05) sửa được ở đây. Không nhận chính mã gói / mã dự án.</td></tr>
           <tr><td>Hạng mục thi công</td><td class="k">work_scope</td><td>Chuỗi</td><td class="c req">✱</td><td>Phạm vi công việc — “Ốp lát đá sảnh, cầu thang”. Tối đa 500 ký tự. Chỉ bắt buộc ở loại A (<a href="PL-C.html#Q-302">Q-302</a>).</td></tr>
           <tr><td>Dự án liên quan</td><td class="k">related_project_id</td><td>Tham chiếu</td><td class="c">—</td><td>Dự án (<a href="PRJ-06.html">PRJ-06</a>) luôn nhận thông báo của gói. Chọn trong hộp thoại Sửa (<a href="PL-C.html#Q-302">Q-302</a>). <em>(V2 · <a href="PL-C.html#Q-321">Q-321</a>)</em> Không còn phiếu khảo sát 2B, báo tình hình 2C hay giao khảo sát 2A. <em>(17/11/2026 · <a href="PL-C.html#Q-335">Q-335</a>)</em> Vẫn không có phiếu: Dự án khảo sát ngoài hệ thống, nhận thông báo khi P. Đấu thầu lưu 2A. <em>(18/11/2026 · <a href="PL-C.html#Q-403">Q-403</a>, <a href="PL-C.html#Q-404">Q-404</a>)</em> Khảo sát, cập nhật điều kiện thi công là phiếu giao trưởng phòng ban — thường GĐ dự án; không còn thông báo lưu 2A.</td></tr>
-          <tr><td>Phòng ban nhận thông báo</td><td class="k">notify_departments[]</td><td>Danh sách tham chiếu</td><td class="c req">✱</td><td>DS phòng ban (<a href="PF-02.html">PF-02</a>), ít nhất một phòng, chọn dạng chip lúc tạo gói, lưu theo gói (<a href="PL-C.html#Q-273">Q-273</a>). <em>(18/11/2026 · <a href="PL-C.html#Q-425">Q-425</a>)</em> Chọn bằng <b>ô tick</b>: mở danh sách một lần, tick một hoặc nhiều phòng, có ô tìm và <b>Chọn tất cả / Bỏ chọn tất cả</b>; phòng đã chọn hiện thành chip, bỏ từng chip được — ở hộp khởi tạo, hộp Sửa và mọi lần gửi. Không còn gửi khi lưu 2A (<a href="PL-C.html#Q-408">Q-408</a>). Mỗi lần gửi — lưu 2A Khảo sát sơ bộ <em>(17/11/2026 · <a href="PL-C.html#Q-333">Q-333</a>)</em>, thương thảo hoàn thành, bước 6; 2B, 2C không gửi — hộp người nhận nạp sẵn DS, sửa được cho riêng lần đó; tích “Lưu vào danh sách của gói” thì DS của gói đổi theo. Phòng nhận qua <b>trưởng phòng</b> (<a href="PL-C.html#Q-296">Q-296</a>); phòng chưa có trưởng phòng thì cả phòng nhận (<a href="PL-C.html#Q-297">Q-297</a>). Ban lãnh đạo và Dự án liên quan luôn nhận. <em>(17/11/2026 tối · <a href="PL-C.html#Q-395">Q-395</a>)</em> Chọn lại được <b>ngay trên màn hình chính</b> — dưới ô Thông báo của 2A, ở bước 6 và khối thông báo PLHĐ — và trong hộp, cùng một lựa chọn; danh sách đang hiện là danh sách được gửi. Thêm được người cụ thể cho riêng lần gửi (<a href="PL-C.html#Q-396">Q-396</a>). DS của gói sửa được trong hộp thoại <b>Sửa</b>; tích “Lưu vào danh sách của gói” và sửa DS cần <code>tender:update</code>. Mỗi lần gửi ghi một dòng Lịch sử thay đổi (<a href="PL-C.html#Q-399">Q-399</a>).</td></tr>
+          <tr><td>Phòng ban nhận thông báo</td><td class="k">notify_departments[]</td><td>Danh sách tham chiếu</td><td class="c req">✱</td><td>DS phòng ban (<a href="PF-02.html">PF-02</a>), ít nhất một phòng, chọn dạng chip lúc tạo gói, lưu theo gói (<a href="PL-C.html#Q-273">Q-273</a>). <em>(18/11/2026 · <a href="PL-C.html#Q-425">Q-425</a>)</em> Chọn bằng <b>ô tick</b>: mở danh sách một lần, tick một hoặc nhiều phòng, có ô tìm và <b>Chọn tất cả / Bỏ chọn tất cả</b>; phòng đã chọn hiện thành chip, bỏ từng chip được — ở hộp khởi tạo, hộp Sửa và mọi lần gửi. Không còn gửi khi lưu 2A (<a href="PL-C.html#Q-408">Q-408</a>). Mỗi lần gửi — lưu 2A Khảo sát sơ bộ <em>(17/11/2026 · <a href="PL-C.html#Q-333">Q-333</a>)</em>, thương thảo hoàn thành, bước 6; 2B, 2C không gửi — hộp người nhận nạp sẵn DS, sửa được cho riêng lần đó; tích “Lưu vào danh sách của gói” thì DS của gói đổi theo. Phòng nhận qua <b>trưởng phòng</b> (<a href="PL-C.html#Q-296">Q-296</a>); phòng chưa có trưởng phòng thì Admin, Tổng Giám đốc, Ban lãnh đạo nhận thay trưởng phòng (<a href="PL-C.html#Q-973">Q-973</a>, thay <a href="PL-C.html#Q-297">Q-297</a>). Ban lãnh đạo và Dự án liên quan luôn nhận. <em>(17/11/2026 tối · <a href="PL-C.html#Q-395">Q-395</a>)</em> Chọn lại được <b>ngay trên màn hình chính</b> — dưới ô Thông báo của 2A, ở bước 6 và khối thông báo PLHĐ — và trong hộp, cùng một lựa chọn; danh sách đang hiện là danh sách được gửi. Thêm được người cụ thể cho riêng lần gửi (<a href="PL-C.html#Q-396">Q-396</a>). DS của gói sửa được trong hộp thoại <b>Sửa</b>; tích “Lưu vào danh sách của gói” và sửa DS cần <code>tender:update</code>. Mỗi lần gửi ghi một dòng Lịch sử thay đổi (<a href="PL-C.html#Q-399">Q-399</a>).</td></tr>
           <tr><td>Bên mời thầu</td><td class="k">partner_id</td><td>Tham chiếu</td><td class="c req">✱</td><td>Chọn từ Danh mục khách hàng, có ô gõ tìm theo tên, mã, mã số thuế <em>(sheet 30.10.2026 mục 10 – 11)</em>; chỉ đối tác loại khách hàng đang sử dụng. Chưa có thì <b>tạo nhanh khách hàng</b> với bốn trường: mã (trống thì gợi ý), tên ✱, mã số thuế, địa chỉ. Gói cũ có bên mời thầu không phải khách hàng giữ nguyên nếu không chọn lại.</td></tr>
           <tr><td>Chủ đầu tư</td><td class="k">owner_name</td><td>Chuỗi</td><td class="c">—</td><td>Có thể khác bên mời thầu (tổng thầu mời thầu phụ).</td></tr>
           <tr><td>Địa điểm công trình</td><td class="k">site_address</td><td>Chuỗi</td><td class="c req">✱</td><td>Quyết định gợi ý mã và vùng miền — chiều phân tích của <a href="RPT-03.html">RPT-03</a>.</td></tr>
@@ -597,7 +599,7 @@
   </div>
 </section>
 <div class="filefoot">
-  <span>Đặc tả 8 / 49</span><span><code>BID-01.html</code></span>
+  <span>Đặc tả 8 / 51</span><span><code>BID-01.html</code></span>
   <span>ABSMS — Đặc tả chức năng Giai đoạn 1</span>
   <span>Nguồn yêu cầu: <code>260718_AB_sumary.csv</code></span>
 </div>

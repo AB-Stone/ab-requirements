@@ -27,7 +27,7 @@
 | UAT-ACC03-12 | Cùng số tiền 64 triệu | Chọn "ra dự án", ghi sổ | Ghi Nợ TK chi phí / Có 331; **giá vốn hàng không đổi** |
 | UAT-ACC03-13 | Lô hàng đã nhập, đã xuất 1 phiếu | Ghi nhận giảm giá hàng mua 36,7 triệu | Giá xuất kho bình quân tính lại cho các lần xuất **sau**; phiếu xuất đã ghi sổ giữ nguyên giá vốn cũ |
 | UAT-ACC03-14 | Nhận hàng chưa có hóa đơn | Ghi sổ phiếu nhập | Phiếu gắn cờ "chờ hóa đơn", xuất hiện trong báo cáo theo dõi riêng |
-| UAT-ACC03-15 | Phiếu "chờ hóa đơn" đã quá 30 ngày | Chạy nhắc việc định kỳ | Hệ thống nhắc kế toán và trưởng bộ phận mua hàng |
+| UAT-ACC03-15 | [Ngừng áp dụng 10/12/2026 — Q-964] Phiếu "chờ hóa đơn" đã quá 30 ngày | Chạy nhắc việc định kỳ | Không còn nhắc việc, không gửi thông báo; phiếu chỉ hiện nhãn quá hạn ở Theo dõi chờ hóa đơn |
 | UAT-ACC03-16 | Không có đề xuất nào phù hợp | Lập phiếu nhập, chọn lý do "mua khẩn cấp tại công trình" | Phiếu vào luồng duyệt của Kế toán trưởng; xuất hiện trong báo cáo phiếu không đề xuất |
 | UAT-ACC03-17 | Đơn giá nhập lệch > 20% so với lần nhập gần nhất | Nhập đơn giá, rời ô | Cảnh báo "Đơn giá {giá} lệch {x}% … Kiểm tra lại đơn vị tính và quy cách."; cho tiếp tục sau xác nhận |
 | UAT-ACC03-18 | Chứng từ giảm giá lớn hơn giá trị lô hàng | Nhập giá trị giảm giá | Chặn "Giá trị giảm giá vượt giá trị lô hàng. Kiểm tra lại chứng từ giảm giá." |

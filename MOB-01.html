@@ -15,11 +15,11 @@
     <div class="rail-grp">Nền tảng</div>
     <a href="PF-01.html"><i>PF-01</i>Danh mục nền &amp; mã hóa</a>
     <a href="PF-02.html"><i>PF-02</i>Vai trò &amp; phân quyền</a>
-    <a href="PF-03.html"><i>PF-03</i>Trung tâm phê duyệt</a>
+    <a href="PF-03.html"><i>PF-03</i>Trung tâm phê duyệt / nhiệm vụ</a>
     <a href="PF-04.html"><i>PF-04</i>Thông báo &amp; ký duyệt</a>
     <a href="PF-05.html"><i>PF-05</i>Chứng từ &amp; phiên bản</a>
     <a href="PF-06.html"><i>PF-06</i>Bảng đơn giá chuẩn</a>
-    <a href="PF-07.html"><i>PF-07</i>Trung tâm nhiệm vụ</a>
+    <a href="PF-07.html"><i>PF-07</i>Nhiệm vụ của tôi (tab PF-03)</a>
     <div class="rail-grp">Phòng Đấu thầu</div>
     <a href="BID-01.html"><i>BID-01</i>Tiếp nhận thư chào thầu</a>
     <a href="BID-02.html"><i>BID-02</i>Thẩm định BOQ liên phòng</a>
@@ -40,8 +40,9 @@
     <a href="ORD-10.html"><i>ORD-10</i>Bản vẽ hoàn công &amp; quyết toán</a>
     <a href="ORD-11.html"><i>ORD-11</i>Danh sách cắt đá</a>
     <a href="ORD-12.html"><i>ORD-12</i>Nhân công tổ đội</a>
-    <a href="ORD-13.html"><i>ORD-13</i>Đề xuất mua sắm (Cung ứng)</a>
+    <a href="ORD-13.html"><i>ORD-13</i>Đề xuất mua sắm</a>
     <a href="ORD-14.html"><i>ORD-14</i>Tổng hợp đơn hàng (Cung ứng)</a>
+    <a href="ORD-15.html"><i>ORD-15</i>Đặt hàng NCC — 3 luồng (Cung ứng)</a>
     <div class="rail-grp">Dự án — Thi công</div>
     <a href="PRJ-01.html"><i>PRJ-01</i>Giá khoán tổ đội</a>
     <a href="PRJ-04.html"><i>PRJ-04</i>Xuất nhập kho dự án</a>
@@ -60,6 +61,7 @@
     <a href="ACC-09.html"><i>ACC-09</i>Giá thành &amp; lãi lỗ</a>
     <a href="ACC-10.html"><i>ACC-10</i>Danh mục tài khoản</a>
     <a href="ACC-11.html"><i>ACC-11</i>Số chứng từ — sửa &amp; đánh lại số</a>
+    <a href="ACC-12.html"><i>ACC-12</i>Hạch toán Mua hàng CU</a>
     <div class="rail-grp">Báo cáo</div>
     <a href="RPT-01.html"><i>RPT-01</i>Báo cáo kế toán</a>
     <a href="RPT-02.html"><i>RPT-02</i>Báo cáo quản trị dự án</a>
@@ -350,6 +352,7 @@
     <ol class="exp">
       <li>Thông báo đẩy mở thẳng đúng chứng từ, không dừng ở màn hình danh sách.</li>
       <li>Duyệt trên điện thoại và duyệt trên web cho kết quả giống hệt nhau, cùng ghi một dấu ký.</li>
+      <li>Thanh nút dưới trên điện thoại (Tổng quan · Trung tâm · Công trình · Thông báo · Thêm) có <b>một</b> nút <em>Trung tâm</em> mở <a href="PF-03.html">Trung tâm phê duyệt / nhiệm vụ</a> ở thẻ Nhiệm vụ của tôi — không còn hai nút Duyệt / Nhiệm vụ <em>(khách chốt 10/12/2026 · <a href="PL-C.html#Q-963">Q-963</a>, <a href="PL-C.html#Q-972">Q-972</a>)</em>.</li>
       <li>Nhập sản lượng khi mất sóng được lưu tạm và tự gửi khi có mạng, theo đúng thứ tự nhập.</li>
       <li>Xung đột khi đồng bộ không tự ghi đè mà báo cho người nhập xử lý.</li>
       <li>Ảnh chụp từ ứng dụng tự gắn ngày giờ và vị trí, không sửa được.</li>
@@ -367,6 +370,7 @@
       <li><b>Xung đột không tự ghi đè.</b> Bản ghi ngoại tuyến gặp xung đột (ví dụ đợt đã bị chốt) thì giữ lại và báo cho người nhập.<span class="then">Người nhập chọn ghi vào kỳ mới hoặc bỏ; hệ thống không tự quyết.</span></li>
       <li><b>Ảnh gắn siêu dữ liệu không sửa được.</b> Ảnh chụp trong ứng dụng tự gắn ngày giờ và vị trí.<span class="then">Ảnh chọn từ thư viện bị đánh dấu “không có siêu dữ liệu hiện trường”.</span></li>
       <li><b>Thông báo đẩy mở thẳng chứng từ.</b> Một chạm tới đúng bản ghi, đúng tab.<span class="then">Không dừng ở màn hình danh sách bắt người dùng tìm lại.</span></li>
+      <li><b>Thông báo chuyến hàng Cung ứng — đợt sau</b> <em>(sheet 09.12.2026 “Luồng CU” C8 — <a href="PL-C.html#Q-966">Q-966</a>)</em>. Khách: “Hệ thống tự thông báo trên web, trên app mobi thông tin chuyến hàng, biển số xe, tên tài xế, thời gian dự kiến”. Đợt này thông báo chuyến (5.1) và nút Đã nhận hàng chỉ có trên web (<a href="ORD-15.html">ORD-15</a>, <a href="PF-04.html">PF-04</a>); màn Nhận hàng, gửi đẩy và tải BBNT trên ứng dụng làm ở đợt mobile riêng.<span class="then">Ứng dụng hiện chưa nối máy chủ thật, gửi đẩy còn ở nhánh chưa gộp; nhà cung cấp gửi đẩy chốt khi làm đợt đó. Đây là phần còn thiếu so với C8 — cần báo khách.</span></li>
       <li><b>Thẻ phê duyệt đủ bốn thông tin.</b> Chứng từ, dự án, hạng mục, giá trị hiện ngay trên thẻ.<span class="then">Đọc là quyết định được, không phải mở chi tiết — đúng tinh thần yêu cầu gốc về thông báo.</span></li>
       <li><b>Quét QR tra hai loại đối tượng.</b> Mã QR nhận diện cả vật tư trong kho và tài sản.<span class="then">Kết quả trả về trong dưới 2 giây khi có mạng; ngoại tuyến thì tra được dữ liệu đã tải sẵn lần cuối kèm mốc thời gian.</span></li>
     </ol>
@@ -406,11 +410,11 @@
     </div>
 
     <h4>Liên kết</h4>
-    <p class="links"><a href="PF-03.html">PF-03 phê duyệt</a><a href="PF-04.html">PF-04 thông báo &amp; ký</a><a href="ORD-03.html">ORD-03 lập &amp; trình đơn hàng</a><a href="ORD-04.html">ORD-04 danh sách &amp; phê duyệt đơn hàng</a><a href="ORD-05.html">ORD-05 xác nhận nhận hàng</a><a href="ORD-07.html">ORD-07 cập nhật &amp; hủy đơn hàng</a><a href="ACC-06.html">ACC-06 QR tài sản</a><a href="RPT-04.html">RPT-04 dashboard</a></p>
+    <p class="links"><a href="PF-03.html">PF-03 phê duyệt</a><a href="PL-C.html#Q-966">Q-966 thông báo chuyến hàng trên mobile — đợt sau</a><a href="PF-04.html">PF-04 thông báo &amp; ký</a><a href="ORD-03.html">ORD-03 lập &amp; trình đơn hàng</a><a href="ORD-04.html">ORD-04 danh sách &amp; phê duyệt đơn hàng</a><a href="ORD-05.html">ORD-05 xác nhận nhận hàng</a><a href="ORD-07.html">ORD-07 cập nhật &amp; hủy đơn hàng</a><a href="ACC-06.html">ACC-06 QR tài sản</a><a href="RPT-04.html">RPT-04 dashboard</a></p>
   </div>
 </section>
 <div class="filefoot">
-  <span>Đặc tả 49 / 49</span><span><code>MOB-01.html</code></span>
+  <span>Đặc tả 51 / 51</span><span><code>MOB-01.html</code></span>
   <span>ABSMS — Đặc tả chức năng Giai đoạn 1</span>
   <span>Nguồn yêu cầu: <code>260718_AB_sumary.csv</code></span>
 </div>

@@ -15,11 +15,11 @@
     <div class="rail-grp">Nền tảng</div>
     <a href="PF-01.html"><i>PF-01</i>Danh mục nền &amp; mã hóa</a>
     <a href="PF-02.html"><i>PF-02</i>Vai trò &amp; phân quyền</a>
-    <a href="PF-03.html"><i>PF-03</i>Trung tâm phê duyệt</a>
+    <a href="PF-03.html"><i>PF-03</i>Trung tâm phê duyệt / nhiệm vụ</a>
     <a href="PF-04.html"><i>PF-04</i>Thông báo &amp; ký duyệt</a>
     <a href="PF-05.html"><i>PF-05</i>Chứng từ &amp; phiên bản</a>
     <a href="PF-06.html"><i>PF-06</i>Bảng đơn giá chuẩn</a>
-    <a href="PF-07.html"><i>PF-07</i>Trung tâm nhiệm vụ</a>
+    <a href="PF-07.html"><i>PF-07</i>Nhiệm vụ của tôi (tab PF-03)</a>
     <div class="rail-grp">Phòng Đấu thầu</div>
     <a href="BID-01.html"><i>BID-01</i>Tiếp nhận thư chào thầu</a>
     <a href="BID-02.html"><i>BID-02</i>Thẩm định BOQ liên phòng</a>
@@ -40,8 +40,9 @@
     <a href="ORD-10.html"><i>ORD-10</i>Bản vẽ hoàn công &amp; quyết toán</a>
     <a href="ORD-11.html"><i>ORD-11</i>Danh sách cắt đá</a>
     <a href="ORD-12.html"><i>ORD-12</i>Nhân công tổ đội</a>
-    <a href="ORD-13.html"><i>ORD-13</i>Đề xuất mua sắm (Cung ứng)</a>
+    <a href="ORD-13.html"><i>ORD-13</i>Đề xuất mua sắm</a>
     <a href="ORD-14.html"><i>ORD-14</i>Tổng hợp đơn hàng (Cung ứng)</a>
+    <a href="ORD-15.html"><i>ORD-15</i>Đặt hàng NCC — 3 luồng (Cung ứng)</a>
     <div class="rail-grp">Dự án — Thi công</div>
     <a href="PRJ-01.html"><i>PRJ-01</i>Giá khoán tổ đội</a>
     <a href="PRJ-04.html"><i>PRJ-04</i>Xuất nhập kho dự án</a>
@@ -60,6 +61,7 @@
     <a href="ACC-09.html"><i>ACC-09</i>Giá thành &amp; lãi lỗ</a>
     <a href="ACC-10.html"><i>ACC-10</i>Danh mục tài khoản</a>
     <a href="ACC-11.html"><i>ACC-11</i>Số chứng từ — sửa &amp; đánh lại số</a>
+    <a href="ACC-12.html"><i>ACC-12</i>Hạch toán Mua hàng CU</a>
     <div class="rail-grp">Báo cáo</div>
     <a href="RPT-01.html"><i>RPT-01</i>Báo cáo kế toán</a>
     <a href="RPT-02.html"><i>RPT-02</i>Báo cáo quản trị dự án</a>
@@ -180,7 +182,7 @@
         <thead><tr><th style="width:24%">Ai</th><th style="width:26%">Người nhận</th><th style="width:28%">Nhận khi</th><th>Xem hồ sơ</th></tr></thead>
         <tbody>
           <tr><td>P. Kế toán — luôn có</td><td>Trưởng phòng KT; phòng không đặt trưởng phòng thì mọi thành viên đang hoạt động</td><td>Gửi thông báo lần đầu (<code>dossier_sent</code>) · số tiền đổi (<code>dossier_amount_changed</code>) · đóng (<code>dossier_cancelled</code>)</td><td>Như quyền của mình — P. Kế toán đã có <code>dossier:read</code>; nhập tiền thu bằng <code>dossier:record_payment</code></td></tr>
-          <tr><td>Bộ phận khác được chọn</td><td>Như trên: trưởng phòng, không có thì mọi thành viên đang hoạt động</td><td>Lần gửi đầu, hoặc lần gửi đầu tiên sau khi bộ phận được thêm · số tiền đổi · đóng</td><td>Trưởng phòng (không có thì thành viên đang hoạt động) xem chỉ đọc, chỉ những hồ sơ đã gửi tới bộ phận mình — kể cả khi không có <code>dossier:read</code>; danh sách chỉ hiện những hồ sơ đó</td></tr>
+          <tr><td>Bộ phận khác được chọn</td><td>Như trên: trưởng phòng, không có thì Admin, Tổng Giám đốc, Ban lãnh đạo (Q-973)</td><td>Lần gửi đầu, hoặc lần gửi đầu tiên sau khi bộ phận được thêm · số tiền đổi · đóng</td><td>Trưởng phòng (không có thì Admin, Tổng Giám đốc, Ban lãnh đạo — Q-973) xem chỉ đọc, chỉ những hồ sơ đã gửi tới bộ phận mình — kể cả khi không có <code>dossier:read</code>; danh sách chỉ hiện những hồ sơ đó</td></tr>
           <tr><td>Người lập + trưởng phòng của người lập</td><td>Người lập hồ sơ và trưởng phòng ban của người lập (thường là TP TQT)</td><td>Mỗi đợt P. Kế toán nhập tiền thu (<code>dossier_payment_recorded</code>)</td><td>Người lập luôn xem hồ sơ của mình; trưởng phòng của người lập theo quyền của mình</td></tr>
         </tbody>
       </table>
@@ -313,7 +315,7 @@
       <li><b>Không còn bước duyệt</b> <em>(TQT-dự án STT 8 · 17/11/2026 · <a href="PL-C.html#Q-348">Q-348</a>)</em>. Hồ sơ thanh toán không vào trung tâm phê duyệt <a href="PF-03.html">PF-03</a>: không TP TQT duyệt, không P. Kế toán duyệt, không “Yêu cầu bổ sung”, “Từ chối”, không nút nộp / chấp thuận / trả lại của chủ đầu tư.<span class="then">Việc nộp chủ đầu tư làm ngoài hệ thống; Nơi nhận, Ngày nộp chỉ để ghi lại. Thay quy tắc 16, 17, 19.</span></li>
       <li><b>Một màn hình cho mọi loại hồ sơ</b> <em>(<a href="PL-C.html#Q-348">Q-348</a>)</em>. Bảy loại — Tạm ứng HĐ, Tạm ứng giá trị vật tư, Thanh toán giá trị vật tư <em>(29/11/2026)</em>, Thanh toán KLHT, Quyết toán giai đoạn, Quyết toán toàn phần, Khác — dùng chung một form, một luồng, một bộ quyền.<span class="then"><a href="ORD-08.html">ORD-08</a> → Tạm ứng giá trị vật tư; <a href="ORD-09.html">ORD-09</a> → Thanh toán KLHT; <a href="ORD-10.html">ORD-10</a> → Quyết toán giai đoạn / toàn phần, thu hồi giữ lại bảo hành → Khác. Loại không mở thêm trường hay điều kiện riêng nào.</span></li>
       <li><b>Tệp đính kèm tự do</b> <em>(TQT-dự án STT 11)</em>. Tải một hoặc nhiều tệp, hoặc cả một thư mục; tệp trong thư mục giữ đường dẫn thư mục con.<span class="then">Không danh mục thành phần, không mẫu theo chủ đầu tư, không điều kiện đủ hồ sơ; “Gửi thông báo” không đòi tệp. Thay quy tắc 4.</span></li>
-      <li><b>Bộ phận nhận thông báo, trưởng phòng là người nhận.</b> Người lập chọn một hoặc nhiều phòng ban; P. Kế toán luôn có trong danh sách và không gỡ được.<span class="then">Người nhận của mỗi bộ phận là trưởng phòng ban đặt ở <a href="PF-02.html">PF-02</a> (<a href="PL-C.html#Q-299">Q-299</a>); phòng không đặt trưởng phòng thì mọi thành viên đang hoạt động của phòng nhận. Phòng không có ai thì sự kiện chỉ ghi nhật ký, không chặn việc gửi.</span></li>
+      <li><b>Bộ phận nhận thông báo, trưởng phòng là người nhận.</b> Người lập chọn một hoặc nhiều phòng ban; P. Kế toán luôn có trong danh sách và không gỡ được.<span class="then">Người nhận của mỗi bộ phận là trưởng phòng ban đặt ở <a href="PF-02.html">PF-02</a> (<a href="PL-C.html#Q-299">Q-299</a>); phòng không đặt trưởng phòng thì Admin, Tổng Giám đốc, Ban lãnh đạo nhận thay trưởng phòng (Q-973; áp cho hồ sơ thanh toán là mặc định 11/12/2026, chờ khách xác nhận). Phòng không có ai thì sự kiện chỉ ghi nhật ký, không chặn việc gửi.</span></li>
       <li><b>“Gửi thông báo” — bước duy nhất người dùng đổi trạng thái.</b> Lần đầu, hồ sơ phải có Số tiền; hồ sơ sang <em>Chờ thanh toán</em>, hệ thống ghi <code>notified_at</code>, <code>notified_amount</code> và <code>notified_at</code> của từng bộ phận, rồi phát <code>dossier_sent</code> tới mọi bộ phận nhận (<a href="PF-04.html">PF-04</a>).<span class="then">Sau lần đầu, nút chỉ bật khi (a) Số tiền khác <code>notified_amount</code> — gửi <code>dossier_amount_changed</code> tới <b>mọi</b> bộ phận nhận với số tiền mới; hoặc (b) có bộ phận được thêm mà chưa được báo — chỉ bộ phận đó nhận <code>dossier_sent</code>. Cả hai cùng xảy ra thì bộ phận mới nhận <code>dossier_sent</code> với số tiền mới, các bộ phận cũ nhận <code>dossier_amount_changed</code>; mỗi người nhận một dòng.</span><span class="then">Không có gì mới thì nút mờ. Gỡ một bộ phận khác P. Kế toán không phát gì.</span></li>
       <li><b>Sửa được bất cứ lúc nào, trừ khi đã đóng.</b> Người có <code>dossier:update</code> sửa thông tin, Số tiền, bộ phận nhận, thêm / xóa / tải lại tệp ở <em>Đang lập</em>, <em>Chờ thanh toán</em> và cả <em>Đã thanh toán</em>.<span class="then">Sửa không đổi Số tiền thì không phát thông báo nào; mọi lần sửa ghi vào <em>Lịch sử</em>. Đổi Số tiền sau khi đã báo không tự gửi — người lập bấm “Gửi thông báo” (quy tắc 24). Thay vế “hồ sơ P. Kế toán đã ghi nhận thì không sửa” của quy tắc 15 đối với hồ sơ thanh toán.</span></li>
       <li><b>Số tiền không nhỏ hơn Đã nhận; đổi Số tiền thì trạng thái tự suy lại.</b> Hồ sơ đã gửi thông báo: Đã nhận ≥ Số tiền → <em>Đã thanh toán</em>, ngược lại → <em>Chờ thanh toán</em>.<span class="then">Hồ sơ <em>Đang lập</em> không đổi trạng thái khi sửa Số tiền. Hạ Số tiền xuống bằng Đã nhận là cách P. TQT chốt một hồ sơ chủ đầu tư chỉ trả một phần.</span></li>
@@ -325,7 +327,7 @@
       <li><b>Không tự ghi bút toán khi gửi thông báo</b> <em>(<a href="PL-C.html#Q-349">Q-349</a>)</em>. “Gửi thông báo” không ghi Nợ 131 / Có doanh thu hay 3387.<span class="then">P. Kế toán ghi công nợ phải thu, doanh thu khi xuất hóa đơn, bằng phiếu kế toán ở <a href="ACC-08.html">ACC-08</a>. Thay quy tắc 18.</span></li>
       <li><b>Doanh thu giá thành / KPI lấy từ hồ sơ</b> <em>(<a href="PL-C.html#Q-349">Q-349</a>)</em>. Doanh thu của dự án ở <a href="ACC-09.html">ACC-09</a>, <a href="RPT-04.html">RPT-04</a> là Số tiền của hồ sơ loại Thanh toán KLHT, Quyết toán giai đoạn, Quyết toán toàn phần đã gửi thông báo, ghi theo ngày <code>notified_at</code>.<span class="then">Tạm ứng HĐ, Tạm ứng giá trị vật tư, Khác không tính doanh thu. Hồ sơ đã đóng không tính. Số tiền đổi sau đó thì doanh thu theo số mới, ngày vẫn là lần báo đầu.</span></li>
       <li><b>Thanh toán và tạm ứng giá trị vật tư tính vào Doanh thu theo TQT</b> <em>(29/11/2026 · sheet 29.11 STT 4 · <a href="PL-C.html#Q-702">Q-702</a>, <a href="PL-C.html#Q-703">Q-703</a>; sửa 07/12/2026 · sheet 7.12 STT 10 · <a href="PL-C.html#Q-936">Q-936</a>)</em>. Hồ sơ loại Thanh toán giá trị vật tư nhập về công trình và loại Tạm ứng giá trị vật tư đã gửi thông báo (Chờ thanh toán · Đã thanh toán) cộng Số tiền vào cột Doanh thu vật tư của tab “Doanh thu theo TQT” (<a href="ORD-12.html">ORD-12</a>), ghi theo ngày gửi thông báo đầu tiên <code>notified_at</code>.<span class="then">Từ 07/12/2026 hồ sơ Tạm ứng giá trị vật tư cũng tính (thay quyết định 29/11 không tính); hệ thống không trừ phần đã tạm ứng khỏi hồ sơ thanh toán vật tư về sau — chờ khách xác nhận ở <a href="PL-C.html#Q-936">Q-936</a>. Loại mới <b>không</b> là doanh thu giá thành / KPI của quy tắc trên: danh sách loại tính doanh thu giá thành giữ nguyên. Mã hồ sơ tiền tố <code>HSTV</code>.</span></li>
-      <li><b>Ai xem hồ sơ</b> <em>(<a href="PL-C.html#Q-349">Q-349</a>)</em>. Người có <code>dossier:read</code> xem mọi hồ sơ. Người lập xem hồ sơ của mình.<span class="then">Trưởng phòng của một bộ phận mà hồ sơ đã được gửi tới xem hồ sơ đó <b>chỉ đọc</b>; bộ phận không đặt trưởng phòng thì các thành viên đang hoạt động của bộ phận xem — kể cả khi không có <code>dossier:read</code>. Danh sách của người xem theo cách này chỉ hiện những hồ sơ đó.</span></li>
+      <li><b>Ai xem hồ sơ</b> <em>(<a href="PL-C.html#Q-349">Q-349</a>)</em>. Người có <code>dossier:read</code> xem mọi hồ sơ. Người lập xem hồ sơ của mình.<span class="then">Trưởng phòng của một bộ phận mà hồ sơ đã được gửi tới xem hồ sơ đó <b>chỉ đọc</b>; bộ phận không đặt trưởng phòng thì Admin, Tổng Giám đốc, Ban lãnh đạo xem (Q-973) — kể cả khi không có <code>dossier:read</code>. Danh sách của người xem theo cách này chỉ hiện những hồ sơ đó.</span></li>
       <li><b>Không tự đóng hợp đồng, không tự sinh hồ sơ</b> <em>(<a href="PL-C.html#Q-348">Q-348</a>)</em>. Hồ sơ quyết toán thu đủ không tự đóng hợp đồng hay dự án — việc đó làm tay.<span class="then"><b>Không có hồ sơ nào được tạo tự động</b>: hợp đồng có hiệu lực không sinh hồ sơ tạm ứng (thay quy tắc 10–13), hàng dư ở <a href="ORD-07.html">ORD-07</a> không sinh bản nháp hồ sơ tạm ứng vật tư. Mọi hồ sơ do P. TQT lập.</span></li>
       <li><b>Chuyển đổi hồ sơ cũ khi triển khai.</b> Loại: tạm ứng → Tạm ứng HĐ; vật tư → Tạm ứng giá trị vật tư; khối lượng → Thanh toán KLHT; quyết toán → Quyết toán toàn phần; thu hồi bảo hành → Khác.<span class="then">Trạng thái: Chờ duyệt nội bộ, Từ chối → Đang lập; Đã nộp CĐT → Chờ thanh toán; đã đóng → Đã thanh toán nếu đã nhận đủ, ngược lại Đóng – không thu được. Bộ phận nhận mặc định P. Kế toán; hồ sơ cũ đã qua bước duyệt coi như P. Kế toán đã được báo với Số tiền hiện có, nên chuyển đổi không phát thông báo.</span></li>
       <li><b>Hồ sơ trên Nhiệm vụ được giao của phòng ban</b> <em>(04/12/2026 · sheet 04.12.2026 dòng 3 — <a href="PL-C.html#Q-842">Q-842</a>, <a href="PL-C.html#Q-843">Q-843</a>)</em>. <b>Gửi thông báo</b>: mỗi bộ phận vừa được báo (P. Kế toán luôn có) có dòng “Hồ sơ thanh toán HĐ {số HĐ} ({mã hồ sơ}) vừa lập xong — theo dõi thanh toán” cho mọi thành viên, đến khi hồ sơ Đã thanh toán hoặc Đóng — không thu được; báo lại thay dòng cũ. <b>Ghi thu</b>: phòng của người lập hồ sơ (không có phòng: P. TQT) có dòng “Hồ sơ thanh toán HĐ {số HĐ} ({mã hồ sơ}) vừa nhận {số tiền}” — dòng thông tin, hiện 14 ngày. Bấm dòng mở chi tiết hồ sơ; dòng hiện ở <a href="PF-03.html">PF-03</a> › Nhiệm vụ được giao.<span class="then">Thông báo chuông giữ nguyên. Người thấy dòng mà không có quyền xem hồ sơ (không có <code>dossier:read</code>, không phải trưởng bộ phận nhận) bị từ chối khi mở — xem <a href="PL-C.html#Q-841">Q-841</a>.</span></li>
@@ -392,7 +394,7 @@
   </div>
 </section>
 <div class="filefoot">
-  <span>Đặc tả 15 / 49</span><span><code>ORD-01.html</code></span>
+  <span>Đặc tả 15 / 51</span><span><code>ORD-01.html</code></span>
   <span>ABSMS — Đặc tả chức năng Giai đoạn 1</span>
   <span>Nguồn yêu cầu: <code>260718_AB_sumary.csv</code></span>
 </div>
