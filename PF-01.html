@@ -394,7 +394,7 @@
         <tbody>
           <tr><td>Mã</td><td class="k">employee_id</td><td>Tự sinh</td><td class="c">—</td><td><code>NV-NNNN</code>, hệ thống sinh khi lưu và khóa; không cấp lại mã của nhân viên đã ngừng. Mẫu mã là tạm định của đội kỹ thuật.</td></tr>
           <tr><td>Họ tên</td><td class="k">full_name</td><td>Chuỗi ≤ 255</td><td class="c req">✱</td><td>Bỏ khoảng trắng hai đầu. Trùng họ tên không chặn — phân biệt bằng mã, phòng ban, SĐT.</td></tr>
-          <tr><td>Phòng ban</td><td class="k">department_id</td><td>Chọn 1</td><td class="c req">✱</td><td>Từ danh mục phòng ban của <a href="PF-02.html">PF-02</a>, kể cả phòng ban hệ thống (<code>TQT</code>, <code>KT</code>, <code>TM</code>…).</td></tr>
+          <tr><td>Phòng ban</td><td class="k">department_id</td><td>Chọn 1</td><td class="c req">✱</td><td>Từ danh mục phòng ban của <a href="PF-02.html">PF-02</a>, kể cả phòng ban hệ thống (<code>TQT</code>, <code>KT</code>, <code>TM</code>…). Một nhân viên một phòng; tạo tài khoản ở đây thì phòng này thành <b>phòng ban chính</b> của tài khoản. Người làm cho nhiều phòng được thêm <b>phòng ban kiêm nhiệm</b> ở tài khoản của họ (<a href="PF-02.html#phong-ban-kiem-nhiem">PF-02</a>, <a href="PL-C.html#Q-1096">Q-1096</a>), không ở danh mục này.</td></tr>
           <tr><td>Chức vụ</td><td class="k">position</td><td>Chuỗi ≤ 255</td><td class="c">—</td><td>Gõ tự do, ví dụ “Kế toán viên”, “Thủ kho”, “Chỉ huy trưởng”.</td></tr>
           <tr><td>SĐT</td><td class="k">phone</td><td>Chuỗi ≤ 20</td><td class="c">—</td><td>Chỉ chữ số, dấu cách, <code>+</code>, <code>-</code>, <code>.</code>.</td></tr>
           <tr><td>Email</td><td class="k">email</td><td>Email</td><td class="c">—</td><td>Đúng dạng email khi có nhập.</td></tr>
