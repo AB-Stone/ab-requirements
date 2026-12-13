@@ -350,6 +350,7 @@
         <thead><tr><th>Trường</th><th>Mã</th><th>Kiểu</th><th class="c">✱</th><th>Quy tắc</th></tr></thead>
         <tbody>
           <tr><td>Đầu phiếu</td><td class="k">—</td><td>Hiển thị</td><td class="c">—</td><td>Số phiếu, dự án, đối tượng, ngày lập, ngày giao, người giao, tài xế, xe, người nhận, kho, người lập; phiếu giao hàng đính kèm — chỉ đọc.</td></tr>
+          <tr><td>Địa chỉ nhận hàng <em>(13/12/2026)</em></td><td class="k">deliveryAddress</td><td>Hiển thị</td><td class="c">—</td><td>Chuyến của phiếu đặt hàng NCC: địa chỉ nhận hàng Cung ứng ghi ở Thông tin nhận hàng của phiếu (<a href="ORD-15.html#ord15-ncc-13-12">ORD-15</a>), đọc trực tiếp từ phiếu — Cung ứng đổi địa chỉ thì dòng này đổi theo và người nhận chuyến Đã thông báo được báo lại. Không có thì không hiện (<a href="PL-C.html#Q-1079">Q-1079</a>).</td></tr>
           <tr><td>Vật tư nhập kho</td><td class="k">lines[].material_id</td><td>Tham chiếu</td><td class="c">—</td><td>Lấy từ dòng AFP (28/11/2026: không còn dòng đợt — <a href="PL-C.html#Q-660">Q-660</a>); dòng chưa có mã thì thủ kho chọn — bắt buộc khi KL thực nhận &gt; 0 (<a href="PL-C.html#Q-641">Q-641</a>).</td></tr>
           <tr><td>KL thực nhận</td><td class="k">lines[].qty_received</td><td>Số ≥ 0</td><td class="c req">✱</td><td>Theo ĐVT đơn hàng; điền sẵn KL phiếu. Dư được ghi nhận, không chặn.</td></tr>
           <tr><td>Ghi chú nhận hàng</td><td class="k">lines[].receive_note</td><td>Văn bản ≤ 255</td><td class="c">—</td><td>Bắt buộc khi KL thực nhận khác KL phiếu (thiếu, vỡ, dư).</td></tr>
@@ -522,6 +523,7 @@
           <tr><td>UAT-PRJ04-25-B3</td><td>Phiếu NH-HN_0001-0003 (Nhà máy) hai dòng của hai AFP, giá chốt dòng điều phối 1.200.000/m2 <em>(<a href="PL-C.html#Q-670">Q-670</a>)</em></td><td>Thủ kho xác nhận đủ</td><td>Đúng một phiếu PNK-… đã duyệt cho cả phiếu, giá nhập = giá chốt; AFP liên quan tính Đã giao theo KL thực nhận</td></tr>
           <tr><td>UAT-PRJ04-29</td><td>Dự án HL_0011 chưa gắn kho; người lập có <code>acc_warehouse:read</code> <em>(06/12/2026 · <a href="PL-C.html#Q-868">Q-868</a>)</em></td><td>Chọn HL_0011, xem Tồn kho; lập phiếu nhập không chọn kho; chọn KHLX rồi lưu</td><td>Tồn trống, không báo lỗi; lần đầu báo thiếu thông tin; lần hai lưu, phiếu ghi kho KHLX</td></tr>
           <tr><td>UAT-PRJ04-30</td><td>Phiếu Nhập hàng đã thông báo cho dự án chưa gắn kho <em>(06/12/2026)</em></td><td>Thủ kho bấm Xác nhận</td><td>Từ chối “Dự án {mã} chưa gắn kho — Kế toán trưởng gắn kho (Danh mục › Dự án chưa gắn) rồi thực hiện lại.”; Kế toán trưởng gắn kho xong thì Xác nhận được, phiếu nhập ghi kho đã gắn</td></tr>
+          <tr><td>UAT-PRJ04-31</td><td>Chuyến NH-HL_0002-… của PDH có địa chỉ nhận hàng “Phường An Hà, tỉnh Quảng Ninh”, Đã thông báo <em>(13/12/2026 · <a href="PL-C.html#Q-1079">Q-1079</a>)</em></td><td>Thủ kho mở Phiếu chờ nhập; Cung ứng sửa địa chỉ thành “Bãi B, An Hà”; thủ kho mở lại</td><td>Đầu phiếu có dòng “Địa chỉ nhận hàng”; sau khi sửa hiện “Bãi B, An Hà”, thủ kho nhận thông báo đổi thông tin nhận hàng</td></tr>
         </tbody>
       </table>
     </div>

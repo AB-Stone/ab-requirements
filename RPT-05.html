@@ -180,7 +180,7 @@
           <tr><td>2</td><td>Dự án/Công trình</td><td>Xám</td><td>Tên dự án của gói; chưa có dự án thì tên gói thầu (<a href="BID-01.html">BID-01</a>)</td></tr>
           <tr><td>3</td><td>Chủ đầu tư</td><td>Xám</td><td>Ô “Chủ đầu tư” của gói thầu; trống thì đối tác của hợp đồng, rồi đối tác của gói</td></tr>
           <tr><td>4</td><td>Mã gói thầu</td><td>Xám</td><td>Mã gói thầu</td></tr>
-          <tr><td>5</td><td>Mã HĐ</td><td>Xám</td><td>Mã HĐ của dự án (sổ hợp đồng, <a href="PL-C.html#Q-174">Q-174</a>)</td></tr>
+          <tr><td>5</td><td>Số HĐ</td><td>Xám</td><td>Số hợp đồng của dự án ở Danh mục dự án (<a href="PF-01.html">PF-01</a>, <a href="PL-C.html#Q-618">Q-618</a>; nạp từ sổ hợp đồng, <a href="PL-C.html#Q-174">Q-174</a>)</td></tr>
           <tr><td>6</td><td>Hợp đồng</td><td>Xám</td><td>Số hợp đồng đang hiệu lực, không có thì tên hợp đồng (<a href="BID-05.html">BID-05</a>)</td></tr>
           <tr><td>7</td><td>Địa điểm</td><td>Xám</td><td>Địa điểm của gói thầu; trống thì địa điểm của dự án</td></tr>
           <tr><td>8</td><td>Tổng GT HĐ &amp; PLHĐ (sau VAT)</td><td>Xám</td><td>Giá trị sau VAT của hợp đồng đang hiệu lực cộng các phụ lục đã ký; chưa có hợp đồng thì giá trị dự kiến của dự án</td></tr>
@@ -224,7 +224,7 @@
         <div class="wf-sec">
           <div class="wf-lg"><span class="pin">2</span> Bảng theo dõi — tiêu đề hai tầng theo mẫu</div>
           <table><thead>
-            <tr><th rowspan="2">STT</th><th rowspan="2">Dự án/Công trình</th><th rowspan="2">Chủ đầu tư</th><th rowspan="2">Mã gói thầu</th><th rowspan="2">Mã HĐ</th><th rowspan="2">Hợp đồng</th><th rowspan="2">Địa điểm</th><th rowspan="2" class="num">Tổng GT HĐ &amp; PLHĐ (sau VAT)</th><th colspan="2">Tiến độ theo HĐ</th><th colspan="2"><span class="pin">3</span> Tiến độ thực tế</th><th colspan="3">HỒ SƠ TQT</th><th colspan="2">HỒ SƠ TỔ ĐỘI</th><th rowspan="2">CÁN BỘ PHỤ TRÁCH</th><th rowspan="2">THAO TÁC</th></tr>
+            <tr><th rowspan="2">STT</th><th rowspan="2">Dự án/Công trình</th><th rowspan="2">Chủ đầu tư</th><th rowspan="2">Mã gói thầu</th><th rowspan="2">Số HĐ</th><th rowspan="2">Hợp đồng</th><th rowspan="2">Địa điểm</th><th rowspan="2" class="num">Tổng GT HĐ &amp; PLHĐ (sau VAT)</th><th colspan="2">Tiến độ theo HĐ</th><th colspan="2"><span class="pin">3</span> Tiến độ thực tế</th><th colspan="3">HỒ SƠ TQT</th><th colspan="2">HỒ SƠ TỔ ĐỘI</th><th rowspan="2">CÁN BỘ PHỤ TRÁCH</th><th rowspan="2">THAO TÁC</th></tr>
             <tr><th>Bắt đầu</th><th>Kết thúc</th><th>Bắt đầu</th><th>Kết thúc</th><th class="num">GT SL TC thực tế</th><th class="num">GT SL TC đã TT</th><th>Tình trạng HS QT</th><th class="num">GT SL TC thực tế</th><th class="num">GT SL TC đã TT</th></tr>
           </thead>
           <tbody>
@@ -299,7 +299,7 @@
         <thead><tr><th style="width:82px">Mã</th><th style="width:24%">Tiền đề</th><th style="width:30%">Thao tác</th><th>Kết quả kỳ vọng</th></tr></thead>
         <tbody>
           <tr><td>UAT-RPT05-1</td><td>Đấu thầu vừa tạo gói KH_0114, chưa có hợp đồng</td><td>Mở RPT-05</td><td>Có dòng KH_0114 với tên gói, chủ đầu tư, địa điểm; mọi cột xanh trống</td></tr>
-          <tr><td>UAT-RPT05-2</td><td>Gói đã ký hợp đồng, có phụ lục đã ký</td><td>Mở RPT-05</td><td>Mã HĐ, Hợp đồng, Tổng GT HĐ &amp; PLHĐ và Tiến độ theo HĐ điền đúng; đúng một dòng cho gói</td></tr>
+          <tr><td>UAT-RPT05-2</td><td>Gói đã ký hợp đồng, có phụ lục đã ký</td><td>Mở RPT-05</td><td>Số HĐ, Hợp đồng, Tổng GT HĐ &amp; PLHĐ và Tiến độ theo HĐ điền đúng; đúng một dòng cho gói</td></tr>
           <tr><td>UAT-RPT05-3</td><td>Tiếp UAT-1</td><td>Chi tiết → nhập tiến độ thực tế 25/10/2026–27/10/2026, TQT thực tế 11.966.353.471, cán bộ “ANH A” → Lưu</td><td>Dòng hiện đúng các giá trị, ngày không lệch một ngày</td></tr>
           <tr><td>UAT-RPT05-4</td><td>Tiếp UAT-3</td><td>Xóa trắng ô cán bộ phụ trách → Lưu</td><td>Ô cán bộ phụ trách trên dòng trống</td></tr>
           <tr><td>UAT-RPT05-5</td><td>Gói bất kỳ</td><td>Chi tiết → Nhật ký công trường = Chưa có, Thanh toán đợt = 500.000.000, Trường 1 = “Đã ký giao khoán” → Lưu, mở lại</td><td>Ba bảng hiện đúng giá trị đã nhập</td></tr>
