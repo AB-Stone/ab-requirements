@@ -221,6 +221,8 @@
       </table>
     </div>
 
+    <p id="bid07-viec-ton-14-12"><b>Từ 14/12/2026 — Chưa xử lý đỏ và lên đầu, đã xử lý xanh</b> <em>(video khách “02-01”, quay 13/12/2026 22:40 — <a href="PL-C.html#Q-1109">Q-1109</a>, <a href="PL-C.html#Q-1110">Q-1110</a>)</em>. Biên bản <span class="tag t-warn">Chưa xử lý</span> là việc còn chờ P. Đấu thầu / Ban chỉ huy ghi kết quả: nền đỏ nhạt, đứng đầu danh sách (trong nhóm vẫn theo ngày biên bản mới trước; bấm tiêu đề cột thì sắp lại các dòng đang có). <span class="tag t-ok">Đã nộp phạt</span> và <span class="tag t-neu">Đã bù trừ công nợ</span>: nền xanh nhạt — phiếu kế toán nháp của bù trừ là việc của P. Kế toán, không tính ở đây. Số đỏ của liên kết <b>Biên bản phạt CĐT</b> = số biên bản Chưa xử lý, không cộng vào mục Đấu thầu trên thanh bên (<a href="PF-04.html#so-viec-ton">PF-04</a>). Dữ liệu dev 13/12/2026: cả 57 biên bản (nạp 27/11/2026) còn Chưa xử lý — P. Đấu thầu cập nhật trạng thái thì số giảm.</p>
+
     <h4>Mockup UI — Đấu thầu › Hồ sơ › Biên bản phạt chủ đầu tư</h4>
     <div class="wf">
       <div class="wf-bar"><span class="wf-crumb">Đấu thầu › Biên bản phạt CĐT</span><span class="sp"></span><span class="wf-btn"><span class="pin">1</span> Lọc: Dự án · Trạng thái · Ngày biên bản</span><span class="wf-btn pri"><span class="pin">2</span> Lập biên bản</span></div>
@@ -362,6 +364,7 @@
           <tr><td>UAT-BID07-37</td><td>Biên bản có phiếu bù trừ đã ghi sổ</td><td>Bấm <em>Xóa</em>, xác nhận</td><td>Bị chặn “Phiếu bù trừ {mã phiếu} đã ghi sổ — không xóa được biên bản {mã} …”; biên bản và phiếu còn nguyên</td></tr>
           <tr><td>UAT-BID07-38</td><td>Đăng nhập Ban chỉ huy (<code>owner_penalty:allocate</code>), rồi người chỉ có <code>owner_penalty:read</code></td><td>Mở danh sách và chi tiết; gọi <code>DELETE</code> qua API</td><td>Ban chỉ huy thấy <em>Sửa</em>, không có <em>Xóa</em>; người chỉ xem thấy <em>Mở</em>; API trả 403 cho cả hai</td></tr>
           <tr><td>UAT-BID07-39</td><td>Đăng nhập P. Đấu thầu; hộp thoại <em>Lập biên bản phạt</em></td><td>Gõ Mức phạt <code>5000000</code>; thêm hai dòng phân bổ gõ <code>3000000</code> và <code>2500000</code>, lưu; sửa dòng hai thành <code>2000000</code>, lưu</td><td>Ô hiện <code>5.000.000</code>, <code>3.000.000</code>, <code>2.500.000</code> ngay khi gõ; lần lưu đầu bị chặn “Tổng phân bổ 5.500.000 vượt mức phạt 5.000.000.”; lần sau lưu được, chi tiết hiện mức phạt 5.000.000 và phân bổ 3.000.000 + 2.000.000 (28/11/2026, sheet 28.11 STT 7)</td></tr>
+          <tr><td>UAT-BID07-40</td><td>Hai biên bản cùng dự án: A Chưa xử lý ngày 01/11, B Đã nộp phạt ngày 05/11 <em>(<a href="PL-C.html#Q-1109">Q-1109</a>)</em></td><td>Mở Biên bản phạt CĐT; đổi A sang Đã bù trừ công nợ</td><td>Trước: A đỏ đứng trên B (xanh) dù cũ hơn; số đỏ Biên bản phạt CĐT tính A. Sau: A xanh, số đỏ giảm 1.</td></tr>
         </tbody>
       </table>
     </div>
