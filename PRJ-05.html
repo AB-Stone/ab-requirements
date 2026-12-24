@@ -179,14 +179,17 @@
       <table>
         <thead><tr><th>Trường</th><th>Mã</th><th>Kiểu</th><th class="c">✱</th><th>Quy tắc</th></tr></thead>
         <tbody>
-          <tr><td>Mã đội</td><td class="k">crew_code</td><td>Chuỗi</td><td class="c req">✱</td><td>Duy nhất, hệ thống sinh dạng <code>TD-NNN</code>; không sửa được sau khi tạo.</td></tr>
-          <tr><td>Tên đội</td><td class="k">crew_name</td><td>Chuỗi</td><td class="c req">✱</td><td>Mặc định lấy theo tên đội trưởng khi tạo mới; sửa được sau đó để phân biệt khi trùng tên.</td></tr>
-          <tr><td>Đội trưởng — Tên</td><td class="k">leader_name</td><td>Chuỗi</td><td class="c req">✱</td><td>—</td></tr>
-          <tr><td>Đội trưởng — SĐT</td><td class="k">leader_phone</td><td>Chuỗi</td><td class="c req">✱</td><td>Số điện thoại liên hệ trực tiếp đội trưởng.</td></tr>
+          <tr><td>Mã đội</td><td class="k">crew_code</td><td>Chuỗi</td><td class="c req">✱</td><td>Duy nhất, không sửa được sau khi tạo. Tổ thêm từ P. TQT lấy mã của đối tượng, không có thì hệ thống sinh <code>TD-NNN</code> (<a href="PL-C.html#Q-1683">Q-1683</a>).</td></tr>
+          <tr><td>Tên đội</td><td class="k">crew_name</td><td>Chuỗi</td><td class="c req">✱</td><td>Tên tổ đội, sửa được.</td></tr>
+          <tr><td>Loại hình <em>(24/12/2026 · <a href="PL-C.html#Q-1684">Q-1684</a>)</em></td><td class="k">crew_kind</td><td>Chọn 1</td><td class="c">—</td><td>Cá nhân · Hộ kinh doanh · Công ty, cùng loại với hồ sơ tổ đội ở <a href="ORD-12.html">ORD-12</a>.</td></tr>
+          <tr><td>SL nhân công dự tính <em>(24/12/2026)</em></td><td class="k">planned_headcount</td><td>Số nguyên</td><td class="c">—</td><td>Nhập tay, từ 0.</td></tr>
+          <tr><td>Dự án thực hiện <em>(24/12/2026)</em></td><td class="k">project_ids</td><td>Chọn nhiều</td><td class="c">—</td><td>Các dự án tổ đang được gán. Thêm, bỏ ở đây hay ở bảng “Tổ đội đã gán dự án” là một. P. TQT lập hồ sơ hoặc bảng nhân công cho tổ ở dự án nào thì dự án đó tự vào.</td></tr>
+          <tr><td>Đội trưởng — Tên</td><td class="k">leader_name</td><td>Chuỗi</td><td class="c">—</td><td>Tùy chọn (<a href="PL-C.html#Q-1685">Q-1685</a>).</td></tr>
+          <tr><td>Đội trưởng — SĐT</td><td class="k">leader_phone</td><td>Chuỗi</td><td class="c">—</td><td>Số điện thoại liên hệ trực tiếp đội trưởng.</td></tr>
           <tr><td>Đội phó — Tên</td><td class="k">deputy_name</td><td>Chuỗi</td><td class="c">—</td><td>Tùy chọn.</td></tr>
           <tr><td>Đội phó — SĐT</td><td class="k">deputy_phone</td><td>Chuỗi</td><td class="c">—</td><td>Tùy chọn; bắt buộc nếu đã nhập tên đội phó.</td></tr>
-          <tr><td>Số tài khoản ngân hàng</td><td class="k">bank_account_no</td><td>Chuỗi</td><td class="c req">✱</td><td>Bắt buộc từ khi tạo — <a href="ORD-12.html">ORD-12</a> chép số tài khoản này sang dòng của bảng nhân công khi chọn tổ.</td></tr>
-          <tr><td>Tên ngân hàng</td><td class="k">bank_name</td><td>Chuỗi</td><td class="c req">✱</td><td>Bắt buộc cùng số tài khoản.</td></tr>
+          <tr><td>Số tài khoản ngân hàng</td><td class="k">bank_account_no</td><td>Chuỗi</td><td class="c">—</td><td>Tùy chọn từ 24/12/2026 — <a href="ORD-12.html">ORD-12</a> chép số tài khoản này sang dòng của bảng nhân công khi chọn tổ.</td></tr>
+          <tr><td>Tên ngân hàng</td><td class="k">bank_name</td><td>Chuỗi</td><td class="c">—</td><td>Tùy chọn.</td></tr>
           <tr><td>SĐT liên hệ thanh toán</td><td class="k">payment_phone</td><td>Chuỗi</td><td class="c">—</td><td>Nếu khác SĐT đội trưởng.</td></tr>
           <tr><td>Trạng thái</td><td class="k">status</td><td>Chọn 1</td><td class="c req">✱</td><td><code>Đang hoạt động</code> (mặc định) · <code>Ngưng hợp tác</code>.</td></tr>
         </tbody>
@@ -196,8 +199,9 @@
     <h4>Kết quả mong đợi</h4>
     <ol class="exp">
       <li>Tổ đội vừa tạo xuất hiện ngay trong ô “Chọn tổ đội” ở <a href="PRJ-01.html">PRJ-01</a>, <a href="ORD-12.html">ORD-12</a> mà không cần thao tác đồng bộ thêm.</li>
-      <li>Tên đội tự điền theo tên đội trưởng khi tạo mới, vẫn sửa được sau đó.</li>
-      <li>Không tạo được tổ đội thiếu số tài khoản hoặc tên ngân hàng.</li>
+      <li>Tạo được tổ đội chỉ với Mã và Tên.</li>
+      <li>Tổ P. TQT vừa thêm ở hồ sơ tổ đội hoặc bảng nhân công có ngay ở danh mục, kèm dự án của hồ sơ, bảng đó.</li>
+      <li>Danh sách có các cột Mã tổ đội · Tên tổ đội · Loại hình · SL nhân công dự tính · Dự án thực hiện · Sửa, Xóa; các cột khác bật ở menu Cột. Nút Xuất Excel xuất đúng danh sách đang xem.</li>
       <li>Tổ đội đã có ít nhất một bản ghi giá khoán hoặc một dòng bảng nhân công thì nút Xóa bị ẩn, chỉ còn thao tác “Ngưng hợp tác”.</li>
       <li>Tổ đội ở trạng thái Ngưng hợp tác biến khỏi ô chọn của chứng từ mới nhưng vẫn hiển thị nguyên vẹn trên chứng từ cũ và báo cáo lịch sử.</li>
       <li>Mọi thêm, sửa, đổi trạng thái đều ghi nhật ký — người, thời điểm, trường, giá trị cũ → mới.</li>
@@ -211,25 +215,25 @@
           <div class="wf-c" style="flex:2 1 340px">
             <div class="wf-sec">
               <div class="wf-lg"><span class="pin">1</span> Danh sách tổ đội</div>
-              <table><thead><tr><th>Mã đội</th><th>Tên đội</th><th>Đội trưởng</th><th>SĐT</th><th>Trạng thái</th></tr></thead>
+              <table><thead><tr><th>Mã tổ đội</th><th>Tên tổ đội</th><th>Loại hình</th><th>SL nhân công dự tính</th><th>Dự án thực hiện</th></tr></thead>
               <tbody>
-                <tr><td>TD-004</td><td>Đội anh Ba</td><td>Trần Văn Ba</td><td>0913 245 601</td><td><span class="tag t-ok">Đang hoạt động</span></td></tr>
-                <tr><td>TD-007</td><td>Đội anh Sáu</td><td>Lê Văn Sáu</td><td>0987 112 300</td><td><span class="tag t-ok">Đang hoạt động</span></td></tr>
-                <tr><td>TD-009</td><td>Đội anh Tư</td><td>Nguyễn Văn Tư</td><td>0902 771 984</td><td><span class="tag t-neu">Ngưng hợp tác</span></td></tr>
+                <tr><td>TD-004</td><td>Đội anh Ba</td><td>Cá nhân</td><td>12</td><td>KH_0131</td></tr>
+                <tr><td>NC_CTYTUANDA</td><td>Công ty TNHH Tuấn Đá</td><td>Công ty</td><td>30</td><td>KH_0131 +1</td></tr>
+                <tr><td>TD-009</td><td>Đội anh Tư</td><td>Hộ kinh doanh</td><td>8</td><td>KH_0132</td></tr>
               </tbody></table>
             </div>
           </div>
           <div class="wf-c" style="flex:1 1 280px">
             <div class="wf-sec">
               <div class="wf-lg"><span class="pin">2</span> Khai báo tổ đội</div>
-              <div class="wf-f"><label>Mã đội</label><div class="in ro">TD-012 <em>tự sinh</em></div></div>
-              <div class="wf-f"><label>Tên đội ✱ <span class="pin">4</span></label><div class="in">Đội anh Bình <em>theo đội trưởng</em></div></div>
-              <div class="wf-f"><label>Đội trưởng — Tên ✱</label><div class="in">Phạm Văn Bình</div></div>
-              <div class="wf-f"><label>Đội trưởng — SĐT ✱</label><div class="in">0908 334 219</div></div>
+              <div class="wf-f"><label>Mã tổ đội ✱</label><div class="in">TD-012</div></div>
+              <div class="wf-f"><label>Tên đội ✱ <span class="pin">4</span></label><div class="in">Đội anh Bình</div></div>
+              <div class="wf-f"><label>Đội trưởng — Tên</label><div class="in">Phạm Văn Bình</div></div>
+              <div class="wf-f"><label>Đội trưởng — SĐT</label><div class="in">0908 334 219</div></div>
               <div class="wf-f"><label>Đội phó — Tên</label><div class="in"> </div></div>
               <div class="wf-f"><label>Đội phó — SĐT</label><div class="in"> </div></div>
-              <div class="wf-f"><label>Số TK ngân hàng ✱ <span class="pin">5</span></label><div class="in">0071 000 445 902</div></div>
-              <div class="wf-f"><label>Tên ngân hàng ✱</label><div class="in">Vietcombank — CN Bình Thạnh</div></div>
+              <div class="wf-f"><label>Số TK ngân hàng <span class="pin">5</span></label><div class="in">0071 000 445 902</div></div>
+              <div class="wf-f"><label>Tên ngân hàng</label><div class="in">Vietcombank — CN Bình Thạnh</div></div>
               <div class="wf-f"><label>SĐT liên hệ thanh toán</label><div class="in"> </div></div>
               <div class="wf-f"><label>Trạng thái <span class="pin">6</span></label><div class="in">Đang hoạt động <em>▾</em></div></div>
               <div class="wf-row"><span class="wf-btn pri">Lưu</span><span class="wf-btn">Ngưng hợp tác</span></div>
@@ -244,9 +248,9 @@
         <tbody>
           <tr><td class="c"><span class="pin">1</span></td><td>Danh sách tổ đội</td><td>Tìm theo mã/tên/đội trưởng, lọc theo trạng thái. Nguồn duy nhất nạp cho ô “Chọn tổ đội” ở <a href="PRJ-01.html">PRJ-01</a>, <a href="ORD-12.html">ORD-12</a> — chỉ nạp bản ghi Đang hoạt động.</td></tr>
           <tr><td class="c"><span class="pin">2</span></td><td>Xem &amp; sửa bản ghi</td><td>Panel bên phải, sửa tại chỗ. Mã đội luôn chỉ đọc sau khi tạo.</td></tr>
-          <tr><td class="c"><span class="pin">3</span></td><td>Thêm tổ đội</td><td>Mã đội sinh tự động; kiểm tra trùng mã trước khi ghi.</td></tr>
-          <tr><td class="c"><span class="pin">4</span></td><td>Tên đội tự điền</td><td>Khi vừa nhập Đội trưởng — Tên, hệ thống điền sẵn Tên đội theo tên đó; người dùng vẫn sửa được để phân biệt hai đội cùng tên đội trưởng.</td></tr>
-          <tr><td class="c"><span class="pin">5</span></td><td>Thông tin thanh toán</td><td>STK và tên ngân hàng bắt buộc ngay khi tạo — không lưu được bản ghi nếu thiếu.</td></tr>
+          <tr><td class="c"><span class="pin">3</span></td><td>Thêm tổ đội</td><td>Nhập mã và tên; kiểm tra trùng mã trước khi ghi.</td></tr>
+          <tr><td class="c"><span class="pin">4</span></td><td>Tên đội</td><td>Bắt buộc. Dưới tên là Loại hình, SL nhân công dự tính và Dự án thực hiện.</td></tr>
+          <tr><td class="c"><span class="pin">5</span></td><td>Thông tin thanh toán</td><td>STK và tên ngân hàng tùy chọn; tổ thêm từ P. TQT lấy theo đối tượng hoặc theo dòng bảng nhân công nếu có.</td></tr>
           <tr><td class="c"><span class="pin">6</span></td><td>Đổi trạng thái</td><td>Chuyển “Ngưng hợp tác” luôn thực hiện được. Nút “Xóa” chỉ hiện khi tổ đội chưa có bất kỳ dữ liệu giá khoán hay dòng bảng nhân công nào; ngược lại chỉ còn nút “Ngưng hợp tác”.</td></tr>
         </tbody>
       </table>
@@ -254,10 +258,11 @@
 
     <h4>Quy tắc nghiệp vụ</h4>
     <ol class="br">
-      <li><b>Tạo tổ đội là bước đầu tiên của toàn bộ luồng thi công.</b> Một tổ đội phải được khai báo tại đây trước khi xuất hiện trong bất kỳ ô “Chọn tổ đội…” nào ở <a href="PRJ-01.html">PRJ-01</a> (giá khoán) hoặc <a href="ORD-12.html">ORD-12</a> (nhân công tổ đội) — hai màn hình đó chỉ đọc danh mục này, không tự tạo tổ đội. Riêng <a href="ORD-12.html">ORD-12</a> nhận thêm tên gõ tay, và tên gõ tay không được thêm vào danh mục (<a href="PL-C.html#Q-344">Q-344</a>).<span class="then">Hiện tại các ô chọn tổ đội ở các màn hình đó đều trống vì chưa có danh mục nguồn; đây là màn hình lấp khoảng trống đó.</span></li>
+      <li><b>Tạo tổ đội là bước đầu tiên của toàn bộ luồng thi công.</b> Một tổ đội phải được khai báo tại đây trước khi xuất hiện trong bất kỳ ô “Chọn tổ đội…” nào ở <a href="PRJ-01.html">PRJ-01</a> (giá khoán) hoặc <a href="ORD-12.html">ORD-12</a> (nhân công tổ đội) — hai màn hình đó chỉ đọc danh mục này, không tự tạo tổ đội. Riêng <a href="ORD-12.html">ORD-12</a> nhận thêm tên gõ tay; tên gõ tay cũng vào danh mục này khi lưu bảng (<a href="PL-C.html#Q-1682">Q-1682</a>).<span class="then">Hiện tại các ô chọn tổ đội ở các màn hình đó đều trống vì chưa có danh mục nguồn; đây là màn hình lấp khoảng trống đó.</span></li>
       <li><b>Tên đội mặc định là tên đội trưởng.</b> Khi tạo bản ghi mới, Tên đội tự điền theo tên Đội trưởng, sửa được sau đó.<span class="then">Khớp với cách hiện trường vẫn gọi tổ đội (“đội anh Ba”, “đội anh Sáu”); sửa tay khi hai đội có đội trưởng trùng tên cần phân biệt.</span></li>
       <li><b>Không xóa tổ đội đã có dữ liệu giá khoán hay bảng nhân công.</b> Tổ đội có ít nhất một bản ghi Giá khoán hoặc một dòng bảng nhân công (<a href="ORD-12.html">ORD-12</a>) chỉ chuyển được sang “Ngưng hợp tác”, không xóa được.<span class="then">Xóa sẽ làm mồ côi các chứng từ thanh toán lịch sử đã tham chiếu tổ đội đó; “Ngưng hợp tác” vẫn giữ nguyên dữ liệu cũ nhưng ẩn tổ đội khỏi các ô chọn của chứng từ mới.</span></li>
-      <li><b>Thông tin thanh toán bắt buộc từ khi tạo.</b> Số tài khoản và tên ngân hàng là trường bắt buộc ngay tại bước khai báo, không cho lưu bản ghi thiếu.<span class="then"><a href="ORD-12.html">ORD-12</a> chép số tài khoản, ngân hàng của tổ sang bảng nhân công gửi Kế toán, nên nơi chi trả phải có sẵn từ đầu.</span></li>
+      <li><b>Tổ bên P. TQT tự vào danh mục</b> <em>(sheet 24.12.2026 STT 4 · <a href="PL-C.html#Q-1682">Q-1682</a>)</em>. Lưu hồ sơ tổ đội hoặc bảng nhân công ở <a href="ORD-12.html">ORD-12</a> thì tổ của hồ sơ, của từng dòng có ngay ở đây, cùng dự án. Tổ đã có thì không thêm lần hai: hồ sơ nhận theo đối tượng, tên gõ tay nhận theo tên.<span class="then">Tổ đã hủy ở đây thì giữ nguyên đã hủy. Tên, loại hình, SL nhân công người dùng đã nhập không bị ghi đè.</span></li>
+      <li><b>Chỉ bắt buộc Mã và Tên</b> <em>(24/12/2026 · <a href="PL-C.html#Q-1685">Q-1685</a>)</em>. Tổ trưởng, số tài khoản, ngân hàng bổ sung sau.<span class="then">Tổ thêm từ P. TQT chưa có các thông tin đó; <a href="ORD-12.html">ORD-12</a> vẫn cho nhập số tài khoản trên từng dòng.</span></li>
     
       <li><b>Màn hình này <em>không</em> có bộ lọc khoảng thời gian.</b> Danh mục tổ đội là danh mục nền: nó không có con số nào cộng dồn theo thời gian để mà lọc (<a href="2026-09-22/YC-14.html">YC-14</a>).<span class="then">Một bộ lọc không lọc gì chỉ làm người dùng nghi ngờ mình đang xem thiếu dữ liệu, rồi đi hỏi. Ranh giới “màn hình nào có, màn hình nào không” đang chờ chốt ở <a href="PL-C.html#Q-52">PL-C · Q-52</a>.</span></li>
       <li><b>TP TQT và Admin toàn quyền trên màn hình này</b> <em>(yêu cầu thay đổi 10/10/2026 · mục 9 · chốt 11/10/2026)</em>. Hai vai trò xem, sửa, khóa / mở khóa và hủy có lý do mọi bản ghi của màn hình (<code>prj:manage</code>, <code>record:lock</code>, <code>record:cancel</code>); bản ghi đang khóa thì không ai sửa, phòng phía sau đã xử lý thì đi <a href="ORD-07.html">ORD-07</a>. Tổ đội đã có trong bảng giá khoán hay bảng nhân công thì “xóa” là hủy có lý do.<span class="then">Quy tắc chung ở <a href="PF-02.html">PF-02</a>, mã quyền ở <a href="PL-B.html">PL-B</a>, chốt ở <a href="PL-C.html#Q-103">Q-103</a>.</span></li>
@@ -270,7 +275,7 @@
         <thead><tr><th style="width:32%">Tình huống</th><th style="width:30%">Điều kiện kiểm tra</th><th>Thông điệp hiển thị</th></tr></thead>
         <tbody>
           <tr><td>Trùng mã đội</td><td><code>crew_code</code> đã tồn tại</td><td>“Mã đội {mã} đã tồn tại. Mỗi tổ đội có một mã duy nhất.”</td></tr>
-          <tr><td>Thiếu thông tin thanh toán khi tạo</td><td><code>bank_account_no</code> hoặc <code>bank_name</code> rỗng</td><td>“Nhập số tài khoản và tên ngân hàng trước khi lưu — cần có để chi trả cho tổ đội.”</td></tr>
+          <tr><td>Thiếu tên</td><td>Tên đội và tên đội trưởng đều rỗng</td><td>“Nhập tên tổ đội hoặc tổ trưởng.”</td></tr>
           <tr><td>Xóa tổ đội đang có dữ liệu khoán</td><td>Tổ đội có bản ghi Giá khoán hoặc dòng bảng nhân công</td><td>“Không thể xóa: tổ đội {mã} đã có dữ liệu giá khoán hoặc bảng nhân công. Chuyển sang “Ngưng hợp tác” thay vì xóa.”</td></tr>
         </tbody>
       </table>
@@ -281,10 +286,12 @@
       <table class="uat">
         <thead><tr><th style="width:82px">Mã</th><th style="width:24%">Tiền đề</th><th style="width:30%">Thao tác</th><th>Kết quả kỳ vọng</th></tr></thead>
         <tbody>
-          <tr><td>UAT-PRJ05-1</td><td>Chưa có tổ đội TD-012</td><td>Nhập Đội trưởng “Phạm Văn Bình”, đủ STK &amp; ngân hàng, bấm Lưu</td><td>Tạo thành công; Tên đội tự điền “Phạm Văn Bình”, sửa lại thành “Đội anh Bình” vẫn lưu được</td></tr>
+          <tr><td>UAT-PRJ05-1</td><td>Chưa có tổ đội TD-012</td><td>Nhập mã TD-012, tên “Đội anh Bình”, bấm Thêm tổ đội</td><td>Tạo thành công, không hỏi tổ trưởng hay số tài khoản</td></tr>
           <tr><td>UAT-PRJ05-2</td><td>Vừa tạo TD-012, trạng thái Đang hoạt động</td><td>Mở PRJ-01 hoặc ORD-12 và mở ô “Chọn tổ đội”</td><td>TD-012 xuất hiện ngay trong danh sách chọn, không cần đồng bộ thêm</td></tr>
           <tr><td>UAT-PRJ05-3</td><td>Tổ đội TD-004 đã có dòng trên một bảng nhân công ở ORD-12</td><td>Bấm Xóa trên TD-004</td><td>Bị chặn kèm thông điệp gợi ý chuyển “Ngưng hợp tác”; nút Xóa không hiển thị</td></tr>
           <tr><td>UAT-PRJ05-4</td><td>Tổ đội TD-004 đang Đang hoạt động</td><td>Bấm “Ngưng hợp tác”</td><td>Trạng thái chuyển Ngưng hợp tác; TD-004 biến khỏi ô chọn tổ đội mới nhưng vẫn hiện trên chứng từ cũ</td></tr>
+          <tr><td>UAT-PRJ05-5</td><td>Tổ Lê Cảnh Trọng chưa có trong danh mục <em>(sheet 24.12.2026 STT 4 · <a href="PL-C.html#Q-1682">Q-1682</a>)</em></td><td>P. TQT import hồ sơ tổ đội của CG_0005, chọn đối tượng Lê Cảnh Trọng, Lưu; mở Danh mục › Tổ đội</td><td>Có dòng Lê Cảnh Trọng, loại hình Cá nhân, dự án CG_0005. Import kỳ sau không thêm dòng thứ hai</td></tr>
+          <tr><td>UAT-PRJ05-6</td><td>Bảng nhân công của CG_0005 <em>(<a href="PL-C.html#Q-1682">Q-1682</a>)</em></td><td>Gõ tên “Tổ Kiểm Thử”, nhập số tiền, Lưu; ở Danh mục › Tổ đội sửa loại hình, SL nhân công, thêm một dự án; rồi Xóa, nhập lý do</td><td>Tổ có ngay ở danh mục, mã <code>TD-NNN</code>. Các ô vừa sửa hiện trên danh sách. Sau khi xóa tổ rời danh sách, lọc Trạng thái “Đã hủy” vẫn thấy; lưu lại bảng nhân công không đưa tổ trở lại</td></tr>
         </tbody>
       </table>
     </div>
